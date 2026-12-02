@@ -6967,7 +6967,12 @@
         }
 
         function buildLightboxItemsForProject(projectId, imageIndex) {
-          return buildMobileProjectLightboxItems(projectId, imageIndex || 0);
+          var items = buildMobileProjectLightboxItems(projectId, imageIndex || 0);
+          if (!isMobileLightboxViewport()) return items;
+          // Mobile: black info slide at the end of the gallery.
+          return items.filter(function (item) { return !item.isInfo; }).concat(
+            items.filter(function (item) { return item.isInfo; })
+          );
         }
 
         function rebuildLightboxGalleryFromContext() {
