@@ -6842,8 +6842,9 @@
                 e.preventDefault();
                 e.stopPropagation();
               }
+              if (e && wrap._bimTapAt && Date.now() - wrap._bimTapAt < 600) return;
               wrap.classList.add("is-playing");
-              video.controls = true;
+              video.controls = !isMobileLightboxViewport();
               var playPromise = video.play();
               if (playPromise && typeof playPromise.catch === "function") {
                 playPromise.catch(function () {
@@ -6861,8 +6862,17 @@
                 video.currentTime = 0;
               } catch (err) {}
             });
+            wrap._bimToggle = function () {
+              wrap._bimTapAt = Date.now();
+              if (video.paused) startPlayback();
+              else video.pause();
+            };
             video.addEventListener("pause", function () {
               if (video.ended) return;
+              if (isMobileLightboxViewport()) {
+                wrap.classList.remove("is-playing");
+                return;
+              }
               if (video.currentTime > 0.05) return;
               wrap.classList.remove("is-playing");
               video.controls = false;
@@ -7679,6 +7689,7 @@
           }
           updateLightboxLabels();
           updateLightboxDots();
+          pauseLightboxVideos(lightboxIndex);
           var currentItem = lightboxGalleryItems[lightboxIndex];
           var prevItem = lightboxGalleryItems[prevIndex];
           var involvesInfoSlide =
@@ -7723,8 +7734,40 @@
               });
             },
             ignore: function (target) {
+              if (isMobileLightboxViewport()) {
+                return !!target.closest(".bi-lightbox__close, .bi-lightbox__nav, a");
+              }
               return !!target.closest(".bi-lightbox__close, .bi-lightbox__nav, button, a, video, .bi-project-video");
             },
+          });
+          bindLightboxVideoTap();
+        }
+
+        var lightboxVideoTapBound = false;
+        function bindLightboxVideoTap() {
+          if (lightboxVideoTapBound || !lightboxViewport) return;
+          lightboxVideoTapBound = true;
+          var tapStart = null;
+          lightboxViewport.addEventListener("pointerdown", function (e) {
+            var wrap = e.target.closest && e.target.closest(".bi-project-video");
+            tapStart = wrap && isMobileLightboxViewport() ? { wrap: wrap, x: e.clientX, y: e.clientY, t: Date.now() } : null;
+          });
+          lightboxViewport.addEventListener("pointerup", function (e) {
+            var s = tapStart;
+            tapStart = null;
+            if (!s || !s.wrap._bimToggle) return;
+            if (Math.abs(e.clientX - s.x) > 10 || Math.abs(e.clientY - s.y) > 10 || Date.now() - s.t > 500) return;
+            s.wrap._bimToggle();
+          });
+        }
+
+        function pauseLightboxVideos(exceptIndex) {
+          if (!lightboxTrack) return;
+          Array.prototype.forEach.call(lightboxTrack.children, function (slide, i) {
+            if (i === exceptIndex) return;
+            slide.querySelectorAll("video").forEach(function (v) {
+              if (!v.paused) v.pause();
+            });
           });
         }
 
