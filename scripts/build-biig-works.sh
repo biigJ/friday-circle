@@ -86,6 +86,8 @@ cp "$ROOT/biig-interior/biig-konfigurator.css" "$BIIG_OUT/biig-interior/"
 cp "$ROOT/biig-interior/biig-konfigurator.js" "$BIIG_OUT/biig-interior/"
 cp "$ROOT/biig-interior/bk-i18n.js" "$BIIG_OUT/biig-interior/"
 cp "$ROOT/biig-interior/biig-shared.css" "$BIIG_OUT/biig-interior/"
+cp "$ROOT/biig-interior/biig-mobile.css" "$BIIG_OUT/biig-interior/"
+cp "$ROOT/biig-interior/biig-mobile.js" "$BIIG_OUT/biig-interior/"
 cp "$ROOT/styles.css" "$BIIG_OUT/"
 cp "$ROOT/fc-swipe-slider.js" "$BIIG_OUT/"
 cp "$ROOT/fc-lang.js" "$BIIG_OUT/"
@@ -160,6 +162,8 @@ sed_inplace \
   -e 's|src="../fc-image-url.js"|src="fc-image-url.js"|g' \
   -e 's|src="../fc-lang.js"|src="fc-lang.js"|g' \
   -e 's|href="biig-konfigurator.css"|href="biig-interior/biig-konfigurator.css"|g' \
+  -e 's|href="biig-mobile.css"|href="biig-interior/biig-mobile.css"|g' \
+  -e 's|src="biig-mobile.js"|src="biig-interior/biig-mobile.js"|g' \
   -e 's|src="bk-i18n.js"|src="biig-interior/bk-i18n.js"|g' \
   -e 's|src="biig-konfigurator.js"|src="biig-interior/biig-konfigurator.js"|g' \
   -e 's|\.\./assets/|assets/|g' \

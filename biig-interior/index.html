@@ -3496,6 +3496,7 @@
       }
 
     </style>
+    <link rel="stylesheet" href="biig-mobile.css" />
   </head>
   <body class="biig-interior-page de" data-bi-calendly-url="https://calendly.com/biig-meeting">
     <header class="nav bi-nav" aria-label="Hauptnavigation">
@@ -6982,11 +6983,12 @@
         }
 
         function isMobileLightboxViewport() {
-          return window.matchMedia("(max-width: 520px)").matches;
+          return window.matchMedia("(max-width: 760px)").matches;
         }
 
         function isInlineMobileCarouselViewport() {
-          return window.matchMedia("(max-width: 480px) and (pointer: coarse) and (orientation: portrait)").matches;
+          // Mobile: projects swipe horizontally, tap opens the fullscreen lightbox (biig-mobile.css/js).
+          return false;
         }
 
         function getInlineMobileCarouselWidth() {
@@ -9043,5 +9045,6 @@
     <script src="https://cdn.jsdelivr.net/npm/jspdf@2.5.2/dist/jspdf.umd.min.js" defer></script>
     <script src="bk-i18n.js" defer></script>
     <script src="biig-konfigurator.js" defer></script>
+    <script src="biig-mobile.js" defer></script>
   </body>
 </html>

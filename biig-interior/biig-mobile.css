@@ -1,0 +1,661 @@
+/* biig.works mobile layer (≤760px). Desktop is not affected. */
+
+.bim-actions,
+.bim-menu,
+.bim-dots,
+.bim-swipe-hint,
+.bim-lb-wa,
+.bim-only {
+  display: none;
+}
+
+@media (max-width: 760px) {
+  :root {
+    --bim-header-h: calc(60px + env(safe-area-inset-top, 0px));
+    --bim-pad: 20px;
+  }
+
+  html {
+    scroll-padding-top: var(--bim-header-h);
+  }
+
+  /* ---------- Header ---------- */
+  body.biig-interior-page .nav,
+  body.biig-interior-page.bi-nav-over-tiles .nav,
+  body.biig-interior-page.bi-nav-past-hero .nav,
+  body.biig-interior-page.bi-nav-over-tiles:not(.bi-nav-past-hero) .nav {
+    position: fixed !important;
+    inset: 0 0 auto 0;
+    z-index: 12000;
+    height: var(--bim-header-h);
+    padding-top: env(safe-area-inset-top, 0px);
+    background: #ffffff !important;
+    border-bottom: 1px solid rgba(0, 0, 0, 0.08) !important;
+    -webkit-backdrop-filter: none !important;
+    backdrop-filter: none !important;
+    box-sizing: border-box;
+  }
+
+  body.biig-interior-page .nav .nav__inner {
+    display: flex !important;
+    flex-direction: row !important;
+    flex-wrap: nowrap !important;
+    align-items: center !important;
+    justify-content: space-between !important;
+    gap: 12px !important;
+    height: 60px;
+    padding: 0 var(--bim-pad) !important;
+    max-width: none;
+  }
+
+  body.biig-interior-page .nav .bi-nav__service-wrap,
+  body.biig-interior-page .nav .bi-nav__right {
+    display: none !important;
+  }
+
+  body.biig-interior-page .nav .bi-nav__brand,
+  body.biig-interior-page .nav .bi-brand-logo {
+    order: 0;
+    margin: 0 !important;
+    font-size: 1.12rem !important;
+    font-weight: 400 !important;
+    letter-spacing: 0.16em !important;
+    text-transform: uppercase;
+    color: #000000 !important;
+    text-shadow: none !important;
+    white-space: nowrap;
+    width: auto !important;
+    text-align: left !important;
+  }
+
+  .bim-actions {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+  }
+
+  .bim-lang {
+    display: inline-flex;
+    overflow: hidden;
+    border: 1px solid rgba(0, 0, 0, 0.2);
+    border-radius: 999px;
+  }
+
+  .bim-lang button {
+    border: 0;
+    padding: 0.42rem 0.62rem;
+    background: transparent;
+    color: #000000;
+    font: 600 0.68rem/1 var(--font-sans, "Inter", sans-serif);
+    letter-spacing: 0.1em;
+    cursor: pointer;
+  }
+
+  .bim-lang button.is-active {
+    background: #000000;
+    color: #ffffff;
+  }
+
+  .bim-burger {
+    display: grid;
+    place-items: center;
+    width: 48px;
+    height: 48px;
+    margin-right: -10px;
+    padding: 0;
+    border: 0;
+    background: transparent;
+    color: #000000;
+    cursor: pointer;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  .bim-burger__lines {
+    display: grid;
+    gap: 7px;
+    width: 26px;
+  }
+
+  .bim-burger__line {
+    display: block;
+    height: 1.5px;
+    background: currentColor;
+    transition: transform 0.25s ease, opacity 0.2s ease;
+  }
+
+  .bim-burger[aria-expanded="true"] .bim-burger__line:nth-child(1) {
+    transform: translateY(8.5px) rotate(45deg);
+  }
+
+  .bim-burger[aria-expanded="true"] .bim-burger__line:nth-child(2) {
+    opacity: 0;
+  }
+
+  .bim-burger[aria-expanded="true"] .bim-burger__line:nth-child(3) {
+    transform: translateY(-8.5px) rotate(-45deg);
+  }
+
+  /* ---------- Menu panel ---------- */
+  .bim-menu {
+    display: block;
+    position: fixed;
+    inset: var(--bim-header-h) 0 0 0;
+    z-index: 11990;
+    visibility: hidden;
+    pointer-events: none;
+  }
+
+  .bim-menu.is-open {
+    visibility: visible;
+    pointer-events: auto;
+  }
+
+  .bim-menu__panel {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    flex-direction: column;
+    padding: 28px var(--bim-pad) calc(24px + env(safe-area-inset-bottom, 0px));
+    background: #ffffff;
+    color: #000000;
+    overflow-y: auto;
+    opacity: 0;
+    transform: translateY(-8px);
+    transition: opacity 0.22s ease, transform 0.28s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  .bim-menu.is-open .bim-menu__panel {
+    opacity: 1;
+    transform: none;
+  }
+
+  .bim-menu__label {
+    margin: 0 0 14px;
+    font: 500 0.7rem/1 var(--font-sans, "Inter", sans-serif);
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    color: rgba(0, 0, 0, 0.45);
+  }
+
+  .bim-menu__nav {
+    display: flex;
+    flex-direction: column;
+  }
+
+  .bim-menu__item {
+    display: block;
+    padding: 14px 0;
+    border-bottom: 1px solid rgba(0, 0, 0, 0.08);
+    color: #000000;
+    text-decoration: none;
+  }
+
+  .bim-menu__item:first-child {
+    border-top: 1px solid rgba(0, 0, 0, 0.08);
+  }
+
+  .bim-menu__title {
+    display: block;
+    font: 300 1.65rem/1.15 var(--font-sans, "Inter", sans-serif);
+    letter-spacing: -0.01em;
+  }
+
+  .bim-menu__sub {
+    display: block;
+    margin-top: 4px;
+    font: 400 0.84rem/1.4 var(--font-sans, "Inter", sans-serif);
+    color: rgba(0, 0, 0, 0.55);
+  }
+
+  .bim-menu__links {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    margin: 26px 0 0;
+  }
+
+  .bim-menu__links a {
+    font: 400 1.05rem/1.3 var(--font-sans, "Inter", sans-serif);
+    color: #000000;
+    text-decoration: none;
+  }
+
+  .bim-menu__cta {
+    display: grid;
+    gap: 10px;
+    margin-top: auto;
+    padding-top: 28px;
+  }
+
+  .bim-btn {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    min-height: 54px;
+    padding: 0 18px;
+    border: 1px solid #000000;
+    background: #ffffff;
+    color: #000000;
+    font: 600 0.82rem/1 var(--font-sans, "Inter", sans-serif);
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    text-decoration: none;
+    cursor: pointer;
+  }
+
+  .bim-btn--solid {
+    background: #000000;
+    color: #ffffff;
+  }
+
+  .bim-btn svg {
+    width: 18px;
+    height: 18px;
+    flex: 0 0 auto;
+  }
+
+  .bim-menu__foot {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-top: 18px;
+  }
+
+  .bim-sound {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 8px 0;
+    border: 0;
+    background: none;
+    color: rgba(0, 0, 0, 0.6);
+    font: 500 0.72rem/1 var(--font-sans, "Inter", sans-serif);
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    cursor: pointer;
+  }
+
+  body.bim-menu-open {
+    overflow: hidden;
+  }
+
+  /* ---------- Hero ---------- */
+  body.biig-interior-page .bi-hero {
+    padding-top: var(--bim-header-h) !important;
+  }
+
+  body.biig-interior-page .bi-hero__figure {
+    aspect-ratio: 4 / 5 !important;
+    min-height: 0 !important;
+  }
+
+  body.biig-interior-page .bi-hero__headline {
+    font-size: clamp(1.45rem, 7vw, 2rem) !important;
+    line-height: 1.12 !important;
+  }
+
+  body.biig-interior-page .bi-hero__services {
+    display: flex !important;
+    flex-wrap: wrap !important;
+    justify-content: center !important;
+    gap: 6px 14px !important;
+    max-width: 22rem !important;
+    margin-left: auto !important;
+    margin-right: auto !important;
+    font-size: 0.64rem !important;
+    letter-spacing: 0.1em !important;
+    line-height: 1.3 !important;
+  }
+
+  body.biig-interior-page .bi-hero__arrows,
+  body.biig-interior-page .bi-hero__paths {
+    display: none !important;
+  }
+
+  body.biig-interior-page .bi-portfolio > .bi-shell {
+    padding-left: 0 !important;
+    padding-right: 0 !important;
+  }
+
+  body.biig-interior-page .bi-portfolio__title,
+  body.biig-interior-page .bi-portfolio__lede,
+  body.biig-interior-page .bi-portfolio__filters {
+    padding-left: var(--nav-pad-x, 20px) !important;
+    padding-right: var(--nav-pad-x, 20px) !important;
+  }
+
+  /* ---------- Generic swipe row ---------- */
+  .bim-dots {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 7px;
+    margin: 16px 0 0;
+    padding: 0 var(--bim-pad);
+  }
+
+  .bim-dots__dot {
+    width: 7px;
+    height: 7px;
+    padding: 0;
+    border: 1px solid #000000;
+    border-radius: 50%;
+    background: transparent;
+    cursor: pointer;
+    transition: background 0.2s ease, transform 0.2s ease;
+  }
+
+  .bim-dots__dot.is-active {
+    background: #000000;
+  }
+
+  .bim-dots__count {
+    margin-left: 6px;
+    font: 500 0.7rem/1 var(--font-sans, "Inter", sans-serif);
+    letter-spacing: 0.08em;
+    color: rgba(0, 0, 0, 0.55);
+    font-variant-numeric: tabular-nums;
+  }
+
+  /* ---------- Comparison: swipe cards ---------- */
+  body.biig-interior-page .bi-section--compare .bi-compare {
+    display: flex !important;
+    grid-template-columns: none !important;
+    gap: 12px !important;
+    margin: 0 calc(-1 * var(--nav-pad-x, 20px)) !important;
+    padding: 4px var(--nav-pad-x, 20px) !important;
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    scroll-padding: 0 var(--nav-pad-x, 20px);
+    scrollbar-width: none;
+    -webkit-overflow-scrolling: touch;
+    overscroll-behavior-x: contain;
+  }
+
+  body.biig-interior-page .bi-section--compare .bi-compare::-webkit-scrollbar {
+    display: none;
+  }
+
+  body.biig-interior-page .bi-section--compare .bi-compare__col {
+    flex: 0 0 84% !important;
+    width: 84% !important;
+    margin: 0 !important;
+    scroll-snap-align: start;
+    box-sizing: border-box;
+  }
+
+  body.biig-interior-page .bi-section--compare .bi-section__title {
+    font-size: clamp(1.5rem, 7vw, 2rem) !important;
+    line-height: 1.15 !important;
+  }
+
+  /* ---------- Portfolio: one horizontal swipe row ---------- */
+  body.biig-interior-page .bi-portfolio .bi-grid {
+    --bim-card-w: min(82vw, 420px);
+    display: flex !important;
+    flex-direction: row !important;
+    flex-wrap: nowrap !important;
+    gap: 10px !important;
+    padding: 0 var(--nav-pad-x, 20px) !important;
+    overflow-x: auto;
+    overflow-y: hidden;
+    scroll-snap-type: x mandatory;
+    scroll-padding: 0 var(--nav-pad-x, 20px);
+    scrollbar-width: none;
+    -webkit-overflow-scrolling: touch;
+    overscroll-behavior-x: contain;
+  }
+
+  body.biig-interior-page .bi-portfolio .bi-grid::-webkit-scrollbar {
+    display: none;
+  }
+
+  body.biig-interior-page .bi-portfolio .bi-grid .bi-image-row:not(.bi-hochbau-tiles-row),
+  body.biig-interior-page .bi-portfolio .bi-grid .bi-image-row__scroll,
+  body.biig-interior-page .bi-portfolio.bi-portfolio--service-filter.bi-portfolio--hochbau-expanded .bi-hochbau-tiles-row {
+    display: contents !important;
+  }
+
+  body.biig-interior-page .bi-portfolio .bi-grid .bi-tile {
+    flex: 0 0 var(--bim-card-w) !important;
+    width: var(--bim-card-w) !important;
+    height: calc(var(--bim-card-w) * 5 / 4) !important;
+    margin: 0 !important;
+    scroll-snap-align: start;
+    scroll-snap-stop: always;
+  }
+
+  body.biig-interior-page .bi-portfolio .bi-grid .bi-tile__label {
+    display: flex !important;
+    align-items: flex-end !important;
+    justify-content: flex-start !important;
+    padding: 18px !important;
+    font-size: 1.15rem !important;
+    text-align: left !important;
+    background: linear-gradient(180deg, rgba(0, 0, 0, 0) 55%, rgba(0, 0, 0, 0.45) 100%);
+  }
+
+  body.biig-interior-page .bi-portfolio .bi-grid .bi-tile__hover {
+    display: none !important;
+  }
+
+  body.biig-interior-page .bi-portfolio__filters {
+    display: flex !important;
+    flex-wrap: nowrap !important;
+    gap: 8px !important;
+    overflow-x: auto;
+    scrollbar-width: none;
+  }
+
+  body.biig-interior-page .bi-portfolio__filter {
+    flex: 0 0 auto;
+    min-height: 40px;
+  }
+
+  .bim-swipe-hint {
+    display: block;
+    margin: 0 0 14px;
+    padding: 0 var(--nav-pad-x, 20px);
+    font: 400 0.8rem/1.3 var(--font-sans, "Inter", sans-serif);
+    color: rgba(0, 0, 0, 0.5);
+  }
+
+  /* ---------- Lightbox: fullscreen, horizontal swipe ---------- */
+  body.biig-interior-page .bi-lightbox {
+    z-index: 13000 !important;
+    padding: 0 !important;
+    align-items: stretch !important;
+    justify-content: stretch !important;
+    background: #000000 !important;
+    --bi-lightbox-title-reserve: 0px;
+  }
+
+  body.biig-interior-page .bi-lightbox__backdrop {
+    background: #000000 !important;
+  }
+
+  body.biig-interior-page .bi-lightbox__stage {
+    justify-content: center !important;
+    width: 100% !important;
+    height: 100% !important;
+    background: #000000 !important;
+  }
+
+  body.biig-interior-page .bi-lightbox__viewport {
+    width: 100vw !important;
+    max-width: none !important;
+    height: calc(100dvh - 92px - env(safe-area-inset-bottom, 0px)) !important;
+    max-height: none !important;
+    margin-top: env(safe-area-inset-top, 0px);
+    background: #000000 !important;
+    border-radius: 0 !important;
+    touch-action: pan-y;
+  }
+
+  body.biig-interior-page .bi-lightbox__slide {
+    display: flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    background: #000000 !important;
+  }
+
+  body.biig-interior-page .bi-lightbox__slide img,
+  body.biig-interior-page .bi-lightbox__slide video,
+  body.biig-interior-page .bi-lightbox__slide .bi-project-video {
+    width: 100% !important;
+    height: 100% !important;
+    object-fit: contain !important;
+    background: #000000 !important;
+  }
+
+  body.biig-interior-page .bi-lightbox__slide--info .bi-lightbox__info {
+    justify-content: center;
+    padding: calc(56px + env(safe-area-inset-top, 0px)) 24px 16px;
+  }
+
+  body.biig-interior-page .bi-lightbox__info-head-line1 {
+    font-size: 1.2rem !important;
+  }
+
+  body.biig-interior-page .bi-lightbox__slide--info .bi-lightbox__info-body,
+  body.biig-interior-page .bi-lightbox__slide--info .bi-lightbox__info-credit {
+    font-size: 1.02rem !important;
+    line-height: 1.6 !important;
+  }
+
+  body.biig-interior-page .bi-lightbox__info-foot {
+    font-size: 0.68rem !important;
+  }
+
+  body.biig-interior-page .bi-lightbox__caption,
+  body.biig-interior-page .bi-lightbox__title,
+  body.biig-interior-page .bi-lightbox__nav {
+    display: none !important;
+  }
+
+  body.biig-interior-page .bi-lightbox__dots {
+    display: flex !important;
+    justify-content: center !important;
+    align-items: center !important;
+    width: 100% !important;
+    height: 44px !important;
+    margin: 0 !important;
+    padding: 0 16px !important;
+    box-sizing: border-box !important;
+    background: #000000 !important;
+    pointer-events: auto;
+  }
+
+  body.biig-interior-page .bim-lb-wa {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    height: calc(48px + env(safe-area-inset-bottom, 0px));
+    padding-bottom: env(safe-area-inset-bottom, 0px);
+    box-sizing: border-box;
+    width: 100%;
+    background: #000000;
+    color: #ffffff;
+    font: 500 0.86rem/1 var(--font-sans, "Inter", sans-serif);
+    text-decoration: none;
+    pointer-events: auto;
+  }
+
+  body.biig-interior-page .bim-lb-wa svg {
+    width: 18px;
+    height: 18px;
+  }
+
+  body.biig-interior-page .bi-lightbox__dot {
+    border-color: rgba(255, 255, 255, 0.7) !important;
+    background: transparent !important;
+  }
+
+  body.biig-interior-page .bi-lightbox__dot.is-active {
+    background: #ffffff !important;
+    border-color: #ffffff !important;
+  }
+
+  body.biig-interior-page .bi-lightbox__close {
+    position: fixed !important;
+    top: calc(8px + env(safe-area-inset-top, 0px)) !important;
+    right: 8px !important;
+    z-index: 5 !important;
+    width: 48px !important;
+    height: 48px !important;
+    display: grid !important;
+    place-items: center !important;
+    padding: 0 !important;
+    border: 0 !important;
+    border-radius: 50% !important;
+    background: rgba(0, 0, 0, 0.45) !important;
+    color: #ffffff !important;
+    font-size: 30px !important;
+    line-height: 1 !important;
+    text-shadow: none !important;
+  }
+
+  /* ---------- WhatsApp CTA section ---------- */
+  body.biig-interior-page .bi-rocket-mtv {
+    font-size: clamp(2.6rem, 14vw, 3.6rem) !important;
+    line-height: 0.88 !important;
+    margin-bottom: 18px !important;
+  }
+
+  body.biig-interior-page .bi-rocket-pitch {
+    margin: 0 0 22px !important;
+    padding: 0 4px;
+  }
+
+  body.biig-interior-page .bi-rocket-pitch__text {
+    margin-bottom: 18px !important;
+    font-size: 1.35rem !important;
+    line-height: 1.12 !important;
+  }
+
+  body.biig-interior-page .bi-rocket-pitch__cta {
+    display: flex !important;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    width: calc(100% - 5px);
+    min-height: 60px;
+    padding: 0 20px;
+    box-sizing: border-box;
+    background: #ff0090;
+    color: #ffffff !important;
+    -webkit-text-stroke: 0 !important;
+    font-size: 1.35rem !important;
+    line-height: 1 !important;
+    box-shadow: 5px 5px 0 #00e8ff;
+  }
+
+  body.biig-interior-page .bi-rocket-pitch__cta br {
+    display: none;
+  }
+
+  body.biig-interior-page .bi-rocket-pitch__cta .de-t::after,
+  body.biig-interior-page .bi-rocket-pitch__cta .en-t::after {
+    content: " ›";
+  }
+
+  body.biig-interior-page .bi-rocket-pitch__cta svg.bim-only {
+    display: block;
+    width: 24px;
+    height: 24px;
+    flex: 0 0 auto;
+  }
+
+  body.biig-interior-page .bi-section--rocket .bi-rocket-science__stage,
+  body.biig-interior-page .bi-section--rocket.is-in-view .bi-rocket-science__stage {
+    width: 100vw !important;
+    max-width: 100vw !important;
+    margin-left: calc(50% - 50vw) !important;
+    aspect-ratio: 4 / 5 !important;
+    min-height: 0 !important;
+    border-left: 0 !important;
+    border-right: 0 !important;
+  }
+}
