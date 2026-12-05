@@ -33,6 +33,7 @@
       excluded: new Set(),
       activeDay: 0,
       manual: null,
+      dayOpts: [],
       addQuery: "",
       addAll: false,
       addLimit: 12,
@@ -332,11 +333,16 @@
     return best;
   }
 
+  function optsFor(idx) {
+    var T = state.tour, o = T.dayOpts[idx];
+    return o ? { start: o.start, pauses: o.pauses, own: true } : { start: T.start, pauses: T.pauses, own: false };
+  }
   function scheduleDay(b, idx) {
-    var T = state.tour;
+    var O = optsFor(idx);
+    var T = { start: O.start, pauses: O.pauses };
     var route = b.route;
     if (!route.length) {
-      return { idx: idx, color: DAY_COLORS[idx % DAY_COLORS.length], route: [], items: [], net: 0, visit: 0, travel: 0, end: parseClock(T.start), region: null };
+      return { idx: idx, color: DAY_COLORS[idx % DAY_COLORS.length], route: [], items: [], net: 0, visit: 0, travel: 0, start: parseClock(T.start), end: parseClock(T.start), region: null, opts: O };
     }
     var items = [];
     var now = parseClock(T.start);
@@ -385,7 +391,7 @@
     }
     return {
       idx: idx, color: DAY_COLORS[idx % DAY_COLORS.length], route: route, items: items,
-      net: netVisit + netTravel, visit: netVisit, travel: netTravel, end: now, region: b.mainRegion,
+      net: netVisit + netTravel, visit: netVisit, travel: netTravel, start: parseClock(T.start), end: now, region: b.mainRegion, opts: O,
     };
   }
 
@@ -403,6 +409,7 @@
       p.set("p", ["breakfast", "lunch", "dinner"].filter(function (k) { return T.pauses[k]; }).map(function (k) { return k[0]; }).join(""));
       if (T.pins.size) p.set("pin", Array.from(T.pins).join(","));
       if (T.excluded.size) p.set("x", Array.from(T.excluded).join(","));
+      if (T.dayOpts.some(Boolean)) p.set("do", T.dayOpts.map(function (o) { return o ? o.start.replace(":", "") + "-" + ["breakfast", "lunch", "dinner"].filter(function (k) { return o.pauses[k]; }).map(function (k) { return k[0]; }).join("") : ""; }).join("~"));
       if (T.manual) p.set("plan", T.manual.map(function (ids) { return ids.join("."); }).join("~"));
     }
     history.replaceState(null, "", location.pathname + location.search + "#" + p.toString());
@@ -426,6 +433,12 @@
     }
     if (p.get("pin")) T.pins = new Set(p.get("pin").split(",").filter(valid));
     if (p.get("x")) T.excluded = new Set(p.get("x").split(",").filter(valid));
+    if (p.get("do")) {
+      T.dayOpts = p.get("do").split("~").slice(0, 7).map(function (x) {
+        var m = /^(\d\d)(\d\d)-([bld]*)$/.exec(x);
+        return m ? { start: m[1] + ":" + m[2], pauses: { breakfast: m[3].indexOf("b") >= 0, lunch: m[3].indexOf("l") >= 0, dinner: m[3].indexOf("d") >= 0 } } : null;
+      });
+    }
     if (p.get("plan") != null) {
       T.manual = p.get("plan").split("~").slice(0, 10).map(function (x) { return x ? x.split(".").filter(valid) : []; });
       if (!T.manual.length) T.manual = null; else T.days = T.manual.length;
@@ -654,7 +667,8 @@
     var tl = '<div class="bat2-daysum' + (over ? " is-over" : "") + '" style="--day:' + d.color + '">' +
       "<div><strong>" + esc(fmtMin(d.net)) + "</strong> " + esc(t("netto", "net")) + " <span>(" + esc(t("Besichtigung", "visits")) + " " + esc(fmtMin(d.visit)) + " · " + esc(t("Wege", "transfers")) + " " + esc(fmtMin(d.travel)) + ")</span>" +
       (over ? ' <em class="bat2-over">' + esc(t("länger als 6 h", "longer than 6 h")) + "</em>" : "") + "</div>" +
-      (d.route.length ? "<div>" + clock(parseClock(T.start)) + "–" + clock(d.end) + " " + esc(t("mit Pausen", "incl. breaks")) + "</div>" : "") +
+      (d.route.length ? "<div>" + clock(d.start) + "–" + clock(d.end) + " " + esc(t("mit Pausen", "incl. breaks")) + "</div>" : "") +
+      dayOptsHTML(d) +
       '<div class="bat2-daysum__actions">' +
       (d.route.length > 2 ? '<button type="button" class="bat2-mini" data-optimize="' + T.activeDay + '">⇅ ' + esc(t("Reihenfolge optimieren", "Optimise order")) + "</button>" : "") +
       (d.route.length ? '<a class="bat2-link" href="' + gmapsDayUrl(d) + '" target="_blank" rel="noopener">' + esc(t("Route in Google Maps", "Route in Google Maps")) + " ↗</a>" : "") +
@@ -683,15 +697,16 @@
       var p = it.place;
       var pinned = T.pins.has(p.id);
       var first = it.n === 1, last = it.n === d.route.length;
-      return '<li class="bat2-tl bat2-tl--stop"><span class="bat2-tl__time">' + clock(it.start) + '</span><div class="bat2-tl__card bat2-tl__card--stop">' +
+      return '<li class="bat2-tl bat2-tl--stop" data-stop="' + esc(p.id) + '"><span class="bat2-tl__time">' + clock(it.start) + '</span><div class="bat2-tl__card bat2-tl__card--stop">' +
         '<span class="bat2-tl__num">' + it.n + "</span>" +
         '<button type="button" class="bat2-tl__thumb" data-open="' + esc(p.id) + '" aria-label="' + esc(nameOf(p)) + '">' + imgTag(p.photos[0], nameOf(p), "") + "</button>" +
         '<div class="bat2-tl__txt"><p class="bat2-tl__kicker">' + esc(p.meta) + " · " + esc(fmtMin(p.dur)) + (pinned ? " · ★" : "") + "</p>" +
         '<h4><button type="button" class="bat2-linkbtn" data-open="' + esc(p.id) + '">' + esc(nameOf(p)) + "</button></h4>" +
         "<p>" + esc(field(p, "teaser")) + "</p>" +
         '<div class="bat2-tl__ctrl">' +
-        '<button type="button" class="bat2-ic" data-step="' + esc(p.id) + '" data-dir="-1"' + (first ? " disabled" : "") + ' aria-label="' + esc(t("früher", "earlier")) + '">↑</button>' +
-        '<button type="button" class="bat2-ic" data-step="' + esc(p.id) + '" data-dir="1"' + (last ? " disabled" : "") + ' aria-label="' + esc(t("später", "later")) + '">↓</button>' +
+        '<button type="button" class="bat2-drag" data-drag="' + esc(p.id) + '" aria-label="' + esc(t("Ziehen zum Verschieben, auch auf einen anderen Tag", "Drag to move, also onto another day")) + '" title="' + esc(t("Ziehen: Reihenfolge ändern oder auf einen Tages-Tab ziehen", "Drag: reorder or drop onto a day tab")) + '"><span aria-hidden="true">⠿</span> ' + esc(t("ziehen", "drag")) + "</button>" +
+        (first ? "" : '<button type="button" class="bat2-ic bat2-ic--kb" data-step="' + esc(p.id) + '" data-dir="-1" aria-label="' + esc(t("früher", "earlier")) + '">↑</button>') +
+        (last ? "" : '<button type="button" class="bat2-ic bat2-ic--kb" data-step="' + esc(p.id) + '" data-dir="1" aria-label="' + esc(t("später", "later")) + '">↓</button>') +
         '<label class="bat2-move"><span class="bat2-vh">' + esc(t("Tag wählen", "Choose day")) + '</span><select data-move="' + esc(p.id) + '">' + dayOpts(T.activeDay) + "</select></label>" +
         "</div></div>" +
         '<button type="button" class="bat2-tl__x" data-remove="' + esc(p.id) + '" title="' + esc(t("Aus dem Plan nehmen", "Remove from plan")) + '" aria-label="' + esc(t("Aus dem Plan nehmen", "Remove from plan")) + '">×</button>' +
@@ -719,13 +734,95 @@
     if (!pool.length) return '<li class="bat2-addlist__empty">' + esc(t("Keine weiteren Orte. Filter erweitern oder 'auch außerhalb der Filter' wählen.", "No more places. Widen filters or choose 'beyond filters too'.")) + "</li>";
     var html = pool.slice(0, T.addLimit).map(function (x) {
       var p = x.p;
-      return '<li class="bat2-addlist__item"><button type="button" class="bat2-addlist__thumb" data-open="' + esc(p.id) + '" aria-label="' + esc(nameOf(p)) + '">' + imgTag(p.photos[0], nameOf(p), "") + "</button>" +
-        '<div class="bat2-addlist__txt"><button type="button" class="bat2-linkbtn" data-open="' + esc(p.id) + '">' + esc(nameOf(p)) + "</button>" +
-        "<span>" + esc(regionName(p.region)) + (x.d != null ? " · " + x.d.toFixed(1).replace(".", lang === "en" ? "." : ",") + " km" : "") + " · " + esc(fmtMin(p.dur)) + "</span></div>" +
+      return '<li class="bat2-addlist__item">' +
+        '<article class="bat2-card bat2-card--row" data-open="' + esc(p.id) + '" tabindex="0" role="button" aria-label="' + esc(nameOf(p)) + '">' +
+        '<div class="bat2-card__img">' + imgTag(p.photos[0], nameOf(p), "") + '<div class="bat2-card__tags">' + stopLabelsHTML(p) + "</div></div>" +
+        '<div class="bat2-card__body"><p class="bat2-card__meta">' + esc(p.meta) + "</p>" +
+        '<h3 class="bat2-card__name">' + esc(nameOf(p)) + "</h3>" +
+        '<p class="bat2-card__teaser">' + esc(field(p, "teaser")) + "</p>" +
+        '<p class="bat2-card__foot">' + esc(regionName(p.region)) + (x.d != null ? " · " + x.d.toFixed(1).replace(".", lang === "en" ? "." : ",") + " km" : "") + " · " + esc(fmtMin(p.dur)) + "</p></div></article>" +
         '<button type="button" class="bat2-addbtn" data-add="' + esc(p.id) + '" data-target="' + T.activeDay + '" aria-label="' + esc(t("Zu " + dayLabel(T.activeDay) + " hinzufügen", "Add to " + dayLabel(T.activeDay))) + '">+</button></li>';
     }).join("");
     if (pool.length > T.addLimit) html += '<li><button type="button" class="bat2-linkbtn" data-addmore>' + esc(t("Weitere " + (pool.length - T.addLimit) + " anzeigen", "Show " + (pool.length - T.addLimit) + " more")) + "</button></li>";
     return html;
+  }
+
+  var STARTS = ["07:30", "08:00", "08:30", "09:00", "09:30", "10:00", "10:30", "11:00", "11:30", "12:00", "13:00", "14:00"];
+  function dayOptsHTML(d) {
+    var o = d.opts, i = d.idx;
+    var sel = '<select data-daystart="' + i + '" aria-label="' + esc(t("Start dieses Tages", "Start of this day")) + '">' + STARTS.map(function (v) { return "<option" + (v === o.start ? " selected" : "") + ">" + v + "</option>"; }).join("") + "</select>";
+    var chips = ["breakfast", "lunch", "dinner"].map(function (k) {
+      var lbl = { breakfast: t("Morgens", "Morning"), lunch: t("Mittags", "Lunch"), dinner: t("Abends", "Dinner") }[k];
+      return '<button type="button" class="bat2-chip bat2-chip--sm' + (o.pauses[k] ? " is-on" : "") + '" data-daypause="' + k + '" data-dayidx="' + i + '" aria-pressed="' + !!o.pauses[k] + '">' + esc(lbl) + "</button>";
+    }).join("");
+    return '<div class="bat2-dayopts"><span class="bat2-dayopts__t">' + esc(t("Dieser Tag", "This day")) + "</span>" + sel + chips +
+      (o.own ? '<button type="button" class="bat2-mini bat2-mini--muted" data-dayreset="' + i + '">' + esc(t("wie alle Tage", "same as all days")) + "</button>" : "") + "</div>";
+  }
+  function setDayOpt(i, fn) {
+    var T = state.tour;
+    var cur = optsFor(i);
+    var o = { start: cur.start, pauses: { breakfast: cur.pauses.breakfast, lunch: cur.pauses.lunch, dinner: cur.pauses.dinner } };
+    fn(o);
+    T.dayOpts[i] = o;
+    recompute();
+  }
+
+  /* ---------- drag and drop ---------- */
+  var drag = null;
+  function clearDropMarks() { $all(".is-drop, .drop-before, .drop-after").forEach(function (el) { el.classList.remove("is-drop", "drop-before", "drop-after"); }); }
+  function onDragStart(e) {
+    var h = e.target.closest && e.target.closest("[data-drag]");
+    if (!h) return;
+    e.preventDefault();
+    var li = h.closest(".bat2-tl--stop");
+    var r = li.getBoundingClientRect();
+    var ghost = li.cloneNode(true);
+    ghost.className += " bat2-ghost";
+    ghost.style.width = r.width + "px";
+    ghost.style.left = r.left + "px";
+    ghost.style.top = r.top + "px";
+    document.body.appendChild(ghost);
+    li.classList.add("is-dragging");
+    drag = { id: h.getAttribute("data-drag"), li: li, ghost: ghost, dy: e.clientY - r.top, target: null };
+    try { h.setPointerCapture(e.pointerId); } catch (err) {}
+  }
+  function onDragMove(e) {
+    if (!drag) return;
+    e.preventDefault();
+    drag.ghost.style.top = (e.clientY - drag.dy) + "px";
+    clearDropMarks();
+    drag.target = null;
+    drag.ghost.style.display = "none";
+    var el = document.elementFromPoint(e.clientX, e.clientY);
+    drag.ghost.style.display = "";
+    if (el) {
+      var tab = el.closest(".bat2-daytab[data-day]");
+      var stop = el.closest(".bat2-tl--stop");
+      if (tab) { tab.classList.add("is-drop"); drag.target = { day: +tab.getAttribute("data-day") }; }
+      else if (stop && stop !== drag.li) {
+        var r = stop.getBoundingClientRect(), before = e.clientY < r.top + r.height / 2;
+        stop.classList.add(before ? "drop-before" : "drop-after");
+        drag.target = { stop: stop.getAttribute("data-stop"), before: before };
+      }
+    }
+    if (e.clientY < 90) window.scrollBy(0, -14);
+    else if (e.clientY > window.innerHeight - 70) window.scrollBy(0, 14);
+  }
+  function onDragEnd() {
+    if (!drag) return;
+    var d = drag; drag = null;
+    clearDropMarks();
+    d.ghost.remove();
+    d.li.classList.remove("is-dragging");
+    if (!d.target) return;
+    ensureManual();
+    if (d.target.day != null) { addToDay(d.id, d.target.day, true); editDone(); return; }
+    if (d.target.stop === d.id) return;
+    removeFromPlan(d.id);
+    var l = locate(d.target.stop);
+    if (!l) return;
+    state.tour.manual[l.day].splice(l.pos + (d.target.before ? 0 : 1), 0, d.id);
+    editDone();
   }
 
   /* ---------- manual editing ---------- */
@@ -893,15 +990,17 @@
     if ((el = e.target.closest("[data-delday]"))) {
       ensureManual();
       var dd = +el.getAttribute("data-delday");
-      if (state.tour.manual.length > 1) { state.tour.manual.splice(dd, 1); state.tour.activeDay = Math.max(0, dd - 1); }
+      if (state.tour.manual.length > 1) { state.tour.manual.splice(dd, 1); state.tour.dayOpts.splice(dd, 1); state.tour.activeDay = Math.max(0, dd - 1); }
       editDone(); return;
     }
+    if ((el = e.target.closest("[data-daypause]"))) { var pk = el.getAttribute("data-daypause"); setDayOpt(+el.getAttribute("data-dayidx"), function (o) { o.pauses[pk] = !o.pauses[pk]; }); return; }
+    if ((el = e.target.closest("[data-dayreset]"))) { state.tour.dayOpts[+el.getAttribute("data-dayreset")] = null; recompute(); return; }
     if ((el = e.target.closest("[data-replan]"))) { state.tour.manual = null; editDone(); return; }
     if ((el = e.target.closest("[data-addall]"))) { state.tour.addAll = !state.tour.addAll; state.tour.addLimit = 12; renderPlan(); renderMap(); return; }
     if ((el = e.target.closest("[data-addmore]"))) { state.tour.addLimit += 24; $("#bat2-addlist").innerHTML = addListHTML(); return; }
     if ((el = e.target.closest("[data-unexclude]"))) { state.tour.excluded.delete(el.getAttribute("data-unexclude")); renderTourControls(); scheduleRecompute(); return; }
     if ((el = e.target.closest("#bat2-tour-reset"))) {
-      var T = state.tour; T.labels.clear(); T.regions.clear(); T.pins.clear(); T.excluded.clear(); T.days = 3; T.mode = "thema"; T.manual = null; T.activeDay = 0;
+      var T = state.tour; T.labels.clear(); T.regions.clear(); T.pins.clear(); T.excluded.clear(); T.days = 3; T.mode = "thema"; T.manual = null; T.dayOpts = []; T.activeDay = 0;
       renderTabs(); renderTourControls(); scheduleRecompute(); return;
     }
     if ((el = e.target.closest("#bat2-share"))) {
@@ -926,7 +1025,13 @@
     document.addEventListener("input", function (e) {
       if (e.target.id === "bat2-add-q") { state.tour.addQuery = e.target.value; state.tour.addLimit = 12; $("#bat2-addlist").innerHTML = addListHTML(); }
     });
+    document.addEventListener("pointerdown", onDragStart);
+    document.addEventListener("pointermove", onDragMove, { passive: false });
+    document.addEventListener("pointerup", onDragEnd);
+    document.addEventListener("pointercancel", onDragEnd);
     document.addEventListener("change", function (e) {
+      var ds = e.target.closest && e.target.closest("select[data-daystart]");
+      if (ds) { var v0 = ds.value; setDayOpt(+ds.getAttribute("data-daystart"), function (o) { o.start = v0; }); return; }
       var sel = e.target.closest && e.target.closest("select[data-move]");
       if (!sel) return;
       var id = sel.getAttribute("data-move"), v = sel.value;
