@@ -722,6 +722,15 @@
     if ((el = e.target.closest("[data-close]"))) { closeModal(); return; }
     if ((el = e.target.closest("[data-pin]"))) { togglePin(el.getAttribute("data-pin")); return; }
     if ((el = e.target.closest("[data-unpin]"))) { togglePin(el.getAttribute("data-unpin")); return; }
+    if ((el = e.target.closest("[data-sort]"))) {
+      state.list.sort = el.getAttribute("data-sort");
+      $all("[data-sort]").forEach(function (b) { var on = b === el; b.classList.toggle("is-on", on); b.setAttribute("aria-pressed", on); });
+      renderList();
+      var list = $("#bat2-list"), menu = $(".bat2-menu");
+      var y = list.getBoundingClientRect().top + window.scrollY - (menu ? menu.getBoundingClientRect().bottom : 0) - 12;
+      if (y < window.scrollY) window.scrollTo({ top: y, behavior: "smooth" });
+      return;
+    }
     if ((el = e.target.closest("[data-list-label]"))) { toggleSet(state.list.labels, el.getAttribute("data-list-label")); renderListFilters(); renderList(); return; }
     if ((el = e.target.closest("[data-list-region]"))) { toggleSet(state.list.regions, el.getAttribute("data-list-region")); renderListFilters(); renderList(); return; }
     if ((el = e.target.closest("#bat2-list-reset"))) { state.list.labels.clear(); state.list.regions.clear(); state.list.q = ""; $("#bat2-q").value = ""; renderListFilters(); renderList(); return; }
@@ -755,7 +764,6 @@
       if ((e.key === "Enter" || e.key === " ") && e.target.matches && e.target.matches(".bat2-card")) { e.preventDefault(); openModal(e.target.getAttribute("data-open")); }
     });
     $("#bat2-q").addEventListener("input", function (e) { state.list.q = e.target.value; renderList(); });
-    $("#bat2-sort").addEventListener("change", function (e) { state.list.sort = e.target.value; renderList(); });
     $("#bat2-start").addEventListener("change", function (e) { state.tour.start = e.target.value; scheduleRecompute(); });
     document.addEventListener("fc-lang-change", function (e) {
       lang = (e.detail && e.detail.lang) || "de";
@@ -773,7 +781,21 @@
     $("#bat2-total").textContent = DATA.places.length;
   }
 
+  function fitBrand() {
+    var logo = document.querySelector(".bat-brand-logo");
+    var inner = document.querySelector(".nav__inner");
+    if (!logo || !inner) return;
+    if (window.innerWidth > 900) { logo.style.fontSize = ""; return; }
+    var cs = getComputedStyle(inner);
+    var avail = inner.clientWidth - parseFloat(cs.paddingLeft) - parseFloat(cs.paddingRight);
+    logo.style.fontSize = "20px";
+    var rg = document.createRange();
+    rg.selectNodeContents(logo);
+    var w = rg.getBoundingClientRect().width;
+    if (w > 0) logo.style.fontSize = Math.min(64, (20 * avail) / w) * 0.995 + "px";
+  }
   function syncNavH() {
+    fitBrand();
     var nav = document.querySelector(".nav");
     if (nav) document.documentElement.style.setProperty("--fc-nav-h", Math.ceil(nav.getBoundingClientRect().height) + "px");
   }
@@ -782,6 +804,7 @@
     syncNavH();
     window.addEventListener("resize", syncNavH);
     window.addEventListener("load", syncNavH);
+    if (document.fonts && document.fonts.ready) document.fonts.ready.then(syncNavH);
     lang = document.body.classList.contains("en") ? "en" : "de";
     fetch("data/berlin-arch-tour.json?v=" + (window.BAT2_VERSION || "1"))
       .then(function (r) { return r.json(); })

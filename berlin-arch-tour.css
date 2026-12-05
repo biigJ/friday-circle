@@ -10,7 +10,9 @@ body.bat-page {
   background: #fff;
   color: var(--bat-black);
 }
-html:has(body.bat-page) { background: #fff; }
+html:has(body.bat-page) { background: #fff; overflow-x: clip; }
+body.bat-page { overflow-x: clip; }
+#bat2-app { overflow-x: clip; }
 body.bat-page.en .de-t, body.bat-page.de .en-t { display: none; }
 html.bat2-noscroll, html.bat2-noscroll body { overflow: hidden; }
 body.bat-page [hidden] { display: none !important; }
@@ -31,7 +33,7 @@ body.bat-page .bat-brand-logo__light { font-weight: 200; }
 .bat-hero { position: relative; min-height: min(62vh, 560px); display: flex; align-items: flex-end; background: var(--bat-black); color: var(--bat-white); overflow: hidden; }
 .bat-hero__img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
 .bat-hero::after { content: ""; position: absolute; inset: 0; background: linear-gradient(180deg, rgba(0,0,0,0) 35%, rgba(0,0,0,.55) 100%); }
-.bat-hero__shell { position: relative; z-index: 1; width: 100%; padding: clamp(40px, 7vw, 88px) 0 clamp(28px, 4vw, 48px); }
+.bat-hero__shell { position: relative; z-index: 1; width: 100%; padding-top: clamp(40px, 7vw, 88px); padding-bottom: clamp(28px, 4vw, 48px); }
 .bat-hero__inner { container-type: inline-size; }
 .bat-hero__eyebrow { font-size: 11px; letter-spacing: .15em; text-transform: uppercase; opacity: .8; margin: 0 0 12px; }
 .bat-hero__title { margin: 0; font-size: clamp(2.2rem, 10vw, 5.2rem); font-weight: 200; line-height: .92; letter-spacing: -.02em; text-transform: uppercase; }
@@ -67,7 +69,7 @@ body.bat-page .bat-brand-logo__light { font-weight: 200; }
 .bat2-filters__top { display: flex; gap: 8px; }
 .bat2-search { flex: 1 1 auto; }
 .bat2-search input, .bat2-sort select, #bat2-start { width: 100%; box-sizing: border-box; padding: 12px 14px; border: 1px solid #cfcdc6; border-radius: 10px; background: #fff; font: 400 16px/1.2 var(--font-sans); color: var(--bat-black); }
-.bat2-sort select { width: auto; }
+.bat2-sortrow { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
 .bat2-filters__more > summary { cursor: pointer; font-size: 12px; font-weight: 600; letter-spacing: .14em; text-transform: uppercase; list-style: none; margin-bottom: 12px; }
 .bat2-filters__more > summary::-webkit-details-marker { display: none; }
 .bat2-filters__more > summary::after { content: " +"; }
@@ -99,9 +101,10 @@ body.bat-page .bat-brand-logo__light { font-weight: 200; }
 .bat2-empty { padding: 40px 0; font-size: 16px; color: var(--bat-muted); }
 
 /* tour layout */
-.bat2-tour { display: grid; gap: 28px; }
+.bat2-tour { display: grid; grid-template-columns: minmax(0, 1fr); gap: 28px; }
+.bat2-tour__controls, .bat2-tour__result { min-width: 0; }
 @media (min-width: 1024px) {
-  .bat2-tour { grid-template-columns: minmax(320px, 400px) 1fr; align-items: start; }
+  .bat2-tour { grid-template-columns: minmax(320px, 400px) minmax(0, 1fr); align-items: start; }
   .bat2-tour__controls { position: sticky; top: calc(var(--fc-nav-h, 64px) + 76px); max-height: calc(100vh - var(--fc-nav-h, 64px) - 96px); overflow: auto; padding-right: 8px; }
 }
 .bat2-tour__controls { display: grid; gap: 20px; align-content: start; }
@@ -129,7 +132,7 @@ body.bat-page .bat-brand-logo__light { font-weight: 200; }
 .bat2-mini { margin-left: auto; padding: 5px 10px; border: 1px solid #cfcdc6; border-radius: 999px; background: #fff; font-size: 12px; cursor: pointer; }
 
 /* result */
-.bat2-tour__result { min-width: 0; display: grid; gap: 16px; align-content: start; }
+.bat2-tour__result { min-width: 0; display: grid; grid-template-columns: minmax(0, 1fr); gap: 16px; align-content: start; }
 .bat2-summary { margin: 0; font-size: 15px; line-height: 1.5; }
 .bat2-summary__hint { display: block; color: var(--bat-muted); font-size: 13px; }
 .bat2-mapwrap { position: relative; isolation: isolate; border-radius: 8px; overflow: hidden; border: 1px solid var(--bat-line); }
@@ -217,10 +220,16 @@ body.bat-page .bat-brand-logo__light { font-weight: 200; }
   .bat2-chiprow::-webkit-scrollbar { display: none; }
   .bat2-chipgroup .bat2-chiprow, #bat2-tour-regions, #bat2-list-regions { -webkit-mask-image: linear-gradient(90deg, #000 85%, transparent); mask-image: linear-gradient(90deg, #000 85%, transparent); }
   .bat2-chip { flex: 0 0 auto; }
-  .bat2-grid { grid-template-columns: 1fr 1fr; gap: 18px 12px; }
+  .bat2-grid { grid-template-columns: minmax(0, 1fr); gap: 14px; }
+  .bat2-card { flex-direction: row; gap: 12px; align-items: flex-start; }
+  .bat2-card__img { flex: 0 0 38%; aspect-ratio: 4 / 3; }
+  .bat2-card__body { flex: 1 1 auto; min-width: 0; padding-top: 0; }
+  .bat2-card__tags .bat2-tag:nth-child(n+2) { display: none; }
+  .bat2-card__meta { font-size: 11px; }
   .bat2-card__name { font-size: 1rem; }
-  .bat2-card__teaser { display: none; }
-  .bat2-card__tags .bat2-tag:nth-child(n+3) { display: none; }
+  .bat2-card__teaser { font-size: 13.5px; display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; }
+  .bat2-card__foot { margin-top: 4px; }
+  .bat2-group { margin-top: 26px; }
   .bat2-map { height: 46vh; }
   .bat2-tl { grid-template-columns: 44px minmax(0, 1fr); gap: 6px; }
   .bat2-tl__card--stop { grid-template-columns: 64px minmax(0, 1fr) 26px; gap: 10px; }
@@ -230,7 +239,11 @@ body.bat-page .bat-brand-logo__light { font-weight: 200; }
   .bat2-modal__facts div { grid-template-columns: 1fr; gap: 2px; }
   .bat2-gal__slide { aspect-ratio: 4 / 3; }
 }
-@media (max-width: 380px) {
-  .bat2-grid { grid-template-columns: 1fr; }
-  .bat2-card__teaser { display: block; }
+
+/* header: wordmark across the full width, language centred */
+@media (max-width: 900px) {
+  body.bat-page .nav__inner { display: flex; flex-direction: column; align-items: stretch; gap: 10px; padding-top: 14px; padding-bottom: 10px; }
+  body.bat-page .nav__logo.bat-brand-logo { align-self: stretch; display: block; text-align: center; white-space: nowrap; line-height: 1; letter-spacing: .06em; }
+  body.bat-page .nav__inner > .nav__cta-bucket { display: flex !important; align-self: center; justify-self: center; width: auto; flex: 0 0 auto; margin: 0; }
+  body.bat-page .nav__lang { width: auto; align-self: center; }
 }

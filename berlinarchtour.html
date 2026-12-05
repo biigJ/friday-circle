@@ -17,7 +17,7 @@
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@200;300;400;500;600;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="styles.css">
 <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" crossorigin="">
-<link rel="stylesheet" href="berlin-arch-tour.css?v=20261205">
+<link rel="stylesheet" href="berlin-arch-tour.css?v=20261205b">
 </head>
 <body class="de bat-page">
 <header class="nav" aria-label="Hauptnavigation">
@@ -72,14 +72,12 @@
           <span class="bat2-vh"><span class="de-t">Suche</span><span class="en-t">Search</span></span>
           <input id="bat2-q" type="search" autocomplete="off" placeholder="Suche: Name, Architekt, Jahr" data-ph-de="Suche: Name, Architekt, Jahr" data-ph-en="Search: name, architect, year">
         </label>
-        <label class="bat2-sort">
-          <span class="bat2-vh"><span class="de-t">Sortierung</span><span class="en-t">Sort</span></span>
-          <select id="bat2-sort">
-            <option value="region">Region</option>
-            <option value="prio">Highlights</option>
-            <option value="name">A–Z</option>
-          </select>
-        </label>
+        </div>
+      <div class="bat2-sortrow" role="group" aria-label="Sortierung">
+        <span class="bat2-chipgroup__title"><span class="de-t">Sortieren</span><span class="en-t">Sort</span></span>
+        <button type="button" class="bat2-chip is-on" data-sort="region" aria-pressed="true">Region</button>
+        <button type="button" class="bat2-chip" data-sort="prio" aria-pressed="false">Highlights</button>
+        <button type="button" class="bat2-chip" data-sort="name" aria-pressed="false">A–Z</button>
       </div>
       <details class="bat2-filters__more" open>
         <summary><span class="de-t">Filter</span><span class="en-t">Filters</span></summary>
@@ -179,8 +177,8 @@
 <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin="" defer></script>
 <script src="nav.js" defer></script>
 <script src="fc-lang.js" defer></script>
-<script>window.BAT2_VERSION = "20261205";</script>
-<script src="berlin-arch-tour.js?v=20261205" defer></script>
+<script>window.BAT2_VERSION = "20261205b";</script>
+<script src="berlin-arch-tour.js?v=20261205b" defer></script>
 <script>
 document.addEventListener("fc-lang-change", function (e) {
   var l = (e.detail && e.detail.lang) || "de";

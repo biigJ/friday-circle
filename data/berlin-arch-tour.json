@@ -1,5 +1,5 @@
 {
- "version": "2026-12-05",
+ "version": "2026-12-05b",
  "labels": {
   "order": [
    "vor1900",
@@ -3471,6 +3471,117 @@
    ],
    "lat": 52.502139,
    "lng": 13.326865
+  },
+  {
+   "id": "x-pfoertner",
+   "name": "Café Pförtner",
+   "bodyDe": "Uferstraße 8, Wedding. Café im Pförtnerhaus der Uferhallen, einem ehemaligen Werkstattgelände der BVG. Nahe Schillerpark und Lobe Block.",
+   "bodyEn": "Uferstraße 8, Wedding. Café in the gatehouse of the Uferhallen, a former BVG workshop site. Near Schillerpark and Lobe Block.",
+   "url": "",
+   "photo": "",
+   "meals": [
+    "breakfast",
+    "lunch"
+   ],
+   "lat": 52.552618,
+   "lng": 13.374171
+  },
+  {
+   "id": "x-arminius",
+   "name": "Arminiusmarkthalle",
+   "bodyDe": "Arminiusstraße 2 bis 4, Moabit. Markthalle von 1891 mit Ständen und kleinen Restaurants unter der Eisenkonstruktion. Nahe ZK/U und Turbinenhalle.",
+   "bodyEn": "Arminiusstraße 2 to 4, Moabit. Market hall of 1891 with stalls and small restaurants beneath the iron structure. Near ZK/U and the Turbine Hall.",
+   "url": "https://www.arminiusmarkthalle.com/",
+   "photo": "",
+   "meals": [
+    "lunch",
+    "dinner"
+   ],
+   "lat": 52.527454,
+   "lng": 13.338539
+  },
+  {
+   "id": "x-kaefer",
+   "name": "Käfer Dachgarten-Restaurant",
+   "bodyDe": "Platz der Republik 1, im Reichstagsgebäude neben der Kuppel. Nur mit Reservierung, der Zugang läuft über die Sicherheitskontrolle des Bundestags.",
+   "bodyEn": "Platz der Republik 1, in the Reichstag next to the dome. Reservation required; access is through the Bundestag security check.",
+   "url": "https://dachgarten-restaurant.feinkost-kaefer.de/",
+   "photo": "",
+   "meals": [
+    "breakfast",
+    "lunch",
+    "dinner"
+   ],
+   "lat": 52.51861,
+   "lng": 13.37618
+  },
+  {
+   "id": "x-orangerie",
+   "name": "Orangerie Neukölln im Körnerpark",
+   "bodyDe": "Schierker Straße 8, Neukölln. Café in der Orangerie des Körnerparks, einem neobarocken Park in einer ehemaligen Kiesgrube. Saisonal, Zeiten vorab prüfen.",
+   "bodyEn": "Schierker Straße 8, Neukölln. Café in the orangery of Körnerpark, a neo-baroque park in a former gravel pit. Seasonal, check opening hours.",
+   "url": "",
+   "photo": "",
+   "meals": [
+    "breakfast",
+    "lunch"
+   ],
+   "lat": 52.470774,
+   "lng": 13.436805
+  },
+  {
+   "id": "x-josephroth",
+   "name": "Joseph-Roth-Diele",
+   "bodyDe": "Potsdamer Straße 75, Tiergarten. Literaturcafé zu Ehren von Joseph Roth, günstiger Mittagstisch, wenige Minuten vom Kulturforum. Meist nur werktags.",
+   "bodyEn": "Potsdamer Straße 75, Tiergarten. Literary café honouring Joseph Roth, affordable lunch, a few minutes from the Kulturforum. Usually weekdays only.",
+   "url": "",
+   "photo": "",
+   "meals": [
+    "breakfast",
+    "lunch"
+   ],
+   "lat": 52.502597,
+   "lng": 13.365607
+  },
+  {
+   "id": "x-katerschmaus",
+   "name": "Katerschmaus",
+   "bodyDe": "Holzmarktstraße 25, Friedrichshain. Restaurant im Holzmarkt-Dorf an der Spree, auf dem Gelände der früheren Bar 25. Nahe East Side Gallery.",
+   "bodyEn": "Holzmarktstraße 25, Friedrichshain. Restaurant in the Holzmarkt village on the Spree, on the site of the former Bar 25. Near the East Side Gallery.",
+   "url": "",
+   "photo": "",
+   "meals": [
+    "dinner"
+   ],
+   "lat": 52.511704,
+   "lng": 13.426388
+  },
+  {
+   "id": "x-markthalleneun",
+   "name": "Markthalle Neun",
+   "bodyDe": "Eisenbahnstraße 42 bis 43, Kreuzberg. Markthalle von 1891, mittags Stände und Kantine, donnerstags abends Street Food Thursday.",
+   "bodyEn": "Eisenbahnstraße 42 to 43, Kreuzberg. Market hall of 1891, stalls and canteen at lunchtime, Street Food Thursday on Thursday evenings.",
+   "url": "https://markthalleneun.de/",
+   "photo": "",
+   "meals": [
+    "lunch",
+    "dinner"
+   ],
+   "lat": 52.502027,
+   "lng": 13.432033
+  },
+  {
+   "id": "x-konnopke",
+   "name": "Konnopke's Imbiss",
+   "bodyDe": "Schönhauser Allee 44b, Prenzlauer Berg. Currywurst unter dem Hochbahnviadukt der U2, seit 1930 in Familienhand.",
+   "bodyEn": "Schönhauser Allee 44b, Prenzlauer Berg. Currywurst beneath the U2 elevated viaduct, family-run since 1930.",
+   "url": "https://www.konnopke-imbiss.de/",
+   "photo": "",
+   "meals": [
+    "lunch"
+   ],
+   "lat": 52.540413,
+   "lng": 13.412559
   }
  ]
 }
