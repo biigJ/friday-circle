@@ -303,13 +303,10 @@ body.bat-page .bat-brand-logo__light { font-weight: 200; }
 }
 
 /* ---------- Konto, Redaktion, Admin ---------- */
-.bat2-menu__tab--acct { flex: 0 0 auto; margin-left: auto; display: inline-flex; align-items: center; justify-content: center; gap: 8px; }
-.bat2-acct-dot { display: inline-grid; place-items: center; width: 22px; height: 22px; border-radius: 50%; background: var(--bat-red); color: #fff; font-size: 12px; letter-spacing: 0; }
-.bat2-menu__tab.is-active .bat2-acct-dot { background: #fff; color: var(--bat-black); }
-@media (max-width: 640px) {
-  .bat2-menu__tab--acct { padding: 11px 12px; }
-  .bat2-acct-name { display: none; }
-}
+body.bat-page .nav__cta-bucket { align-items: stretch; gap: 8px; }
+.bat-acct-btn { display: inline-flex; align-items: center; gap: 6px; padding: 0.35rem 0.75rem; border: 1px solid color-mix(in srgb, var(--text) 18%, #fff); border-radius: 999px; background: transparent; color: var(--text); font: 600 0.62rem/1 var(--font-sans); letter-spacing: 0.1em; text-transform: uppercase; cursor: pointer; white-space: nowrap; }
+.bat-acct-btn.is-active { background: var(--text); color: var(--bg); border-color: var(--text); }
+.bat2-acct-dot { display: inline-grid; place-items: center; width: 1.35em; height: 1.35em; margin-left: -0.35rem; border-radius: 50%; background: var(--bat-red); color: #fff; font-size: 0.95em; letter-spacing: 0; }
 .bat2-btn--sm { padding: 8px 12px; font-size: 12px; }
 .bat2-btn[disabled] { opacity: .5; cursor: default; }
 .bat2-acct { padding: 28px 0 60px; }
