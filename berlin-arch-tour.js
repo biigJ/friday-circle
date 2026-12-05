@@ -32,6 +32,10 @@
       pins: new Set(),
       excluded: new Set(),
       activeDay: 0,
+      manual: null,
+      addQuery: "",
+      addAll: false,
+      addLimit: 12,
     },
   };
   var plan = null;
@@ -227,10 +231,27 @@
     return { route: twoOpt(g.route), left: g.left };
   }
 
+  function dayRegion(route) {
+    var cnt = {};
+    route.forEach(function (p) { cnt[p.region] = (cnt[p.region] || 0) + 1; });
+    return Object.keys(cnt).sort(function (a, c) { return cnt[c] - cnt[a]; })[0] || null;
+  }
+  function manualPlan(cand) {
+    var used = {};
+    var days = state.tour.manual.map(function (ids, i) {
+      var route = ids.map(byId).filter(Boolean);
+      route.forEach(function (p) { used[p.id] = i; });
+      return scheduleDay({ route: route, mainRegion: dayRegion(route) }, i);
+    });
+    var unplanned = cand.filter(function (p) { return used[p.id] == null; }).sort(function (a, b) { return score(b) - score(a); });
+    return { days: days, unplanned: unplanned, candidates: cand, manual: true, used: used };
+  }
+
   function makePlan() {
     var T = state.tour;
     var cand = candidates();
-    if (!cand.length) return { days: [], unplanned: [], candidates: [] };
+    if (T.manual) return manualPlan(cand);
+    if (!cand.length) return { days: [], unplanned: [], candidates: [], used: {} };
     var D = T.days;
     var built = [];
     var unplanned = [];
@@ -292,14 +313,11 @@
       best.b.route = twoOpt(best.b.route);
       return false;
     });
-    built.forEach(function (b) {
-      var cnt = {};
-      b.route.forEach(function (p) { cnt[p.region] = (cnt[p.region] || 0) + 1; });
-      b.mainRegion = Object.keys(cnt).sort(function (a, c) { return cnt[c] - cnt[a]; })[0];
-    });
+    var used = {};
+    built.forEach(function (b, i) { b.mainRegion = dayRegion(b.route); b.route.forEach(function (p) { used[p.id] = i; }); });
     var days = built.map(function (b, i) { return scheduleDay(b, i); });
     unplanned.sort(function (a, b) { return score(b) - score(a); });
-    return { days: days, unplanned: unplanned, candidates: cand };
+    return { days: days, unplanned: unplanned, candidates: cand, used: used };
   }
 
   function nearestDining(meal, from, to, maxKm) {
@@ -317,6 +335,9 @@
   function scheduleDay(b, idx) {
     var T = state.tour;
     var route = b.route;
+    if (!route.length) {
+      return { idx: idx, color: DAY_COLORS[idx % DAY_COLORS.length], route: [], items: [], net: 0, visit: 0, travel: 0, end: parseClock(T.start), region: null };
+    }
     var items = [];
     var now = parseClock(T.start);
     var netVisit = 0, netTravel = 0;
@@ -382,8 +403,9 @@
       p.set("p", ["breakfast", "lunch", "dinner"].filter(function (k) { return T.pauses[k]; }).map(function (k) { return k[0]; }).join(""));
       if (T.pins.size) p.set("pin", Array.from(T.pins).join(","));
       if (T.excluded.size) p.set("x", Array.from(T.excluded).join(","));
+      if (T.manual) p.set("plan", T.manual.map(function (ids) { return ids.join("."); }).join("~"));
     }
-    history.replaceState(null, "", "#" + p.toString());
+    history.replaceState(null, "", location.pathname + location.search + "#" + p.toString());
   }
   function decodeState() {
     var h = location.hash.replace(/^#/, "");
@@ -404,6 +426,10 @@
     }
     if (p.get("pin")) T.pins = new Set(p.get("pin").split(",").filter(valid));
     if (p.get("x")) T.excluded = new Set(p.get("x").split(",").filter(valid));
+    if (p.get("plan") != null) {
+      T.manual = p.get("plan").split("~").slice(0, 10).map(function (x) { return x ? x.split(".").filter(valid) : []; });
+      if (!T.manual.length) T.manual = null; else T.days = T.manual.length;
+    }
   }
 
   /* ---------- rendering: shared ---------- */
@@ -506,8 +532,9 @@
       "<div><dt>" + esc(t("Region", "Area")) + "</dt><dd>" + esc(regionName(p.region)) + "</dd></div>" +
       "<div><dt>" + esc(t("Zeit vor Ort", "Time on site")) + "</dt><dd>" + esc(t("ca. ", "approx. ") + fmtMin(p.dur)) + "</dd></div></dl>" +
       '<div class="bat2-modal__actions">' +
-      '<button type="button" class="bat2-btn' + (pinned ? " is-on" : "") + '" data-pin="' + esc(p.id) + '">' + (pinned ? "★ " + esc(t("Gemerkt für die Tour", "Saved for the tour")) : "☆ " + esc(t("Für die Tour merken", "Save for the tour"))) + "</button>" +
+      (state.view === "tour" && plan && plan.days.length ? "" : '<button type="button" class="bat2-btn' + (pinned ? " is-on" : "") + '" data-pin="' + esc(p.id) + '">' + (pinned ? "★ " + esc(t("Gemerkt für die Tour", "Saved for the tour")) : "☆ " + esc(t("Für die Tour merken", "Save for the tour"))) + "</button>") +
       '<a class="bat2-btn bat2-btn--ghost" href="' + mapsUrl + '" target="_blank" rel="noopener">' + esc(t("In Google Maps öffnen", "Open in Google Maps")) + " ↗</a></div>" +
+      modalDayHTML(p) +
       (p.credit ? '<p class="bat2-modal__credit">' + esc(t("Foto: ", "Photo: ")) + (p.creditUrl ? '<a href="' + esc(p.creditUrl) + '" target="_blank" rel="noopener">' + esc(p.credit) + "</a>" : esc(p.credit)) + "</p>" : "") +
       "</div>";
     var m = $("#bat2-modal");
@@ -515,6 +542,16 @@
     document.documentElement.classList.add("bat2-noscroll");
     $(".bat2-modal__close", m).focus();
     wireGallery($("[data-gal]", m));
+  }
+  function modalDayHTML(p) {
+    if (state.view !== "tour" || !plan || !plan.days.length) return "";
+    var inDay = plan.used ? plan.used[p.id] : null;
+    var html = '<div class="bat2-modal__days"><span class="bat2-chipgroup__title">' + esc(inDay != null ? t("Eingeplant in " + dayLabel(inDay) + ". Verschieben:", "Planned on " + dayLabel(inDay) + ". Move:") : t("In die Tour aufnehmen:", "Add to the tour:")) + '</span><div class="bat2-chiprow">';
+    plan.days.forEach(function (d, i) {
+      html += '<button type="button" class="bat2-chip' + (inDay === i ? " is-on" : "") + '" data-add="' + esc(p.id) + '" data-target="' + i + '"' + (inDay === i ? " disabled" : "") + ">" + esc(dayLabel(i)) + "</button>";
+    });
+    if (plan.days.length < 7) html += '<button type="button" class="bat2-chip" data-add="' + esc(p.id) + '" data-target="new">' + esc(t("+ neuer Tag", "+ new day")) + "</button>";
+    return html + "</div></div>";
   }
   function closeModal() {
     var m = $("#bat2-modal");
@@ -551,7 +588,7 @@
     $("#bat2-tour-regions-wrap").hidden = T.mode !== "region";
     $("#bat2-tour-regions").innerHTML = chipsHTML(Object.keys(DATA.regions), T.regions, "data-tour-region", regionName);
     $("#bat2-tour-labels").innerHTML = labelGroupsHTML(T.labels, "data-tour-label");
-    $("#bat2-days-val").textContent = T.days;
+    $("#bat2-days-val").textContent = T.manual ? T.manual.length : T.days;
     $("#bat2-start").value = T.start;
     ["breakfast", "lunch", "dinner"].forEach(function (k) {
       var el = $('[data-pause="' + k + '"]');
@@ -586,27 +623,53 @@
     return "https://www.google.com/maps/dir/" + pts.join("/") + "/";
   }
 
+  function dayLabel(i) { return t("Tag ", "Day ") + (i + 1); }
   function renderPlan() {
     var T = state.tour;
     var box = $("#bat2-plan");
     var cand = plan.candidates.length;
     var planned = plan.days.reduce(function (s, d) { return s + d.route.length; }, 0);
-    $("#bat2-summary").innerHTML = cand ?
-      "<strong>" + planned + "</strong> " + esc(t("von", "of")) + " " + cand + " " + esc(t("passenden Projekten in", "matching projects in")) + " <strong>" + plan.days.length + "</strong> " + esc(t(plan.days.length === 1 ? "Tag" : "Tagen", plan.days.length === 1 ? "day" : "days")) +
-      (plan.days.length < T.days ? '<span class="bat2-summary__hint">' + esc(t("Für diese Auswahl reichen " + plan.days.length + " Tage.", "This selection fits into " + plan.days.length + " days.")) + "</span>" : "") :
-      esc(t("Keine Projekte für diese Auswahl. Themen oder Regionen erweitern.", "No projects for this selection. Widen themes or areas."));
+    var sum;
+    if (plan.manual) {
+      sum = "<strong>" + esc(t("Eigene Planung", "Your own plan")) + ":</strong> " + planned + " " + esc(t("Orte in", "places in")) + " " + plan.days.length + " " + esc(t(plan.days.length === 1 ? "Tag" : "Tagen", plan.days.length === 1 ? "day" : "days")) +
+        ' <button type="button" class="bat2-mini" data-replan>↺ ' + esc(t("Neu vorschlagen", "Suggest again")) + "</button>" +
+        '<span class="bat2-summary__hint">' + esc(t("Filter ändern jetzt nur die Vorschläge unten. Neu vorschlagen verwirft deine Änderungen.", "Filters now only change the suggestions below. Suggest again discards your changes.")) + "</span>";
+    } else if (cand) {
+      sum = "<strong>" + planned + "</strong> " + esc(t("von", "of")) + " " + cand + " " + esc(t("passenden Projekten in", "matching projects in")) + " <strong>" + plan.days.length + "</strong> " + esc(t(plan.days.length === 1 ? "Tag" : "Tagen", plan.days.length === 1 ? "day" : "days")) +
+        '<span class="bat2-summary__hint">' + esc(t("Vorschlag. Orte verschieben, sortieren, entfernen oder unten hinzufügen: dann wird es deine eigene Planung.", "Suggestion. Move, reorder, remove or add places below: it then becomes your own plan.")) + "</span>";
+    } else {
+      sum = esc(t("Keine Projekte für diese Auswahl. Themen oder Regionen erweitern.", "No projects for this selection. Widen themes or areas."));
+    }
+    $("#bat2-summary").innerHTML = sum;
     if (!plan.days.length) { box.innerHTML = ""; return; }
+    var nDays = plan.days.length;
     var tabs = '<div class="bat2-daytabs" role="tablist">' + plan.days.map(function (d, i) {
-      return '<button type="button" role="tab" class="bat2-daytab' + (i === T.activeDay ? " is-active" : "") + '" data-day="' + i + '" aria-selected="' + (i === T.activeDay) + '" style="--day:' + d.color + '">' +
-        '<span class="bat2-daytab__n">' + esc(t("Tag", "Day")) + " " + (i + 1) + "</span>" +
-        '<span class="bat2-daytab__r">' + esc(regionName(d.region)) + "</span>" +
+      return '<button type="button" role="tab" class="bat2-daytab' + (i === T.activeDay ? " is-active" : "") + (d.net > CAP + 10 ? " is-over" : "") + '" data-day="' + i + '" aria-selected="' + (i === T.activeDay) + '" style="--day:' + d.color + '">' +
+        '<span class="bat2-daytab__n">' + esc(dayLabel(i)) + "</span>" +
+        '<span class="bat2-daytab__r">' + esc(d.region ? regionName(d.region) : t("noch leer", "still empty")) + "</span>" +
         '<span class="bat2-daytab__m">' + d.route.length + " " + esc(t("Orte", "stops")) + " · " + esc(fmtMin(d.net)) + "</span></button>";
-    }).join("") + "</div>";
+    }).join("") + (nDays < 7 ? '<button type="button" class="bat2-daytab bat2-daytab--add" data-addday>+ ' + esc(t("Tag", "Day")) + "</button>" : "") + "</div>";
     var d = plan.days[T.activeDay];
-    var tl = '<div class="bat2-daysum" style="--day:' + d.color + '">' +
-      "<div><strong>" + esc(fmtMin(d.net)) + "</strong> " + esc(t("netto", "net")) + " <span>(" + esc(t("Besichtigung", "visits")) + " " + esc(fmtMin(d.visit)) + " · " + esc(t("Wege", "transfers")) + " " + esc(fmtMin(d.travel)) + ")</span></div>" +
-      "<div>" + clock(parseClock(T.start)) + "–" + clock(d.end) + " " + esc(t("mit Pausen", "incl. breaks")) + "</div>" +
-      '<a class="bat2-link" href="' + gmapsDayUrl(d) + '" target="_blank" rel="noopener">' + esc(t("Route in Google Maps", "Route in Google Maps")) + " ↗</a></div>";
+    var over = d.net > CAP + 10;
+    var tl = '<div class="bat2-daysum' + (over ? " is-over" : "") + '" style="--day:' + d.color + '">' +
+      "<div><strong>" + esc(fmtMin(d.net)) + "</strong> " + esc(t("netto", "net")) + " <span>(" + esc(t("Besichtigung", "visits")) + " " + esc(fmtMin(d.visit)) + " · " + esc(t("Wege", "transfers")) + " " + esc(fmtMin(d.travel)) + ")</span>" +
+      (over ? ' <em class="bat2-over">' + esc(t("länger als 6 h", "longer than 6 h")) + "</em>" : "") + "</div>" +
+      (d.route.length ? "<div>" + clock(parseClock(T.start)) + "–" + clock(d.end) + " " + esc(t("mit Pausen", "incl. breaks")) + "</div>" : "") +
+      '<div class="bat2-daysum__actions">' +
+      (d.route.length > 2 ? '<button type="button" class="bat2-mini" data-optimize="' + T.activeDay + '">⇅ ' + esc(t("Reihenfolge optimieren", "Optimise order")) + "</button>" : "") +
+      (d.route.length ? '<a class="bat2-link" href="' + gmapsDayUrl(d) + '" target="_blank" rel="noopener">' + esc(t("Route in Google Maps", "Route in Google Maps")) + " ↗</a>" : "") +
+      (nDays > 1 ? '<button type="button" class="bat2-mini bat2-mini--muted" data-delday="' + T.activeDay + '">' + esc(t("Tag löschen", "Delete day")) + "</button>" : "") +
+      "</div></div>";
+    if (!d.route.length) {
+      tl += '<p class="bat2-empty bat2-empty--day">' + esc(t("Dieser Tag ist noch leer. Füge unten Orte hinzu oder tippe auf einen grauen Punkt in der Karte.", "This day is still empty. Add places below or tap a grey dot on the map.")) + "</p>";
+    }
+    var dayOpts = function (cur) {
+      var o = "";
+      for (var k = 0; k < nDays; k++) o += '<option value="' + k + '"' + (k === cur ? " selected" : "") + ">" + esc(dayLabel(k)) + "</option>";
+      if (nDays < 7) o += '<option value="new">' + esc(t("+ neuer Tag", "+ new day")) + "</option>";
+      o += '<option value="out">' + esc(t("aus dem Plan nehmen", "remove from plan")) + "</option>";
+      return o;
+    };
     tl += '<ol class="bat2-timeline" style="--day:' + d.color + '">' + d.items.map(function (it) {
       if (it.kind === "travel") return '<li class="bat2-tl bat2-tl--travel"><span class="bat2-tl__time"></span><span class="bat2-tl__line">' + (it.tr.mode === "walk" ? "🚶 " : "🚆 ") + esc(travelLabel(it.tr)) + "</span></li>";
       if (it.kind === "meal") {
@@ -619,24 +682,82 @@
       }
       var p = it.place;
       var pinned = T.pins.has(p.id);
+      var first = it.n === 1, last = it.n === d.route.length;
       return '<li class="bat2-tl bat2-tl--stop"><span class="bat2-tl__time">' + clock(it.start) + '</span><div class="bat2-tl__card bat2-tl__card--stop">' +
         '<span class="bat2-tl__num">' + it.n + "</span>" +
         '<button type="button" class="bat2-tl__thumb" data-open="' + esc(p.id) + '" aria-label="' + esc(nameOf(p)) + '">' + imgTag(p.photos[0], nameOf(p), "") + "</button>" +
         '<div class="bat2-tl__txt"><p class="bat2-tl__kicker">' + esc(p.meta) + " · " + esc(fmtMin(p.dur)) + (pinned ? " · ★" : "") + "</p>" +
         '<h4><button type="button" class="bat2-linkbtn" data-open="' + esc(p.id) + '">' + esc(nameOf(p)) + "</button></h4>" +
-        "<p>" + esc(field(p, "teaser")) + "</p></div>" +
-        '<button type="button" class="bat2-tl__x" data-exclude="' + esc(p.id) + '" title="' + esc(t("Aus der Tour nehmen", "Remove from tour")) + '" aria-label="' + esc(t("Aus der Tour nehmen", "Remove from tour")) + '">×</button>' +
+        "<p>" + esc(field(p, "teaser")) + "</p>" +
+        '<div class="bat2-tl__ctrl">' +
+        '<button type="button" class="bat2-ic" data-step="' + esc(p.id) + '" data-dir="-1"' + (first ? " disabled" : "") + ' aria-label="' + esc(t("früher", "earlier")) + '">↑</button>' +
+        '<button type="button" class="bat2-ic" data-step="' + esc(p.id) + '" data-dir="1"' + (last ? " disabled" : "") + ' aria-label="' + esc(t("später", "later")) + '">↓</button>' +
+        '<label class="bat2-move"><span class="bat2-vh">' + esc(t("Tag wählen", "Choose day")) + '</span><select data-move="' + esc(p.id) + '">' + dayOpts(T.activeDay) + "</select></label>" +
+        "</div></div>" +
+        '<button type="button" class="bat2-tl__x" data-remove="' + esc(p.id) + '" title="' + esc(t("Aus dem Plan nehmen", "Remove from plan")) + '" aria-label="' + esc(t("Aus dem Plan nehmen", "Remove from plan")) + '">×</button>' +
         "</div></li>";
     }).join("") + "</ol>";
-    var un = "";
-    if (plan.unplanned.length) {
-      un = '<details class="bat2-unplanned"><summary>' + plan.unplanned.length + " " + esc(t("passende Projekte haben keinen Platz mehr", "matching projects did not fit")) + "</summary>" +
-        '<p class="bat2-unplanned__hint">' + esc(t("Einen Tag ergänzen oder einzelne Orte merken: gemerkte Orte werden immer eingeplant.", "Add a day or save single places: saved places are always included.")) + "</p><ul>" +
-        plan.unplanned.map(function (p) {
-          return '<li><button type="button" class="bat2-linkbtn" data-open="' + esc(p.id) + '">' + esc(nameOf(p)) + "</button> <span>" + esc(regionName(p.region)) + '</span><button type="button" class="bat2-mini" data-pin="' + esc(p.id) + '">☆ ' + esc(t("merken", "save")) + "</button></li>";
-        }).join("") + "</ul></details>";
-    }
-    box.innerHTML = tabs + tl + un;
+    var add = '<section class="bat2-add" style="--day:' + d.color + '">' +
+      '<h3 class="bat2-add__title">' + esc(t("Orte zu " + dayLabel(T.activeDay) + " hinzufügen", "Add places to " + dayLabel(T.activeDay))) + "</h3>" +
+      '<div class="bat2-add__bar"><input id="bat2-add-q" type="search" autocomplete="off" value="' + esc(T.addQuery) + '" placeholder="' + esc(t("Name, Architekt, Ort", "Name, architect, place")) + '">' +
+      '<button type="button" class="bat2-chip' + (T.addAll ? " is-on" : "") + '" data-addall aria-pressed="' + T.addAll + '">' + esc(t("auch außerhalb der Filter", "beyond filters too")) + "</button></div>" +
+      '<p class="bat2-add__hint">' + esc(d.route.length ? t("Sortiert nach Entfernung zur Route von " + dayLabel(T.activeDay) + ".", "Sorted by distance to the route of " + dayLabel(T.activeDay) + ".") : t("Sortiert nach Bedeutung.", "Sorted by significance.")) + "</p>" +
+      '<ul class="bat2-addlist" id="bat2-addlist">' + addListHTML() + "</ul></section>";
+    box.innerHTML = tabs + tl + add;
+  }
+
+  function addListHTML() {
+    var T = state.tour;
+    var d = plan.days[T.activeDay];
+    var used = plan.used || {};
+    var pool = (T.addAll ? DATA.places : plan.candidates).filter(function (p) { return used[p.id] == null; });
+    var q = T.addQuery.trim().toLowerCase();
+    if (q) pool = pool.filter(function (p) { return (p.nameDe + " " + p.nameEn + " " + p.meta + " " + regionName(p.region)).toLowerCase().indexOf(q) >= 0; });
+    var dist = function (p) { return d && d.route.length ? Math.min.apply(null, d.route.map(function (r) { return km(r, p); })) : null; };
+    pool = pool.map(function (p) { return { p: p, d: dist(p) }; });
+    pool.sort(function (a, b) { return a.d != null ? a.d - b.d : score(b.p) - score(a.p); });
+    if (!pool.length) return '<li class="bat2-addlist__empty">' + esc(t("Keine weiteren Orte. Filter erweitern oder 'auch außerhalb der Filter' wählen.", "No more places. Widen filters or choose 'beyond filters too'.")) + "</li>";
+    var html = pool.slice(0, T.addLimit).map(function (x) {
+      var p = x.p;
+      return '<li class="bat2-addlist__item"><button type="button" class="bat2-addlist__thumb" data-open="' + esc(p.id) + '" aria-label="' + esc(nameOf(p)) + '">' + imgTag(p.photos[0], nameOf(p), "") + "</button>" +
+        '<div class="bat2-addlist__txt"><button type="button" class="bat2-linkbtn" data-open="' + esc(p.id) + '">' + esc(nameOf(p)) + "</button>" +
+        "<span>" + esc(regionName(p.region)) + (x.d != null ? " · " + x.d.toFixed(1).replace(".", lang === "en" ? "." : ",") + " km" : "") + " · " + esc(fmtMin(p.dur)) + "</span></div>" +
+        '<button type="button" class="bat2-addbtn" data-add="' + esc(p.id) + '" data-target="' + T.activeDay + '" aria-label="' + esc(t("Zu " + dayLabel(T.activeDay) + " hinzufügen", "Add to " + dayLabel(T.activeDay))) + '">+</button></li>';
+    }).join("");
+    if (pool.length > T.addLimit) html += '<li><button type="button" class="bat2-linkbtn" data-addmore>' + esc(t("Weitere " + (pool.length - T.addLimit) + " anzeigen", "Show " + (pool.length - T.addLimit) + " more")) + "</button></li>";
+    return html;
+  }
+
+  /* ---------- manual editing ---------- */
+  function ensureManual() {
+    var T = state.tour;
+    if (T.manual) return;
+    T.manual = plan.days.map(function (d) { return d.route.map(function (p) { return p.id; }); });
+    if (!T.manual.length) T.manual.push([]);
+  }
+  function locate(id) {
+    var M = state.tour.manual;
+    for (var i = 0; i < M.length; i++) { var k = M[i].indexOf(id); if (k >= 0) return { day: i, pos: k }; }
+    return null;
+  }
+  function removeFromPlan(id) { var l = locate(id); if (l) state.tour.manual[l.day].splice(l.pos, 1); }
+  function addToDay(id, di, stay) {
+    ensureManual();
+    var T = state.tour;
+    removeFromPlan(id);
+    T.excluded.delete(id);
+    if (di === "new" || di >= T.manual.length) { if (T.manual.length >= 7) return; T.manual.push([]); di = T.manual.length - 1; }
+    var route = T.manual[di].map(byId).filter(Boolean);
+    var ins = bestInsertion(route, byId(id));
+    T.manual[di].splice(ins.pos, 0, id);
+    T.days = T.manual.length;
+    if (!stay) T.activeDay = di;
+  }
+  function editDone() {
+    state.tour.days = state.tour.manual ? state.tour.manual.length : state.tour.days;
+    renderTourControls();
+    recompute();
+    if (modalId) openModal(modalId);
   }
 
   /* ---------- Map ---------- */
@@ -737,13 +858,50 @@
     if ((el = e.target.closest("[data-mode]"))) { state.tour.mode = el.getAttribute("data-mode"); renderTourControls(); scheduleRecompute(); return; }
     if ((el = e.target.closest("[data-tour-label]"))) { toggleSet(state.tour.labels, el.getAttribute("data-tour-label")); renderTourControls(); scheduleRecompute(); return; }
     if ((el = e.target.closest("[data-tour-region]"))) { toggleSet(state.tour.regions, el.getAttribute("data-tour-region")); renderTourControls(); scheduleRecompute(); return; }
-    if ((el = e.target.closest("[data-days]"))) { state.tour.days = Math.min(7, Math.max(1, state.tour.days + +el.getAttribute("data-days"))); renderTourControls(); scheduleRecompute(); return; }
+    if ((el = e.target.closest("[data-days]"))) {
+      var T2 = state.tour, dd2 = +el.getAttribute("data-days");
+      if (T2.manual) {
+        if (dd2 > 0 && T2.manual.length < 7) T2.manual.push([]);
+        if (dd2 < 0 && T2.manual.length > 1) T2.manual.pop();
+        if (T2.activeDay >= T2.manual.length) T2.activeDay = T2.manual.length - 1;
+        editDone(); return;
+      }
+      T2.days = Math.min(7, Math.max(1, T2.days + dd2)); renderTourControls(); scheduleRecompute(); return;
+    }
     if ((el = e.target.closest("[data-pause]"))) { var k = el.getAttribute("data-pause"); state.tour.pauses[k] = !state.tour.pauses[k]; renderTourControls(); scheduleRecompute(); return; }
     if ((el = e.target.closest("[data-day]"))) { state.tour.activeDay = +el.getAttribute("data-day"); renderPlan(); renderMap(); encodeState(); return; }
-    if ((el = e.target.closest("[data-exclude]"))) { var id = el.getAttribute("data-exclude"); state.tour.excluded.add(id); state.tour.pins.delete(id); renderTabs(); renderTourControls(); scheduleRecompute(); return; }
+    if ((el = e.target.closest("[data-add]"))) {
+      var tg = el.getAttribute("data-target");
+      addToDay(el.getAttribute("data-add"), tg === "new" ? "new" : +tg);
+      editDone(); return;
+    }
+    if ((el = e.target.closest("[data-remove]"))) { ensureManual(); removeFromPlan(el.getAttribute("data-remove")); editDone(); return; }
+    if ((el = e.target.closest("[data-step]"))) {
+      ensureManual();
+      var l = locate(el.getAttribute("data-step")), dir = +el.getAttribute("data-dir");
+      if (l) { var arr = state.tour.manual[l.day], j = l.pos + dir; if (j >= 0 && j < arr.length) { var tmp = arr[j]; arr[j] = arr[l.pos]; arr[l.pos] = tmp; } }
+      editDone(); return;
+    }
+    if ((el = e.target.closest("[data-optimize]"))) {
+      ensureManual();
+      var di = +el.getAttribute("data-optimize"), r = [];
+      state.tour.manual[di].map(byId).forEach(function (p) { var ins = bestInsertion(r, p); r.splice(ins.pos, 0, p); });
+      state.tour.manual[di] = twoOpt(r).map(function (p) { return p.id; });
+      editDone(); return;
+    }
+    if ((el = e.target.closest("[data-addday]"))) { ensureManual(); if (state.tour.manual.length < 7) { state.tour.manual.push([]); state.tour.activeDay = state.tour.manual.length - 1; } editDone(); return; }
+    if ((el = e.target.closest("[data-delday]"))) {
+      ensureManual();
+      var dd = +el.getAttribute("data-delday");
+      if (state.tour.manual.length > 1) { state.tour.manual.splice(dd, 1); state.tour.activeDay = Math.max(0, dd - 1); }
+      editDone(); return;
+    }
+    if ((el = e.target.closest("[data-replan]"))) { state.tour.manual = null; editDone(); return; }
+    if ((el = e.target.closest("[data-addall]"))) { state.tour.addAll = !state.tour.addAll; state.tour.addLimit = 12; renderPlan(); renderMap(); return; }
+    if ((el = e.target.closest("[data-addmore]"))) { state.tour.addLimit += 24; $("#bat2-addlist").innerHTML = addListHTML(); return; }
     if ((el = e.target.closest("[data-unexclude]"))) { state.tour.excluded.delete(el.getAttribute("data-unexclude")); renderTourControls(); scheduleRecompute(); return; }
     if ((el = e.target.closest("#bat2-tour-reset"))) {
-      var T = state.tour; T.labels.clear(); T.regions.clear(); T.pins.clear(); T.excluded.clear(); T.days = 3; T.mode = "thema";
+      var T = state.tour; T.labels.clear(); T.regions.clear(); T.pins.clear(); T.excluded.clear(); T.days = 3; T.mode = "thema"; T.manual = null; T.activeDay = 0;
       renderTabs(); renderTourControls(); scheduleRecompute(); return;
     }
     if ((el = e.target.closest("#bat2-share"))) {
@@ -765,6 +923,18 @@
     });
     $("#bat2-q").addEventListener("input", function (e) { state.list.q = e.target.value; renderList(); });
     $("#bat2-start").addEventListener("change", function (e) { state.tour.start = e.target.value; scheduleRecompute(); });
+    document.addEventListener("input", function (e) {
+      if (e.target.id === "bat2-add-q") { state.tour.addQuery = e.target.value; state.tour.addLimit = 12; $("#bat2-addlist").innerHTML = addListHTML(); }
+    });
+    document.addEventListener("change", function (e) {
+      var sel = e.target.closest && e.target.closest("select[data-move]");
+      if (!sel) return;
+      var id = sel.getAttribute("data-move"), v = sel.value;
+      ensureManual();
+      if (v === "out") removeFromPlan(id);
+      else addToDay(id, v === "new" ? "new" : +v, true);
+      editDone();
+    });
     document.addEventListener("fc-lang-change", function (e) {
       lang = (e.detail && e.detail.lang) || "de";
       renderAll();
