@@ -1,0 +1,3476 @@
+{
+ "version": "2026-12-05",
+ "labels": {
+  "order": [
+   "vor1900",
+   "vor1939",
+   "brd",
+   "ddr",
+   "nach1990",
+   "moderne",
+   "postmoderne",
+   "neoklassizismus",
+   "expressionismus",
+   "zeitgenoessisch",
+   "dekonstruktivismus",
+   "ausstellung",
+   "zugaenglich",
+   "privat"
+  ],
+  "defs": {
+   "moderne": {
+    "de": "Moderne",
+    "en": "Modern"
+   },
+   "postmoderne": {
+    "de": "Postmoderne",
+    "en": "Postmodern"
+   },
+   "neoklassizismus": {
+    "de": "Neo-Klassizismus",
+    "en": "Neo-Classicism"
+   },
+   "expressionismus": {
+    "de": "Expressionismus",
+    "en": "Expressionism"
+   },
+   "zeitgenoessisch": {
+    "de": "zeitgenössisch",
+    "en": "contemporary"
+   },
+   "dekonstruktivismus": {
+    "de": "Dekonstruktivismus",
+    "en": "Deconstructivism"
+   },
+   "vor1900": {
+    "de": "vor 1900",
+    "en": "before 1900"
+   },
+   "vor1939": {
+    "de": "vor 1939",
+    "en": "before 1939"
+   },
+   "zugaenglich": {
+    "de": "zugänglich",
+    "en": "accessible"
+   },
+   "nach1990": {
+    "de": "nach 1990",
+    "en": "after 1990"
+   },
+   "privat": {
+    "de": "privat",
+    "en": "private"
+   },
+   "ausstellung": {
+    "de": "Ausstellung",
+    "en": "Exhibition"
+   },
+   "brd": {
+    "de": "BRD",
+    "en": "FRG"
+   },
+   "ddr": {
+    "de": "DDR",
+    "en": "GDR"
+   }
+  },
+  "groups": {
+   "era": [
+    "vor1900",
+    "vor1939",
+    "brd",
+    "ddr",
+    "nach1990"
+   ],
+   "style": [
+    "moderne",
+    "expressionismus",
+    "neoklassizismus",
+    "postmoderne",
+    "dekonstruktivismus",
+    "zeitgenoessisch"
+   ],
+   "access": [
+    "ausstellung",
+    "zugaenglich",
+    "privat"
+   ]
+  }
+ },
+ "regions": {
+  "mitte": {
+   "de": "Mitte & Museumsinsel",
+   "en": "Mitte & Museum Island",
+   "center": [
+    52.523,
+    13.398
+   ]
+  },
+  "kulturforum": {
+   "de": "Kulturforum & Friedrichstadt",
+   "en": "Kulturforum & Friedrichstadt",
+   "center": [
+    52.51,
+    13.38
+   ]
+  },
+  "regierung": {
+   "de": "Regierungsviertel, Tiergarten & Moabit",
+   "en": "Government district, Tiergarten & Moabit",
+   "center": [
+    52.52,
+    13.352
+   ]
+  },
+  "kreuzberg": {
+   "de": "Kreuzberg",
+   "en": "Kreuzberg",
+   "center": [
+    52.499,
+    13.412
+   ]
+  },
+  "ost": {
+   "de": "Friedrichshain & Osten",
+   "en": "Friedrichshain & East",
+   "center": [
+    52.515,
+    13.452
+   ]
+  },
+  "nord": {
+   "de": "Prenzlauer Berg & Wedding",
+   "en": "Prenzlauer Berg & Wedding",
+   "center": [
+    52.548,
+    13.398
+   ]
+  },
+  "west": {
+   "de": "City West & Westend",
+   "en": "City West & Westend",
+   "center": [
+    52.507,
+    13.295
+   ]
+  },
+  "sued": {
+   "de": "Schöneberg, Tempelhof & Neukölln",
+   "en": "Schöneberg, Tempelhof & Neukölln",
+   "center": [
+    52.478,
+    13.4
+   ]
+  },
+  "suedwest": {
+   "de": "Zehlendorf & Südwesten",
+   "en": "Zehlendorf & South-west",
+   "center": [
+    52.445,
+    13.27
+   ]
+  }
+ },
+ "places": [
+  {
+   "id": "d4-aeg-turbinen",
+   "nameDe": "AEG Turbinenhalle",
+   "nameEn": "AEG Turbine Factory",
+   "meta": "Peter Behrens · Industriearchitektur",
+   "labels": [
+    "vor1939",
+    "moderne",
+    "privat"
+   ],
+   "teaserDe": "Geburt der modernen Industriearchitektur - Glas, Stahl, klare Konstruktion.",
+   "teaserEn": "Birth of modern industrial architecture - glass, steel, clear structure.",
+   "bodyDe": "Peter Behrens' Turbinenhalle für AEG gilt als Meilenstein: Industriebau wird architektonisches Programm. Heute in Nutzung - von außen die Konstruktionslogik gut lesbar.",
+   "bodyEn": "Peter Behrens' AEG turbine hall is a milestone: industrial building as architectural programme. Still in use - construction logic readable from outside.",
+   "storyDe": "",
+   "storyEn": "",
+   "accessDe": "Betriebsgelände. Außenansicht von der Huttenstraße. U7 Siemensdamm.",
+   "accessEn": "Industrial site. Exterior view from Huttenstraße. U7 Siemensdamm.",
+   "photos": [
+    "assets/berlin-arch-tour/AEG_Turbinenhalle_Behrens.jpg"
+   ],
+   "lat": 52.528585,
+   "lng": 13.324516,
+   "prio": 3,
+   "dur": 20,
+   "region": "regierung"
+  },
+  {
+   "id": "n-adk",
+   "nameDe": "Akademie der Künste am Pariser Platz",
+   "nameEn": "Academy of Arts on Pariser Platz",
+   "meta": "Behnisch & Partner, Werner Durth · 2005",
+   "labels": [
+    "nach1990",
+    "zeitgenoessisch",
+    "zugaenglich"
+   ],
+   "teaserDe": "Die einzige Glasfassade am Pariser Platz. Ein langer Streit um die Gestaltungssatzung, gewonnen für die Transparenz.",
+   "teaserEn": "The only glass facade on Pariser Platz. A long dispute over the design code, won for transparency.",
+   "bodyDe": "Am Pariser Platz verlangte die Gestaltungssatzung steinerne Lochfassaden. Günter Behnisch setzte nach jahrelanger Debatte eine Glasfront durch, hinter der die erhaltenen Ausstellungssäle von 1907 und neue Ebenen sichtbar werden. Eine Passage führt durch das Haus bis zum Holocaust-Mahnmal. Im direkten Vergleich mit Gehrys DZ Bank zwei Antworten auf dieselbe Vorschrift.",
+   "bodyEn": "On Pariser Platz the design code demanded stone facades with punched windows. After years of debate Günter Behnisch secured a glass front, behind which the surviving 1907 exhibition halls and new levels become visible. A passage runs through the building to the Holocaust Memorial. Next to Gehry's DZ Bank, two answers to the same rule.",
+   "storyDe": "",
+   "storyEn": "",
+   "accessDe": "Foyer, Café und Ausstellungen öffentlich, Zeiten auf adk.de. S/U Brandenburger Tor.",
+   "accessEn": "Foyer, café and exhibitions public, hours on adk.de. S/U Brandenburger Tor.",
+   "photos": [
+    "assets/berlin-arch-tour/n-adk.jpg"
+   ],
+   "credit": "Yair Haklai, CC BY-SA 4.0, Wikimedia Commons",
+   "creditUrl": "https://commons.wikimedia.org/wiki/File:Akademie_der_K%C3%BCnste_(Pariser_Platz).jpg",
+   "lat": 52.51578,
+   "lng": 13.37905,
+   "prio": 2,
+   "dur": 20,
+   "region": "kulturforum"
+  },
+  {
+   "id": "d6-altes-museum",
+   "nameDe": "Altes Museum",
+   "nameEn": "Altes Museum",
+   "meta": "Karl Friedrich Schinkel · 1830",
+   "labels": [
+    "vor1900",
+    "neoklassizismus",
+    "ausstellung"
+   ],
+   "teaserDe": "Schinkels Museumsinsel-Beginn – Säulen, Rotunde, Sammlung.",
+   "teaserEn": "Schinkel's start of Museum Island – columns, rotunda, collection.",
+   "bodyDe": "Karl Friedrich Schinkel baute 1825 bis 1830 das erste öffentliche Museum Preußens. Eine Säulenhalle mit 18 ionischen Säulen öffnet sich zum Lustgarten, im Zentrum liegt eine Rotunde nach dem Vorbild des Pantheons. Mit ihm beginnt die Museumsinsel.",
+   "bodyEn": "Karl Friedrich Schinkel built Prussia's first public museum between 1825 and 1830. A colonnade of 18 Ionic columns opens to the Lustgarten; at its centre lies a rotunda modelled on the Pantheon. The Museum Island begins with it.",
+   "storyDe": "",
+   "storyEn": "",
+   "accessDe": "Antikensammlung, Di bis So; smb.museum. Museumsinsel-Ticket gilt.",
+   "accessEn": "Antiquities collection, Tue to Sun; smb.museum. Museum Island ticket valid.",
+   "photos": [
+    "assets/berlin-arch-tour/2022-08-27_Altes_Museum_Nacht.jpg"
+   ],
+   "lat": 52.519455,
+   "lng": 13.398787,
+   "prio": 3,
+   "dur": 45,
+   "region": "mitte"
+  },
+  {
+   "id": "d5-tacheles",
+   "nameDe": "Am Tacheles",
+   "nameEn": "Am Tacheles",
+   "meta": "Herzog & de Meuron · Quartier",
+   "labels": [
+    "nach1990",
+    "zeitgenoessisch",
+    "ausstellung"
+   ],
+   "teaserDe": "Vom Kunsthaus zur Passage – neues Stadtquartier mit Fotografiska, erhaltenem Torbau und öffentlichen Höfen.",
+   "teaserEn": "From art house to urban quarter – new development with Fotografiska, preserved gateway and public courtyards.",
+   "bodyDe": "Nach dem Ende des besetzten Kunsthauses (2012) entstand unter Herzog & de Meuron das Quartier Am Tacheles: Sanierung des historischen Gebäudes, Neubauten, wiederbelebte Friedrichstraßenpassage zwischen Oranienburger und Friedrichstraße.",
+   "bodyEn": "After the occupied art house closed (2012), Herzog & de Meuron's Am Tacheles quarter followed: restoration of the historic building, new blocks, revived passage between Oranienburger and Friedrichstraße.",
+   "storyDe": "",
+   "storyEn": "",
+   "accessDe": "Öffentliche Passagen und Höfe. Fotografiska: fotografiska.com. S1/S2 Oranienburger Straße.",
+   "accessEn": "Public passages and courtyards. Fotografiska: fotografiska.com. S1/S2 Oranienburger Straße.",
+   "photos": [
+    "assets/berlin-arch-tour/tacheles.png",
+    "assets/berlin-arch-tour/Fotografiska_Tacheles_Berlin.jpg",
+    "assets/berlin-arch-tour/Am_Tacheles_Berlin_2025.jpg"
+   ],
+   "lat": 52.525672,
+   "lng": 13.38912,
+   "prio": 3,
+   "dur": 30,
+   "region": "mitte"
+  },
+  {
+   "id": "d5-amazon",
+   "nameDe": "Amazon-Campus",
+   "nameEn": "Amazon campus",
+   "meta": "Friedrichshain · Büro",
+   "labels": [
+    "nach1990",
+    "zeitgenoessisch"
+   ],
+   "teaserDe": "Zeitgenössischer Großarbeitsplatz – Mediaspree und Nachnutzung.",
+   "teaserEn": "Contemporary large workplace – Media Spree and reuse.",
+   "bodyDe": "Zeitgenössischer Großarbeitsplatz – Mediaspree und Nachnutzung.",
+   "bodyEn": "Contemporary large workplace – Media Spree and reuse.",
+   "storyDe": "",
+   "storyEn": "",
+   "accessDe": "Von außen zugänglich, sofern nicht anders angegeben.",
+   "accessEn": "Accessible from outside unless noted otherwise.",
+   "photos": [
+    "assets/berlin-arch-tour/2023-09-18-Amazon_Berlin.jpg"
+   ],
+   "lat": 52.506018,
+   "lng": 13.448557,
+   "prio": 1,
+   "dur": 15,
+   "region": "ost"
+  },
+  {
+   "id": "d2-co-berlin",
+   "nameDe": "Amerika-Haus · C/O Berlin",
+   "nameEn": "Amerika-Haus · C/O Berlin",
+   "meta": "Charlottenburg · Fotografie",
+   "labels": [
+    "brd",
+    "moderne",
+    "ausstellung"
+   ],
+   "teaserDe": "Vom Amerika-Haus zum Fotomuseum – Nachnutzung statt Neubau.",
+   "teaserEn": "From Amerika-Haus to photo museum – reuse instead of new build.",
+   "bodyDe": "Vom Amerika-Haus zum Fotomuseum – Nachnutzung statt Neubau.",
+   "bodyEn": "From Amerika-Haus to photo museum – reuse instead of new build.",
+   "storyDe": "",
+   "storyEn": "",
+   "accessDe": "Von außen zugänglich, sofern nicht anders angegeben.",
+   "accessEn": "Accessible from outside unless noted otherwise.",
+   "photos": [
+    "assets/berlin-arch-tour/Amerika_Haus_CO_Berlin.jpg",
+    "assets/berlin-arch-tour/2023-09-23-coBerlin_Ausstellung.jpg"
+   ],
+   "lat": 52.506747,
+   "lng": 13.330429,
+   "prio": 2,
+   "dur": 45,
+   "region": "west"
+  },
+  {
+   "id": "d6-ankerklause",
+   "nameDe": "Ankerklause",
+   "nameEn": "Ankerklause",
+   "meta": "Hafenbar · Landwehrkanal",
+   "labels": [
+    "brd",
+    "zeitgenoessisch",
+    "zugaenglich"
+   ],
+   "teaserDe": "Maritime Kneipe am Kanal - Schiffsbauch-Atmosphäre, Terrasse über dem Wasser, legendäre Jukebox.",
+   "teaserEn": "Maritime pub on the canal - ship's-hold atmosphere, terrace over the water, legendary jukebox.",
+   "bodyDe": "Die Ankerklause am Landwehrkanal zwischen Kreuzberg und Neukölln ist seit Jahrzehnten Ankerpunkt am Maybachufer: Frühstück und Snacks tagsüber, Bar und Club abends - mit Blick auf Markt und Kanalufer.",
+   "bodyEn": "Ankerklause on the Landwehr Canal between Kreuzberg and Neukölln has been a fixture on the Maybachufer for decades: breakfast and snacks by day, bar and club by night - with views of the market and canal.",
+   "storyDe": "",
+   "storyEn": "",
+   "accessDe": "Gastronomie und Bar - Öffnungszeiten auf ankerklause.de. U8 Kottbusser Tor.",
+   "accessEn": "Food and bar - hours at ankerklause.de. U8 Kottbusser Tor.",
+   "photos": [
+    "assets/berlin-arch-tour/2025-07-07-Ankerklause-Kreuzberg.jpg"
+   ],
+   "lat": 52.495823,
+   "lng": 13.420585,
+   "prio": 1,
+   "dur": 15,
+   "region": "kreuzberg"
+  },
+  {
+   "id": "d5-springer",
+   "nameDe": "Axel Springer Campus",
+   "nameEn": "Axel Springer Campus",
+   "meta": "OMA · Rem Koolhaas · 2020",
+   "labels": [
+    "nach1990",
+    "dekonstruktivismus",
+    "privat"
+   ],
+   "teaserDe": "Über dem Mauerstreifen gebaut. Der Riss im Grundriss folgt dem Mauerverlauf.",
+   "teaserEn": "Built over the death strip. The split in the plan follows the Wall.",
+   "bodyDe": "Auf einem Grundstück, das der Mauerstreifen durchschnitt. Koolhaas organisiert den Grundriss entlang des Mauerverlaufs.",
+   "bodyEn": "On land cut by the Wall. Koolhaas/OMA align the plan with the Wall's course.",
+   "storyDe": "",
+   "storyEn": "",
+   "accessDe": "Außenansicht. Foyer ggf. zugänglich. U6 Kochstraße.",
+   "accessEn": "Exterior view. Foyer sometimes accessible. U6 Kochstraße.",
+   "photos": [
+    "assets/berlin-arch-tour/d5-springer.jpg"
+   ],
+   "lat": 52.508586,
+   "lng": 13.398145,
+   "prio": 3,
+   "dur": 20,
+   "region": "kulturforum"
+  },
+  {
+   "id": "d2-babylon",
+   "nameDe": "Babylon-Kino",
+   "nameEn": "Babylon cinema",
+   "meta": "Hans Poelzig · 1928–1929",
+   "labels": [
+    "vor1939",
+    "moderne",
+    "zugaenglich"
+   ],
+   "teaserDe": "Kinobau der 1920er am Rosa-Luxemburg-Platz – Programmkino mit Originalinterieur.",
+   "teaserEn": "1920s cinema at Rosa-Luxemburg-Platz – repertory cinema with original interior.",
+   "bodyDe": "Hans Poelzig entwarf das Kino als Teil einer Blockbebauung am heutigen Rosa-Luxemburg-Platz. Die Fassade ist durch horizontale Bänder gegliedert, innen blieb der Saal mit Kinoorgel erhalten. Heute ein Programmkino.",
+   "bodyEn": "Hans Poelzig designed the cinema as part of a block development on today's Rosa-Luxemburg-Platz. Horizontal bands structure the facade; inside, the auditorium with its cinema organ survives. Today an arthouse cinema.",
+   "storyDe": "",
+   "storyEn": "",
+   "accessDe": "Foyer und Saal zu Vorstellungen. U2 Rosa-Luxemburg-Platz.",
+   "accessEn": "Foyer and auditorium during screenings. U2 Rosa-Luxemburg-Platz.",
+   "photos": [
+    "assets/berlin-arch-tour/2022-01-23_Babylon_Kino.jpg"
+   ],
+   "lat": 52.525899,
+   "lng": 13.411436,
+   "prio": 2,
+   "dur": 15,
+   "region": "mitte"
+  },
+  {
+   "id": "d1-bauhaus-archiv",
+   "nameDe": "Bauhaus-Archiv",
+   "nameEn": "Bauhaus Archive",
+   "meta": "Walter Gropius, Alex Cvijanovic 1976–1979 · Erweiterung Staab Architekten",
+   "labels": [
+    "brd",
+    "moderne",
+    "ausstellung"
+   ],
+   "teaserDe": "Die Sheddächer von Gropius' letztem Entwurf am Landwehrkanal, ergänzt um einen gläsernen Turm von Staab Architekten.",
+   "teaserEn": "The shed roofs of Gropius' last design on the Landwehr Canal, extended by a glass tower from Staab Architekten.",
+   "bodyDe": "Gropius entwarf das Archiv ursprünglich für Darmstadt; nach seinem Tod passte Alex Cvijanovic den Entwurf an das Grundstück am Landwehrkanal an. Die markanten Sheddächer belichten die Ausstellungsräume, eine Rampe verbindet die Ebenen. Staab Architekten ergänzen den Bau um einen schlanken Glasturm und unterirdische Ausstellungsflächen; das Museum ist dafür geschlossen.",
+   "bodyEn": "Gropius originally designed the archive for Darmstadt; after his death Alex Cvijanovic adapted the design to the site on the Landwehr Canal. The distinctive shed roofs light the galleries, a ramp links the levels. Staab Architekten are adding a slender glass tower and underground exhibition space; the museum is closed for the works.",
+   "storyDe": "",
+   "storyEn": "",
+   "accessDe": "Museum wegen Bauarbeiten geschlossen, Wiedereröffnung auf bauhaus.de prüfen. Außenansicht jederzeit. U1/U2/U3 Nollendorfplatz.",
+   "accessEn": "Museum closed for building works, check reopening on bauhaus.de. Exterior anytime. U1/U2/U3 Nollendorfplatz.",
+   "photos": [
+    "assets/berlin-arch-tour/Bauhaus_Archiv_Berlin.jpg"
+   ],
+   "lat": 52.506344,
+   "lng": 13.353832,
+   "prio": 3,
+   "dur": 20,
+   "region": "regierung"
+  },
+  {
+   "id": "d5-berghain",
+   "nameDe": "Berghain",
+   "nameEn": "Berghain",
+   "meta": "DDR-Heizkraftwerk 1953 · Club 2004",
+   "labels": [
+    "ddr",
+    "neoklassizismus",
+    "privat"
+   ],
+   "teaserDe": "Für die Stalinallee gebaut, von Mitarbeitern \"Fernheizoper\" genannt. 2016 als Hochkultur anerkannt.",
+   "teaserEn": "Built for Stalinallee heating, nicknamed \"district-heating opera\". Recognised as high culture in 2016.",
+   "bodyDe": "DDR-Heizkraftwerk von 1953, 2004 Club. Der Name verbindet Friedrichshain und Kreuzberg. Von außen gut lesbar als Industriearchitektur.",
+   "bodyEn": "1953 GDR heating plant, club since 2004. The name joins Friedrichshain and Kreuzberg. Readable from outside as industrial architecture.",
+   "storyDe": "Nachnutzung - Der Umbau durch studio karhard ist ein Lehrstück für Industriearchitektur.",
+   "storyEn": "Reuse - studio karhard's conversion is a lesson in industrial adaptation.",
+   "accessDe": "Außenansicht jederzeit. Club: Wochenende, Einlass selektiv.",
+   "accessEn": "Exterior anytime. Club weekends, selective entry.",
+   "photos": [
+    "assets/berlin-arch-tour/d5-berghain.jpg"
+   ],
+   "lat": 52.511167,
+   "lng": 13.443036,
+   "prio": 3,
+   "dur": 20,
+   "region": "ost"
+  },
+  {
+   "id": "n-hbf",
+   "nameDe": "Berlin Hauptbahnhof",
+   "nameEn": "Berlin Central Station",
+   "meta": "von Gerkan, Marg und Partner · 2006",
+   "labels": [
+    "nach1990",
+    "zeitgenoessisch",
+    "zugaenglich"
+   ],
+   "teaserDe": "Ein Kreuzungsbahnhof auf mehreren Ebenen. Die Glashalle wurde gegen den Willen der Architekten gekürzt.",
+   "teaserEn": "A crossing station on several levels. The glass hall was shortened against the architects' wishes.",
+   "bodyDe": "Im Hauptbahnhof kreuzen sich die Ost-West-Stadtbahn in der Höhe und die Nord-Süd-Fernbahn im Tunnel. Meinhard von Gerkan plante eine lange, gewölbte Glashalle und flache Kassettendecken im Untergeschoss; die Bahn ließ beides aus Kosten- und Zeitgründen ändern. Gerkan klagte und bekam vor Gericht recht. Der Blick von den Brücken auf alle Ebenen bleibt eindrucksvoll.",
+   "bodyEn": "At Hauptbahnhof the east-west elevated line crosses the north-south long-distance line in a tunnel. Meinhard von Gerkan planned a long vaulted glass hall and flat coffered ceilings below; Deutsche Bahn changed both for cost and time reasons. Gerkan sued and won in court. The view from the bridges across all levels remains striking.",
+   "storyDe": "",
+   "storyEn": "",
+   "accessDe": "Jederzeit zugänglich.",
+   "accessEn": "Accessible at all times.",
+   "photos": [
+    "assets/berlin-arch-tour/n-hbf.jpg"
+   ],
+   "credit": "Ansgar Koreng, CC BY 3.0 de, Wikimedia Commons",
+   "creditUrl": "https://commons.wikimedia.org/wiki/File:Berlin_Hauptbahnhof_Ostseite_HDR.jpg",
+   "lat": 52.524636,
+   "lng": 13.369861,
+   "prio": 2,
+   "dur": 15,
+   "region": "regierung"
+  },
+  {
+   "id": "n-berlinmodern",
+   "nameDe": "berlin modern (im Bau)",
+   "nameEn": "berlin modern (under construction)",
+   "meta": "Herzog & de Meuron · im Bau",
+   "labels": [
+    "nach1990",
+    "zeitgenoessisch"
+   ],
+   "teaserDe": "Das neue Museum für die Kunst des 20. Jahrhunderts zwischen Neuer Nationalgalerie und Philharmonie. Derzeit Baustelle.",
+   "teaserEn": "The new museum for 20th-century art between the Neue Nationalgalerie and the Philharmonie. Currently a building site.",
+   "bodyDe": "Herzog & de Meuron gewannen 2016 den Wettbewerb mit einem großen Satteldachhaus aus Ziegel, das die Leerstelle am Kulturforum schließt. Zwei Boulevards kreuzen das Gebäude und verbinden die Bauten von Mies und Scharoun. Die Fertigstellung hat sich mehrfach verschoben, laut Berichten wird die Eröffnung nicht vor 2030 erwartet.",
+   "bodyEn": "Herzog & de Meuron won the 2016 competition with a large gabled brick house that closes the gap at the Kulturforum. Two boulevards cross the building and link the works of Mies and Scharoun. Completion has been postponed several times; reports expect the opening no earlier than 2030.",
+   "storyDe": "",
+   "storyEn": "",
+   "accessDe": "Baustelle von außen sichtbar, gelegentlich Tage der offenen Baustelle (smb.museum).",
+   "accessEn": "Building site visible from outside, occasional open construction-site days (smb.museum).",
+   "photos": [
+    "assets/berlin-arch-tour/n-berlinmodern.jpg"
+   ],
+   "credit": "Leonhard Lenz, CC0, Wikimedia Commons",
+   "creditUrl": "https://commons.wikimedia.org/wiki/File:Berlin_Modern_construction_site_Berlin-Tiergarten_2025-12-09_03.jpg",
+   "lat": 52.50885,
+   "lng": 13.36805,
+   "prio": 2,
+   "dur": 15,
+   "region": "kulturforum"
+  },
+  {
+   "id": "n-fernsehturm",
+   "nameDe": "Berliner Fernsehturm",
+   "nameEn": "Berlin TV Tower",
+   "meta": "Fritz Dieter, Günter Franke u.a. · 1965–1969",
+   "labels": [
+    "ddr",
+    "moderne",
+    "zugaenglich"
+   ],
+   "teaserDe": "Mit 368 Metern das höchste Bauwerk Deutschlands. Die Kugel war als Zeichen des Raumfahrtzeitalters gedacht.",
+   "teaserEn": "At 368 metres the tallest structure in Germany. The sphere was meant as a sign of the space age.",
+   "bodyDe": "Der Turm sollte das Zentrum der DDR-Hauptstadt markieren und war von überall in der geteilten Stadt sichtbar. Die Kugel mit Aussichtsgeschoss und Drehrestaurant erinnert an den Sputnik. Der Pavillon am Fuß mit seinen gefalteten Dächern gehört zur ursprünglichen Planung.",
+   "bodyEn": "The tower was to mark the centre of the GDR capital and was visible from all over the divided city. The sphere with its viewing level and revolving restaurant recalls Sputnik. The pavilion at its base with folded roofs is part of the original design.",
+   "storyDe": "",
+   "storyEn": "",
+   "accessDe": "Aussichtsgeschoss täglich, Zeitfenstertickets auf tv-turm.de. S/U Alexanderplatz.",
+   "accessEn": "Viewing level daily, timed tickets on tv-turm.de. S/U Alexanderplatz.",
+   "photos": [
+    "assets/berlin-arch-tour/n-fernsehturm.jpg"
+   ],
+   "credit": "Arild Vågen, CC BY-SA 3.0, Wikimedia Commons",
+   "creditUrl": "https://commons.wikimedia.org/wiki/File:Berliner_Fernsehturm_November_2013.jpg",
+   "lat": 52.520828,
+   "lng": 13.409421,
+   "prio": 2,
+   "dur": 20,
+   "region": "mitte"
+  },
+  {
+   "id": "d3-berlinische",
+   "nameDe": "Berlinische Galerie",
+   "nameEn": "Berlinische Galerie",
+   "meta": "Lagerhalle 1965 · Umbau Jörg Fricke 2004",
+   "labels": [
+    "nach1990",
+    "zeitgenoessisch",
+    "ausstellung"
+   ],
+   "teaserDe": "Landesmuseum für moderne Kunst – Architektur, Fotografie, Berlin.",
+   "teaserEn": "State museum for modern art – architecture, photography, Berlin.",
+   "bodyDe": "Das Landesmuseum für moderne Kunst, Fotografie und Architektur zog 2004 in eine ehemalige Glaslagerhalle. Die Architektursammlung gehört zu den wichtigsten des Landes.",
+   "bodyEn": "The state museum for modern art, photography and architecture moved into a former glass warehouse in 2004. Its architecture collection is among the most important in the country.",
+   "storyDe": "",
+   "storyEn": "",
+   "accessDe": "Mi bis Mo geöffnet, Eintritt; berlinischegalerie.de. U1/U6 Hallesches Tor.",
+   "accessEn": "Open Wed to Mon, admission; berlinischegalerie.de. U1/U6 Hallesches Tor.",
+   "photos": [
+    "assets/berlin-arch-tour/2025-03-13-Berlinischegalerie.jpg",
+    "assets/berlin-arch-tour/2025-05-07-Berlinische_Galerie_02.jpg",
+    "assets/berlin-arch-tour/2025-06-26-Berlinische_Galerie_03.jpg"
+   ],
+   "lat": 52.503906,
+   "lng": 13.398233,
+   "prio": 2,
+   "dur": 60,
+   "region": "kreuzberg"
+  },
+  {
+   "id": "n-bierpinsel",
+   "nameDe": "Bierpinsel",
+   "nameEn": "Bierpinsel",
+   "meta": "Ralf Schüler, Ursulina Schüler-Witte · 1976",
+   "labels": [
+    "brd",
+    "moderne"
+   ],
+   "teaserDe": "Ein Turmrestaurant über der Autobahnbrücke in Steglitz. Pop-Architektur der Erbauer des ICC.",
+   "teaserEn": "A tower restaurant above the motorway bridge in Steglitz. Pop architecture by the designers of the ICC.",
+   "bodyDe": "Das Architektenpaar, das auch das ICC entwarf, setzte einen Turm mit auskragendem Kopf über die Kreuzung von Schloßstraße und Autobahnzubringer. Die Westberliner tauften ihn Bierpinsel. Nach Jahren des Leerstands ist er ein Symbol für die Frage, wie mit der Architektur der 1970er Jahre umzugehen ist.",
+   "bodyEn": "The architect couple who also designed the ICC set a tower with a cantilevered head above the junction of Schloßstraße and the motorway feeder. West Berliners named it Bierpinsel (beer brush). After years of vacancy it stands for the question of how to deal with 1970s architecture.",
+   "storyDe": "",
+   "storyEn": "",
+   "accessDe": "Außenansicht. U9 Schloßstraße.",
+   "accessEn": "Exterior only. U9 Schloßstraße.",
+   "photos": [
+    "assets/berlin-arch-tour/n-bierpinsel.jpg"
+   ],
+   "credit": "Marek Śliwecki, CC BY-SA 4.0, Wikimedia Commons",
+   "creditUrl": "https://commons.wikimedia.org/wiki/File:Berlin_-_Bierpinsel.jpg",
+   "lat": 52.461456,
+   "lng": 13.32471,
+   "prio": 1,
+   "dur": 10,
+   "region": "suedwest"
+  },
+  {
+   "id": "d2-bikini",
+   "nameDe": "Bikini-Haus",
+   "nameEn": "Bikini-Haus",
+   "meta": "Breitscheidplatz · 1950er",
+   "labels": [
+    "brd",
+    "moderne"
+   ],
+   "teaserDe": "Zentrum am Zoo – Nachkriegsmoderne und spätere Aufarbeitung des Ensembles.",
+   "teaserEn": "Zoo centre – post-war modernism and later reworking of the ensemble.",
+   "bodyDe": "Zentrum am Zoo – Nachkriegsmoderne und spätere Aufarbeitung des Ensembles.",
+   "bodyEn": "Zoo centre – post-war modernism and later reworking of the ensemble.",
+   "storyDe": "",
+   "storyEn": "",
+   "accessDe": "Von außen zugänglich, sofern nicht anders angegeben.",
+   "accessEn": "Accessible from outside unless noted otherwise.",
+   "photos": [
+    "assets/berlin-arch-tour/Bikini_Berlin_Innen.jpg"
+   ],
+   "lat": 52.505723,
+   "lng": 13.335549,
+   "prio": 1,
+   "dur": 15,
+   "region": "west"
+  },
+  {
+   "id": "d3-bonjour-tristesse",
+   "nameDe": "Bonjour Tristesse (Álvaro Siza)",
+   "nameEn": "Bonjour Tristesse (Álvaro Siza)",
+   "meta": "Álvaro Siza · 1980–1984",
+   "labels": [
+    "brd",
+    "postmoderne",
+    "privat"
+   ],
+   "teaserDe": "Sizas farbige Wohnzeile – portugiesische Moderne in der IBA.",
+   "teaserEn": "Siza's coloured housing row – Portuguese modernism at the IBA.",
+   "bodyDe": "Álvaro Sizas Eckhaus für die IBA am Schlesischen Tor schwingt um die Ecke, die Fassade ist streng gerastert. Bekannt wurde es durch das Graffito \"Bonjour Tristesse\" am Dach, das der Architekt selbst als treffenden Kommentar akzeptierte.",
+   "bodyEn": "Álvaro Siza's corner building for the IBA at Schlesisches Tor curves around the corner behind a strictly gridded facade. It became famous through the \"Bonjour Tristesse\" graffiti on the roof, which the architect himself accepted as an apt comment.",
+   "storyDe": "",
+   "storyEn": "",
+   "accessDe": "Wohnhaus, Außenansicht. U1/U3 Schlesisches Tor.",
+   "accessEn": "Residential, exterior only. U1/U3 Schlesisches Tor.",
+   "photos": [
+    "assets/berlin-arch-tour/2023-09-18-Wohnhaus_BonjourTristesse_Álvaro_Siza-Kreuzberg.jpg"
+   ],
+   "lat": 52.499914,
+   "lng": 13.443464,
+   "prio": 3,
+   "dur": 20,
+   "region": "kreuzberg"
+  },
+  {
+   "id": "d1-boros",
+   "nameDe": "Boros Bunker",
+   "nameEn": "Boros Collection Bunker",
+   "meta": "Bunker · Zeitgenössische Kunst",
+   "labels": [
+    "nach1990",
+    "zeitgenoessisch",
+    "ausstellung"
+   ],
+   "teaserDe": "Flakturm als Privatmuseum - zeitgenössische Kunst in betonierter Hülle.",
+   "teaserEn": "Flak tower as private museum - contemporary art in a concrete shell.",
+   "bodyDe": "Der Reichsbahnbunker aus dem Zweiten Weltkrieg beherbergt die Sammlung Boros. Führungen nur nach Voranmeldung - Architektur und Kunst als intensive Innenraumerfahrung.",
+   "bodyEn": "The WWII Reichsbahn bunker houses the Boros collection. Tours by appointment only - architecture and art as an intense interior experience.",
+   "storyDe": "",
+   "storyEn": "",
+   "accessDe": "Nur mit gebuchter Führung: sammlung-boros.de. Außenansicht jederzeit von der Reinhardtstraße.",
+   "accessEn": "Guided tours only: sammlung-boros.de. Exterior view anytime from Reinhardtstraße.",
+   "photos": [
+    "assets/berlin-arch-tour/BorosBunker.jpeg"
+   ],
+   "lat": 52.51958,
+   "lng": 13.38835,
+   "prio": 3,
+   "dur": 90,
+   "region": "mitte"
+  },
+  {
+   "id": "n-bricks",
+   "nameDe": "BRICKS Schöneberg",
+   "nameEn": "BRICKS Schöneberg",
+   "meta": "GRAFT · 2015–2019",
+   "labels": [
+    "nach1990",
+    "zeitgenoessisch",
+    "zugaenglich"
+   ],
+   "teaserDe": "Denkmalgeschütztes Postareal, ergänzt um zwei Neubauten mit plastisch geformter Ziegelfassade.",
+   "teaserEn": "A listed post office site, extended with two new buildings in sculpted brickwork.",
+   "bodyDe": "GRAFT bauten das historische Postensemble an der Hauptstraße zu einem Quartier mit Büros, Läden, Gastronomie und Wohnungen um. Die beiden Neubauten nehmen das Ziegelmaterial des Bestands auf und falten es zu einer bewegten Oberfläche mit vorspringenden, goldfarbenen Fensterrahmen. Eine breite Passage führt wie eine historische Hofdurchfahrt von der Straße in den Innenhof.",
+   "bodyEn": "GRAFT converted the historic post office ensemble on Hauptstraße into a quarter of offices, shops, restaurants and flats. The two new buildings take up the brick of the existing fabric and fold it into a moving surface with projecting gold-coloured window frames. A wide passage leads from the street into the courtyard like a traditional carriage entrance.",
+   "storyDe": "",
+   "storyEn": "",
+   "accessDe": "Passage und Hof öffentlich zugänglich. U7 Kleistpark.",
+   "accessEn": "Passage and courtyard publicly accessible. U7 Kleistpark.",
+   "photos": [
+    "assets/berlin-arch-tour/n-bricks.jpg"
+   ],
+   "credit": "IgorCalzone1, CC BY-SA 4.0, Wikimedia Commons",
+   "creditUrl": "https://commons.wikimedia.org/wiki/File:Gewerbezentrum_Bricks_im_ehemaligen_Postamt_Sch%C3%B6neberg_Hauptstra%C3%9Fe_Berlin.jpg",
+   "lat": 52.485722,
+   "lng": 13.354172,
+   "prio": 2,
+   "dur": 20,
+   "region": "sued"
+  },
+  {
+   "id": "n-ukembassy",
+   "nameDe": "Britische Botschaft",
+   "nameEn": "British Embassy",
+   "meta": "Michael Wilford & Partners · 2000",
+   "labels": [
+    "nach1990",
+    "postmoderne",
+    "privat"
+   ],
+   "teaserDe": "Hinter einer strengen Steinfassade öffnet sich ein Hof mit farbigen Körpern in Blau und Violett.",
+   "teaserEn": "Behind a strict stone facade opens a courtyard with coloured volumes in blue and purple.",
+   "bodyDe": "Michael Wilford, langjähriger Partner von James Stirling, hielt sich an die steinerne Traufkante der Wilhelmstraße und schnitt in der Mitte ein großes Tor in die Fassade. Dahinter stecken ein blauer Kegel und ein violetter Würfel im Innenhof, die Konferenzräume enthalten. Postmoderne Lust am Kontrast, gezähmt durch die Berliner Regeln.",
+   "bodyEn": "Michael Wilford, long-time partner of James Stirling, respected the stone eaves line of Wilhelmstraße and cut a large gate into the centre of the facade. Behind it, a blue cone and a purple cube in the courtyard contain conference rooms. Postmodern delight in contrast, tamed by Berlin's rules.",
+   "storyDe": "",
+   "storyEn": "",
+   "accessDe": "Botschaft, Blick durch das Tor von der Wilhelmstraße. S/U Brandenburger Tor.",
+   "accessEn": "Embassy, view through the gate from Wilhelmstraße. S/U Brandenburger Tor.",
+   "photos": [
+    "assets/berlin-arch-tour/n-ukembassy.jpg"
+   ],
+   "credit": "Jörg Zägel, CC BY-SA 3.0, Wikimedia Commons",
+   "creditUrl": "https://commons.wikimedia.org/wiki/File:Berlin,_Mitte,_Wilhelmstrasse,_Botschaft_Grossbritannien.jpg",
+   "lat": 52.515656,
+   "lng": 13.381043,
+   "prio": 2,
+   "dur": 10,
+   "region": "kulturforum"
+  },
+  {
+   "id": "d5-times-art",
+   "nameDe": "Brunnenstraße 9",
+   "nameEn": "Brunnenstraße 9",
+   "meta": "Brandlhuber+ · 2010",
+   "labels": [
+    "nach1990",
+    "zeitgenoessisch",
+    "privat"
+   ],
+   "teaserDe": "Arno Brandlhuber baute auf dem Betonkeller eines gescheiterten Investorenprojekts weiter. Polycarbonat, Rohbau, offene Treppe.",
+   "teaserEn": "Arno Brandlhuber built on the concrete basement of a failed investor project. Polycarbonate, raw shell, open stair.",
+   "bodyDe": "Brandlhuber+ übernahmen ein Grundstück mit dem Keller eines aufgegebenen Neubaus und bauten ihn weiter, statt abzureißen. Die Straßenfassade aus Polycarbonat und Glas lässt unregelmäßige Geschosshöhen ablesen, die Treppe liegt offen an der Rückseite. Im Haus arbeiteten das Büro Brandlhuber+ und zeitweise Galerien, darunter das Times Art Center. Ein frühes Manifest für das Weiterbauen mit dem Vorhandenen.",
+   "bodyEn": "Brandlhuber+ took over a plot with the basement of an abandoned new build and continued it instead of demolishing. The polycarbonate and glass street facade reveals irregular floor heights; the stair sits open at the rear. The building housed the Brandlhuber+ office and at times galleries, including the Times Art Center. An early manifesto for building on what exists.",
+   "storyDe": "",
+   "storyEn": "",
+   "accessDe": "Außenansicht, Hof nur bei Ausstellungen. U8 Rosenthaler Platz.",
+   "accessEn": "Exterior only, courtyard during exhibitions. U8 Rosenthaler Platz.",
+   "photos": [
+    "assets/berlin-arch-tour/2019-11-03-Brunnenstraße9_Times_Art_Center_Berlin-Mitte.jpg"
+   ],
+   "lat": 52.53272,
+   "lng": 13.3994,
+   "prio": 3,
+   "dur": 20,
+   "region": "mitte"
+  },
+  {
+   "id": "n-kanzleramt",
+   "nameDe": "Bundeskanzleramt und Band des Bundes",
+   "nameEn": "Federal Chancellery and Band of the Federation",
+   "meta": "Axel Schultes, Charlotte Frank · 1997–2001",
+   "labels": [
+    "nach1990",
+    "postmoderne"
+   ],
+   "teaserDe": "Das Band des Bundes überquert die Spree zweimal und verbindet Ost und West. Das Kanzleramt bildet seinen Kopf.",
+   "teaserEn": "The Band of the Federation crosses the Spree twice and links East and West. The Chancellery forms its head.",
+   "bodyDe": "Schultes und Frank gewannen 1993 den städtebaulichen Wettbewerb für den Spreebogen mit einem langen Band aus Regierungsbauten quer zur alten Nord-Süd-Achse Speers. Das Kanzleramt mit seinen großen Kreisöffnungen bildet das westliche Ende, die Abgeordnetenhäuser von Stephan Braunfels setzen das Band fort. Im Volksmund heißt das Kanzleramt \"Waschmaschine\".",
+   "bodyEn": "In 1993 Schultes and Frank won the urban design competition for the Spreebogen with a long band of government buildings running across Speer's old north-south axis. The Chancellery with its large circular openings forms the western end; Stephan Braunfels' parliamentary buildings continue the band. Berliners call the Chancellery \"the washing machine\".",
+   "storyDe": "",
+   "storyEn": "",
+   "accessDe": "Außenansicht vom Spreeufer und Platz der Republik; Führungen selten (Tag der offenen Tür). U5 Bundestag.",
+   "accessEn": "Exterior from the riverbank and Platz der Republik; tours rare (open day). U5 Bundestag.",
+   "photos": [
+    "assets/berlin-arch-tour/n-kanzleramt.jpg"
+   ],
+   "credit": "Martin Künzel, Berlin, CC BY-SA 3.0, Wikimedia Commons",
+   "creditUrl": "https://commons.wikimedia.org/wiki/File:07.08.21.Bundeskanzleramt.jpg",
+   "lat": 52.520195,
+   "lng": 13.369129,
+   "prio": 3,
+   "dur": 25,
+   "region": "regierung"
+  },
+  {
+   "id": "d5-cafe-moskau",
+   "nameDe": "Café Moskau",
+   "nameEn": "Café Moskau",
+   "meta": "DDR-Moderne · Karl-Marx-Allee",
+   "labels": [
+    "ddr",
+    "moderne"
+   ],
+   "teaserDe": "Das eleganteste Gebäude der Allee - schwebendes Dach, Glas, Mosaik.",
+   "teaserEn": "The boulevard's most elegant building - floating roof, glass, mosaic.",
+   "bodyDe": "Das Café Moskau (1964) steht für die architektonische Selbstkorrektur der DDR nach 1953: internationaler Modernismus statt Zuckerbäckerstil. Restaurant und Veranstaltungsort auf der Karl-Marx-Allee.",
+   "bodyEn": "Café Moskau (1964) stands for the GDR's post-1953 architectural turn: international modernism instead of wedding-cake classicism. Restaurant and venue on Karl-Marx-Allee.",
+   "storyDe": "",
+   "storyEn": "",
+   "accessDe": "Gastronomie und Events - cafemoskau.com. U5 Schillingstraße.",
+   "accessEn": "Dining and events - cafemoskau.com. U5 Schillingstraße.",
+   "photos": [
+    "assets/berlin-arch-tour/d5-kma2.jpg"
+   ],
+   "lat": 52.519543,
+   "lng": 13.422429,
+   "prio": 2,
+   "dur": 15,
+   "region": "mitte"
+  },
+  {
+   "id": "d6-chip-campus",
+   "nameDe": "Chipperfield Campus Joachimstraße",
+   "nameEn": "Chipperfield campus Joachimstraße",
+   "meta": "David Chipperfield Architects",
+   "labels": [
+    "nach1990",
+    "zeitgenoessisch",
+    "zugaenglich"
+   ],
+   "teaserDe": "Das Büro als gebaute Aussage. Abschluss des Chipperfield-Fadens durch Tag 2, 4 und 6.",
+   "teaserEn": "The office as built statement. Closing the Chipperfield thread across days 2, 4 and 6.",
+   "bodyDe": "Ensemble aus Berliner Altbauten, behutsam zusammengefügt. Die Haltung vor dem Projekt.",
+   "bodyEn": "Ensemble of Berlin period buildings, carefully joined. Attitude before project.",
+   "storyDe": "",
+   "storyEn": "",
+   "accessDe": "Büro, kein öffentlicher Zugang. Außenansicht jederzeit.",
+   "accessEn": "Office, no public access. Exterior anytime.",
+   "photos": [
+    "assets/berlin-arch-tour/d6-chip-campus.jpg"
+   ],
+   "lat": 52.51755,
+   "lng": 13.40115,
+   "prio": 3,
+   "dur": 20,
+   "region": "mitte"
+  },
+  {
+   "id": "d1-chipperfield-villa",
+   "nameDe": "Chipperfield-Villa",
+   "nameEn": "Chipperfield Villa",
+   "meta": "David Chipperfield · Villa",
+   "labels": [
+    "nach1990",
+    "zeitgenoessisch",
+    "privat"
+   ],
+   "teaserDe": "Zurückhaltende Villenarchitektur in Zehlendorf - Chipperfields Berliner Wohnbau in Villenform.",
+   "teaserEn": "Restrained villa architecture in Zehlendorf - Chipperfield's Berlin housing in villa form.",
+   "bodyDe": "Die Villa in der Fischerhüttenstraße zeigt Chipperfields frühe Haltung: präzise Proportionen, zurückhaltende Materialität, Dialog mit dem Bestand der Villenkolonie.",
+   "bodyEn": "The villa on Fischerhüttenstraße shows Chipperfield's early attitude: precise proportions, restrained materials, dialogue with the villa colony context.",
+   "storyDe": "",
+   "storyEn": "",
+   "accessDe": "Privatgebäude. Von der Straße lesbar. S-Bahn S1 Schlachtensee.",
+   "accessEn": "Private building. Readable from the street. S1 Schlachtensee.",
+   "photos": [
+    "assets/berlin-arch-tour/Chipperfield_Villa.JPG"
+   ],
+   "lat": 52.437383,
+   "lng": 13.252076,
+   "prio": 2,
+   "dur": 15,
+   "region": "suedwest"
+  },
+  {
+   "id": "d4-band",
+   "nameDe": "Detlev-Rohwedder-Haus (Bundesfinanzministerium)",
+   "nameEn": "Detlev-Rohwedder-Haus (Federal Ministry of Finance)",
+   "meta": "Ernst Sagebiel · 1935–1936",
+   "labels": [
+    "vor1939",
+    "neoklassizismus"
+   ],
+   "teaserDe": "Das ehemalige Reichsluftfahrtministerium überstand den Krieg fast unbeschädigt. Seine Geschichte führt durch drei Staaten.",
+   "teaserEn": "The former Reich Aviation Ministry survived the war almost undamaged. Its history runs through three states.",
+   "bodyDe": "Ernst Sagebiel, später Architekt des Flughafens Tempelhof, baute das Reichsluftfahrtministerium für Hermann Göring in wenigen Monaten. Nach dem Krieg wurde hier 1949 die DDR gegründet, als Haus der Ministerien war es Ziel der Proteste am 17. Juni 1953. Nach 1990 saß hier die Treuhandanstalt, heute das Bundesfinanzministerium. Das Wandbild von Max Lingner in der Kolonnade zeigt den DDR-Sozialismus, davor erinnert ein Bodenrelief an den Aufstand.",
+   "bodyEn": "Ernst Sagebiel, later the architect of Tempelhof Airport, built the Reich Aviation Ministry for Hermann Göring within a few months. After the war the GDR was founded here in 1949; as the House of Ministries it was the target of protests on 17 June 1953. After 1990 it housed the Treuhand agency, today the Federal Ministry of Finance. Max Lingner's mural in the colonnade depicts GDR socialism; in front of it a ground relief recalls the uprising.",
+   "storyDe": "",
+   "storyEn": "",
+   "accessDe": "Außenraum und Kolonnade jederzeit. U2 Mohrenstraße oder U6 Kochstraße.",
+   "accessEn": "Exterior and colonnade anytime. U2 Mohrenstraße or U6 Kochstraße.",
+   "photos": [
+    "assets/berlin-arch-tour/2021-04-01_Bundesministerium_Finanzen.jpg"
+   ],
+   "lat": 52.51828,
+   "lng": 13.38235,
+   "prio": 2,
+   "dur": 15,
+   "region": "kulturforum"
+  },
+  {
+   "id": "d4-dhm",
+   "nameDe": "Deutsches Historisches Museum · Pei-Erweiterung",
+   "nameEn": "German Historical Museum · Pei extension",
+   "meta": "I. M. Pei · 2003",
+   "labels": [
+    "nach1990",
+    "postmoderne",
+    "ausstellung"
+   ],
+   "teaserDe": "Peis Glasspiral verbindet das Barockzeughaus mit zeitgenössischen Ausstellungsräumen.",
+   "teaserEn": "Pei's glass spiral links the baroque Zeughaus with contemporary exhibition spaces.",
+   "bodyDe": "Pei baute mit 73 Jahren. Die Glasspiral verbindet das Zeughaus (1706) mit neuen Räumen - zurückhaltende Verbindung zweier Zeitebenen.",
+   "bodyEn": "Pei built at 73. The glass spiral links the 1706 Zeughaus with new galleries - a restrained bridge between eras.",
+   "storyDe": "",
+   "storyEn": "",
+   "accessDe": "dhm.de · Täglich 10–18 Uhr. Eintritt ca. 8 €.",
+   "accessEn": "dhm.de · Daily 10–18. Admission approx. €8.",
+   "photos": [
+    "assets/berlin-arch-tour/d4-dhm.jpg"
+   ],
+   "lat": 52.517748,
+   "lng": 13.397023,
+   "prio": 3,
+   "dur": 45,
+   "region": "mitte"
+  },
+  {
+   "id": "d4-dz",
+   "nameDe": "DZ Bank",
+   "nameEn": "DZ Bank",
+   "meta": "Frank Gehry · 2001",
+   "labels": [
+    "nach1990",
+    "zeitgenoessisch",
+    "zugaenglich"
+   ],
+   "teaserDe": "Außen brav, innen spektakulär. Die Stadtgestaltungssatzung zwang Gehry zur Zurückhaltung an der Fassade.",
+   "teaserEn": "Restrained outside, spectacular inside. Planning rules forced Gehry to hold back on the facade.",
+   "bodyDe": "Sandstein und geschlossene Fassade nach außen. Innen eine biomorphe Stahl-Glas-Konstruktion - Gehrys wildester Berliner Raum.",
+   "bodyEn": "Sandstone facade outside. Inside a biomorphic steel-and-glass conference landscape - Gehry's wildest Berlin interior.",
+   "storyDe": "Zugang - Innenhof nur mit Führung (axica.de / ticket-b.de).",
+   "storyEn": "Access - Interior courtyard only with guided tours (axica.de / ticket-b.de).",
+   "accessDe": "Fassade jederzeit. Innen nur mit Führung.",
+   "accessEn": "Facade anytime. Interior by tour only.",
+   "photos": [
+    "assets/berlin-arch-tour/d4-dz.jpg"
+   ],
+   "lat": 52.515725,
+   "lng": 13.378989,
+   "prio": 3,
+   "dur": 30,
+   "region": "kulturforum"
+  },
+  {
+   "id": "n-eastside",
+   "nameDe": "East Side Gallery",
+   "nameEn": "East Side Gallery",
+   "meta": "Mauer · Bemalung 1990",
+   "labels": [
+    "ddr",
+    "nach1990",
+    "zugaenglich"
+   ],
+   "teaserDe": "Das längste erhaltene Stück der Hinterlandmauer, 1990 von Künstlern aus aller Welt bemalt.",
+   "teaserEn": "The longest surviving section of the inner Wall, painted by artists from around the world in 1990.",
+   "bodyDe": "Entlang der Spree in Friedrichshain steht rund 1,3 Kilometer Hinterlandmauer. Nach dem Mauerfall bemalten über 100 Künstler die Ostseite, darunter der \"Bruderkuss\" von Dmitri Vrubel. Heute ist die Mauer Denkmal und gleichzeitig Kulisse für die Neubauten am Ufer, deren Bau Proteste auslöste.",
+   "bodyEn": "Along the Spree in Friedrichshain stands about 1.3 kilometres of the inner Wall. After the fall of the Wall, more than 100 artists painted its east side, including Dmitri Vrubel's \"Fraternal Kiss\". Today it is a listed monument and at the same time a backdrop for the riverside new builds, whose construction sparked protests.",
+   "storyDe": "",
+   "storyEn": "",
+   "accessDe": "Jederzeit frei zugänglich. S-Bahn Ostbahnhof oder U1 Warschauer Straße.",
+   "accessEn": "Freely accessible at all times. S-Bahn Ostbahnhof or U1 Warschauer Straße.",
+   "photos": [
+    "assets/berlin-arch-tour/n-eastside.jpg"
+   ],
+   "credit": "Joachim F. Thurn, CC BY-SA 3.0 de, Wikimedia Commons",
+   "creditUrl": "https://commons.wikimedia.org/wiki/File:Bundesarchiv_B_145_Bild-F088809-0038,_Berlin,_East_Side_Gallery.jpg",
+   "lat": 52.504609,
+   "lng": 13.44154,
+   "prio": 2,
+   "dur": 40,
+   "region": "ost"
+  },
+  {
+   "id": "n-gsw",
+   "nameDe": "Emnify-Haus (ehem. GSW-Hauptverwaltung)",
+   "nameEn": "Emnify building (former GSW headquarters)",
+   "meta": "Sauerbruch Hutton · 1999",
+   "labels": [
+    "nach1990",
+    "zeitgenoessisch",
+    "privat"
+   ],
+   "teaserDe": "Eine schmale, gekrümmte Hochhausscheibe mit farbigen Lamellen in Rot und Orange, angefügt an einen Turm der 1950er Jahre.",
+   "teaserEn": "A slim curved high-rise slab with red and orange louvres, added to a 1950s tower.",
+   "bodyDe": "Sauerbruch Hutton ergänzten das Hochhaus der Wohnungsbaugesellschaft GSW von 1961 um eine 22-geschossige Scheibe. Die Westfassade ist eine doppelte Haut mit farbigen Sonnenschutzlamellen, die die Nutzer selbst bewegen; das Bild der Fassade ändert sich dadurch ständig. Der Zwischenraum dient der natürlichen Lüftung, das Dachsegel prägt die Silhouette an der Kochstraße. Heute nutzt das Unternehmen Emnify das Gebäude.",
+   "bodyEn": "Sauerbruch Hutton added a 22-storey slab to the 1961 tower of the GSW housing company. The west facade is a double skin with coloured sun louvres that the occupants move themselves, so the image of the facade keeps changing. The cavity drives natural ventilation, and the roof sail marks the skyline on Kochstraße. Today the company Emnify occupies the building.",
+   "storyDe": "",
+   "storyEn": "",
+   "accessDe": "Bürogebäude, Außenansicht. U6 Kochstraße.",
+   "accessEn": "Office building, exterior only. U6 Kochstraße.",
+   "photos": [
+    "assets/berlin-arch-tour/n-gsw.jpg"
+   ],
+   "credit": "Gunnar Klack, CC BY-SA 4.0, Wikimedia Commons",
+   "creditUrl": "https://commons.wikimedia.org/wiki/File:GSW-Hochhaus-Maerz-2020.jpg",
+   "lat": 52.506542,
+   "lng": 13.392988,
+   "prio": 3,
+   "dur": 20,
+   "region": "kulturforum"
+  },
+  {
+   "id": "n-wache",
+   "nameDe": "Feuer- und Polizeiwache Regierungsviertel",
+   "nameEn": "Fire and police station, government district",
+   "meta": "Sauerbruch Hutton · 2004",
+   "labels": [
+    "nach1990",
+    "zeitgenoessisch",
+    "privat"
+   ],
+   "teaserDe": "Ein alter Güterschuppen, ergänzt um einen Neubau mit schuppenartig überlappenden Glaspaneelen in Rot und Grün.",
+   "teaserEn": "An old freight shed extended with a new wing clad in overlapping red and green glass shingles.",
+   "bodyDe": "Sauerbruch Hutton bauten einen Güterschuppen aus dem 19. Jahrhundert teilweise zurück und setzten einen zweigeschossigen Anbau an seine Brandwand. Die Fassade besteht aus rückseitig bedruckten Glaspaneelen, die wie Schindeln überlappen; die Farben spielen auf die Fahrzeuge von Feuerwehr und Polizei an. Bewegliche Glaslamellen schützen vor Sonne.",
+   "bodyEn": "Sauerbruch Hutton partly dismantled a 19th-century freight shed and attached a two-storey extension to its fire wall. The facade is made of back-printed glass panels overlapping like shingles; the colours allude to fire engines and police cars. Movable glass louvres provide sun protection.",
+   "storyDe": "",
+   "storyEn": "",
+   "accessDe": "Dienstgebäude, Außenansicht von Alt-Moabit. S-Bahn Bellevue oder Hauptbahnhof.",
+   "accessEn": "Service building, exterior from Alt-Moabit. S-Bahn Bellevue or Hauptbahnhof.",
+   "photos": [
+    "assets/berlin-arch-tour/n-wache.jpg"
+   ],
+   "credit": "Schibo, CC0, Wikimedia Commons",
+   "creditUrl": "https://commons.wikimedia.org/wiki/File:Feuerwache_Tiergarten.jpg",
+   "lat": 52.52255,
+   "lng": 13.36495,
+   "prio": 2,
+   "dur": 15,
+   "region": "regierung"
+  },
+  {
+   "id": "d5-tempelhof",
+   "nameDe": "Flughafen Tempelhof",
+   "nameEn": "Tempelhof Airport",
+   "meta": "Ernst Sagebiel · 1936–41",
+   "labels": [
+    "vor1939",
+    "neoklassizismus"
+   ],
+   "teaserDe": "Sagebiels Flughafengebäude mit rund 1,2 Kilometer langem Bogen. Nach 1948 Ort der Luftbrücke, heute Park und Baudenkmal.",
+   "teaserEn": "Sagebiel's airport building with a curve about 1.2 kilometres long. After 1948 the site of the Airlift, today a park and listed monument.",
+   "bodyDe": "Der „Flughafen der Monster“ – größter Gebäudekomplex der Welt seiner Zeit, heute Park.",
+   "bodyEn": "The 'monster airport' – largest building complex of its time, now a park.",
+   "storyDe": "",
+   "storyEn": "",
+   "accessDe": "Von außen zugänglich, sofern nicht anders angegeben.",
+   "accessEn": "Accessible from outside unless noted otherwise.",
+   "photos": [
+    "assets/berlin-arch-tour/2021-02-21-Tempelhofer_Flughafen.jpg",
+    "assets/berlin-arch-tour/2021-06-26_Flughafen_Tempelhof_Vorfeld.jpg",
+    "assets/berlin-arch-tour/2022-09-18-Kunstmesse_TempelhoferFlughafen.jpg",
+    "assets/berlin-arch-tour/2026-05-23_Flughafen_Tempelhof_Innen.jpg"
+   ],
+   "lat": 52.480649,
+   "lng": 13.388919,
+   "prio": 3,
+   "dur": 45,
+   "region": "sued"
+  },
+  {
+   "id": "n-futurium",
+   "nameDe": "Futurium",
+   "nameEn": "Futurium",
+   "meta": "Richter Musikowski · 2019",
+   "labels": [
+    "nach1990",
+    "zeitgenoessisch",
+    "ausstellung",
+    "zugaenglich"
+   ],
+   "teaserDe": "Ein Haus der Zukünfte zwischen Hauptbahnhof und Kanzleramt. Fassade aus gefalteten Glas- und Metallpaneelen, Eintritt frei.",
+   "teaserEn": "A house of futures between Hauptbahnhof and the Chancellery. Facade of folded glass and metal panels, free entry.",
+   "bodyDe": "Richter Musikowski entwarfen einen kompakten Körper, der nach beiden Seiten weit auskragt und so geschützte Vorplätze bildet. Die Hülle aus kassettierten Glas- und Metallelementen spiegelt je nach Licht. Auf dem Dach liegt ein Skywalk mit Blick ins Regierungsviertel.",
+   "bodyEn": "Richter Musikowski designed a compact volume that cantilevers far on both sides, creating sheltered forecourts. The skin of coffered glass and metal elements changes with the light. On the roof, a skywalk looks over the government district.",
+   "storyDe": "",
+   "storyEn": "",
+   "accessDe": "Eintritt frei, meist Mi bis Mo; Zeiten auf futurium.de. S/U Hauptbahnhof.",
+   "accessEn": "Free entry, usually Wed to Mon; hours on futurium.de. S/U Hauptbahnhof.",
+   "photos": [
+    "assets/berlin-arch-tour/n-futurium.jpg"
+   ],
+   "credit": "Lear 21, CC BY-SA 4.0, Wikimedia Commons",
+   "creditUrl": "https://commons.wikimedia.org/wiki/File:FuturiumBerlin2021.jpg",
+   "lat": 52.523912,
+   "lng": 13.374325,
+   "prio": 2,
+   "dur": 40,
+   "region": "regierung"
+  },
+  {
+   "id": "n-falkenberg",
+   "nameDe": "Gartenstadt Falkenberg (Tuschkastensiedlung)",
+   "nameEn": "Falkenberg Garden City (paintbox estate)",
+   "meta": "UNESCO · Bruno Taut · 1913–1916",
+   "labels": [
+    "vor1939",
+    "moderne",
+    "privat"
+   ],
+   "teaserDe": "Tauts frühe Gartenstadt mit Häusern in leuchtendem Blau, Rot und Gelb. Der Ursprung seiner Farbarchitektur.",
+   "teaserEn": "Taut's early garden city with houses in bright blue, red and yellow. The origin of his architecture of colour.",
+   "bodyDe": "Vor dem Ersten Weltkrieg begann Taut am Stadtrand in Bohnsdorf eine Gartenstadt, von der nur zwei Bauabschnitte entstanden. Am Akazienhof und Gartenstadtweg stehen kleine Reihenhäuser, deren Fassaden er in kräftigen Farben fassen ließ, daher der Spitzname Tuschkastensiedlung. Hier erprobte er die Farbe, die später Britz und Onkel Tom prägt.",
+   "bodyEn": "Before the First World War, Taut started a garden city on the city's edge in Bohnsdorf; only two phases were built. On Akazienhof and Gartenstadtweg stand small terraced houses whose facades he had painted in strong colours, hence the nickname paintbox estate. Here he tested the colour that later defines Britz and Onkel Tom.",
+   "storyDe": "",
+   "storyEn": "",
+   "accessDe": "Wohnanlage, von außen. S-Bahn Grünau, dann Bus; weiter Weg, gut mit Britz kombinierbar.",
+   "accessEn": "Residential, exterior only. S-Bahn Grünau, then bus; far out, combines well with Britz.",
+   "photos": [
+    "assets/berlin-arch-tour/n-falkenberg.jpg"
+   ],
+   "credit": "Guido U. Draheim, CC BY-SA 3.0, Wikimedia Commons",
+   "creditUrl": "https://commons.wikimedia.org/wiki/File:Tuschkastensiedlung-032.jpg",
+   "lat": 52.411225,
+   "lng": 13.568089,
+   "prio": 2,
+   "dur": 30,
+   "region": "sued"
+  },
+  {
+   "id": "n-mauer",
+   "nameDe": "Gedenkstätte Berliner Mauer",
+   "nameEn": "Berlin Wall Memorial",
+   "meta": "Kohlhoff & Kohlhoff 1998 · Mola Winkelmüller, sinai 2014",
+   "labels": [
+    "ddr",
+    "nach1990",
+    "zugaenglich",
+    "ausstellung"
+   ],
+   "teaserDe": "Der einzige Ort, an dem der Grenzstreifen in seiner Tiefe erhalten ist. Denkmal, Wachturm, Spuren im Boden.",
+   "teaserEn": "The only place where the border strip survives in its full depth. Monument, watchtower, traces in the ground.",
+   "bodyDe": "An der Bernauer Straße verlief die Grenze direkt an den Hausfassaden. Kohlhoff & Kohlhoff fassten 1998 ein Stück Grenzstreifen mit zwei hohen Stahlwänden ein, durch Schlitze blickt man auf Mauer, Postenweg und Wachturm. Die Erweiterung bis 2014 macht die Spuren im Gelände lesbar: Cortenstahlstäbe markieren den Mauerverlauf, Bodenplatten die Fluchttunnel. Im Besucherzentrum und Dokumentationszentrum gibt es eine Aussichtsplattform.",
+   "bodyEn": "On Bernauer Straße the border ran directly along the house fronts. In 1998 Kohlhoff & Kohlhoff enclosed a stretch of the death strip with two tall steel walls; through slits you see the Wall, patrol path and watchtower. The extension completed in 2014 makes the traces in the ground legible: Corten steel rods mark the Wall's course, floor plates the escape tunnels. The documentation centre has a viewing platform.",
+   "storyDe": "",
+   "storyEn": "",
+   "accessDe": "Außengelände täglich frei zugänglich; Besucher- und Dokumentationszentrum Di bis So, Zeiten auf stiftung-berliner-mauer.de. S-Bahn Nordbahnhof.",
+   "accessEn": "Outdoor area free daily; visitor and documentation centre Tue to Sun, hours on stiftung-berliner-mauer.de. S-Bahn Nordbahnhof.",
+   "photos": [
+    "assets/berlin-arch-tour/n-mauer.jpg"
+   ],
+   "credit": "HerrAdams, CC BY-SA 4.0, Wikimedia Commons",
+   "creditUrl": "https://commons.wikimedia.org/wiki/File:Berlin,_Bernauer_Stra%C3%9Fe,_%C3%9Cberblick_2014-07.jpg",
+   "lat": 52.5353,
+   "lng": 13.389554,
+   "prio": 3,
+   "dur": 60,
+   "region": "nord"
+  },
+  {
+   "id": "d1-siemens",
+   "nameDe": "Großsiedlung Siemensstadt",
+   "nameEn": "Siemensstadt Housing Estate",
+   "meta": "UNESCO · Scharoun / Gropius · 1930",
+   "labels": [
+    "vor1939",
+    "moderne"
+   ],
+   "teaserDe": "Sechs Architekten, ein Manifest. Licht, Luft, Grün gegen die Mietskaserne der Gründerzeit.",
+   "teaserEn": "Six architects, one manifesto. Light, air and green space against the tenement block.",
+   "bodyDe": "Sechs der bedeutendsten Architekten ihrer Zeit bauten je einen Abschnitt einer zusammenhängenden Siedlung. Die Zeilenbauweise gibt der Siedlung ihre Struktur: lange parallele Wohnriegel nach Süden, dazwischen Grün und Luft. Scharouns Abschnitt bricht als einziger die Strenge der Zeile auf.",
+   "bodyEn": "Six leading architects each built a section of one continuous estate. Parallel housing rows face south with green between them. Scharoun's section alone breaks the strict line.",
+   "storyDe": "",
+   "storyEn": "",
+   "accessDe": "Jederzeit von außen zugänglich. U-Bahn U7 Haltestelle Rohrdamm.",
+   "accessEn": "Accessible from outside at all times. U7 Rohrdamm.",
+   "photos": [
+    "assets/berlin-arch-tour/d1-siemens.jpg"
+   ],
+   "lat": 52.539739,
+   "lng": 13.275472,
+   "prio": 3,
+   "dur": 40,
+   "region": "west"
+  },
+  {
+   "id": "d2-hamburger-bahnhof",
+   "nameDe": "Hamburger Bahnhof",
+   "nameEn": "Hamburger Bahnhof",
+   "meta": "Friedrich Neuhaus 1847 · Umbau Josef Paul Kleihues 1996",
+   "labels": [
+    "nach1990",
+    "zeitgenoessisch",
+    "ausstellung"
+   ],
+   "teaserDe": "Ehemaliger Bahnhof als Museum – Industriebrache wird zur Kunstarchitektur.",
+   "teaserEn": "Former station as museum – industrial site becomes art architecture.",
+   "bodyDe": "Einer der ältesten Bahnhöfe Berlins, Endpunkt der Strecke nach Hamburg. Nach Jahrzehnten als Verkehrsmuseum baute Josef Paul Kleihues ihn zum Museum für Gegenwart um und ergänzte eine lange Galerie. Die Lichtinstallation von Dan Flavin an der Fassade markiert ihn abends.",
+   "bodyEn": "One of Berlin's oldest stations, terminus of the line to Hamburg. After decades as a transport museum, Josef Paul Kleihues converted it into a museum of contemporary art and added a long gallery. Dan Flavin's light installation on the facade marks it at night.",
+   "storyDe": "",
+   "storyEn": "",
+   "accessDe": "Di bis So, Eintritt; smb.museum. S/U Hauptbahnhof.",
+   "accessEn": "Tue to Sun, admission; smb.museum. S/U Hauptbahnhof.",
+   "photos": [
+    "assets/berlin-arch-tour/2018-12-02-HamburgerBahnhof.jpg"
+   ],
+   "lat": 52.528632,
+   "lng": 13.371866,
+   "prio": 2,
+   "dur": 60,
+   "region": "regierung"
+  },
+  {
+   "id": "d2-hansa",
+   "nameDe": "Hansaviertel mit u.a. Oskar Niemeyer",
+   "nameEn": "Hansaviertel incl. Oscar Niemeyer",
+   "meta": "Interbau 1957 · Hansaviertel",
+   "labels": [
+    "brd",
+    "moderne"
+   ],
+   "teaserDe": "53 internationale Architekten, ein westliches Manifest – mit Oscar Niemeyers geschwungenem Betonvordach im Viertel.",
+   "teaserEn": "53 international architects, one western manifesto – including Oscar Niemeyer's curved concrete canopy in the quarter.",
+   "bodyDe": "Die Interbau 1957 lud 53 internationale Architekten ein. Alvar Aalto, Walter Gropius und Oscar Niemeyer – das Hansaviertel funktioniert als Gesamtbild, weil die Unterschiede nicht nivelliert wurden. Niemeyers Haus mit dem markanten Vordach ist einer der bekanntesten Einzelbauten.",
+   "bodyEn": "Interbau 1957 invited 53 international architects. Aalto, Gropius and Oscar Niemeyer – the quarter works because differences were not flattened. Niemeyer's house with its distinctive canopy is among the best-known individual buildings.",
+   "storyDe": "",
+   "storyEn": "",
+   "accessDe": "Jederzeit von außen zugänglich. S-Bahn Tiergarten oder Bellevue.",
+   "accessEn": "Accessible from outside at all times. S-Bahn Tiergarten or Bellevue.",
+   "photos": [
+    "assets/berlin-arch-tour/2023-05-20-Oscar_Niemeyer_Haus_05.jpeg",
+    "assets/berlin-arch-tour/2023-05-20_Hansaviertel_Wohnhaus.jpg",
+    "assets/berlin-arch-tour/d2-hansa.jpg",
+    "assets/berlin-arch-tour/Hansaviertel02.JPG",
+    "assets/berlin-arch-tour/Hansaviertel01.jpeg",
+    "assets/berlin-arch-tour/2023-05-20-Oscar_Niemeyer_Haus.jpg",
+    "assets/berlin-arch-tour/2023-05-20-Oscar_Niemeyer_Haus_02.jpg",
+    "assets/berlin-arch-tour/2023-05-20Oscar_Niemeyer_Haus_03.jpg",
+    "assets/berlin-arch-tour/2023-05-20-Oscar_Niemeyer_Haus_03.jpeg",
+    "assets/berlin-arch-tour/2023-05-20-Oscar_Niemeyer_Haus_04.jpeg"
+   ],
+   "lat": 52.518008,
+   "lng": 13.342037,
+   "prio": 3,
+   "dur": 45,
+   "region": "regierung"
+  },
+  {
+   "id": "d1-gropius",
+   "nameDe": "Haus Abraham",
+   "nameEn": "Haus Abraham",
+   "meta": "Arthur Korn · 1928",
+   "labels": [
+    "vor1939",
+    "moderne",
+    "privat"
+   ],
+   "teaserDe": "Funktionalismus im Villenmilieu. Beide für jüdische Auftraggeber - das erklärt, warum so wenige dieser Bauten erhalten sind.",
+   "teaserEn": "Functionalism in a villa neighbourhood. Both built for Jewish clients - which explains why so few such buildings survived.",
+   "bodyDe": "Haus Abraham (1928, Arthur Korn & Siegfried Weitzmann): Ein weißer Rechteckkubus mit konvexem verglastem Treppenhaus. Haus Lewin von Walter Gropius steht in der Nachbarschaft, ebenfalls für jüdische Auftraggeber. Viele Bauten dieser Art verschwanden nach 1933. Beide Häuser sind Privatgebäude, von der Straße aus gut lesbar.",
+   "bodyEn": "Haus Abraham (1928): a white cube with a convex glazed stair tower. Gropius's Haus Lewin is nearby. Both were built for Jewish clients; many such houses were lost after 1933. Private buildings, readable from the street.",
+   "storyDe": "",
+   "storyEn": "",
+   "accessDe": "Privatgebäude. Von der Straße lesbar. S-Bahn S1 Haltestelle Schlachtensee.",
+   "accessEn": "Private buildings. Readable from the street. S1 Schlachtensee.",
+   "photos": [
+    "assets/berlin-arch-tour/d1-gropius.jpg"
+   ],
+   "lat": 52.444545,
+   "lng": 13.235777,
+   "prio": 3,
+   "dur": 20,
+   "region": "suedwest"
+  },
+  {
+   "id": "d3-checkpoint",
+   "nameDe": "Haus am Checkpoint Charlie",
+   "nameEn": "Haus am Checkpoint Charlie",
+   "meta": "Peter Eisenman · IBA 1985",
+   "labels": [
+    "brd",
+    "postmoderne",
+    "privat"
+   ],
+   "teaserDe": "IBA-Wohnungsbau im Mauerstreifen. West-Berlin als Laboratorium - Eisenman experimentiert, 200 Meter weiter Bewaffnete.",
+   "teaserEn": "IBA housing in the death strip. West Berlin as laboratory - Eisenman experiments while armed guards stand 200 metres away.",
+   "bodyDe": "Die IBA 1984/87 war ein Experiment für zeitgenössische Architektur mitten im Kalten Krieg. Eisenmans Beitrag steht am Checkpoint Charlie.",
+   "bodyEn": "IBA 1984/87 was an experiment in contemporary architecture during the Cold War. Eisenman's housing stands at Checkpoint Charlie.",
+   "storyDe": "",
+   "storyEn": "",
+   "accessDe": "Wohngebäude. Von außen zugänglich. U6 Kochstraße.",
+   "accessEn": "Residential. Viewable from outside. U6 Kochstraße.",
+   "photos": [
+    "assets/berlin-arch-tour/d3-checkpoint.jpg"
+   ],
+   "lat": 52.507432,
+   "lng": 13.390381,
+   "prio": 3,
+   "dur": 20,
+   "region": "kulturforum"
+  },
+  {
+   "id": "d6-bastian",
+   "nameDe": "Haus Bastian",
+   "nameEn": "Haus Bastian",
+   "meta": "David Chipperfield · 2007",
+   "labels": [
+    "nach1990",
+    "zeitgenoessisch",
+    "ausstellung"
+   ],
+   "teaserDe": "Galerie für kulturelle Bildung am Kupfergraben. Der dritte Chipperfield-Eingriff in unmittelbarer Nähe.",
+   "teaserEn": "Gallery for cultural education on the Kupfergraben. The third nearby Chipperfield intervention.",
+   "bodyDe": "Der ruhigste der drei Chipperfield-Bauten auf der Museumsinsel. Weiß verputzt, präzise Öffnungen.",
+   "bodyEn": "The quietest of Chipperfield's three Museum Island buildings. White render, precise openings.",
+   "storyDe": "",
+   "storyEn": "",
+   "accessDe": "Programmabhängig - smb.museum.",
+   "accessEn": "Program-dependent - smb.museum.",
+   "photos": [
+    "assets/berlin-arch-tour/2018-05-26-Haus_Bastian.jpg"
+   ],
+   "lat": 52.519281,
+   "lng": 13.396767,
+   "prio": 3,
+   "dur": 15,
+   "region": "mitte"
+  },
+  {
+   "id": "n-hausdeslehrers",
+   "nameDe": "Haus des Lehrers und Kongresshalle",
+   "nameEn": "House of the Teacher and Congress Hall",
+   "meta": "Hermann Henselmann · 1961–1964",
+   "labels": [
+    "ddr",
+    "moderne"
+   ],
+   "teaserDe": "Ein Bürohochhaus mit umlaufendem Mosaikfries von Walter Womacka und eine Kuppelhalle daneben. DDR-Moderne am Alex.",
+   "teaserEn": "An office tower wrapped in Walter Womacka's mosaic frieze, with a domed hall beside it. GDR modernism at Alexanderplatz.",
+   "bodyDe": "Henselmann, der zuvor den Zuckerbäckerstil der Stalinallee mitgeprägt hatte, baute am Alexanderplatz einen Skelettbau mit Vorhangfassade. Das Mosaikband \"Unser Leben\" von Walter Womacka zieht sich über drei Geschosse um das Haus. Die flache Kongresshalle mit Kuppel ist heute Veranstaltungsort.",
+   "bodyEn": "Henselmann, who had helped shape the wedding-cake style of the Stalinallee, built a frame structure with a curtain wall at Alexanderplatz. Walter Womacka's mosaic band \"Our Life\" wraps around the building across three floors. The low domed congress hall is now an event venue.",
+   "storyDe": "",
+   "storyEn": "",
+   "accessDe": "Außenansicht jederzeit. S/U Alexanderplatz.",
+   "accessEn": "Exterior anytime. S/U Alexanderplatz.",
+   "photos": [
+    "assets/berlin-arch-tour/n-hausdeslehrers.jpg"
+   ],
+   "credit": "Ajepbah, CC BY-SA 3.0 de, Wikimedia Commons",
+   "creditUrl": "https://commons.wikimedia.org/wiki/File:Haus_des_Lehrers_(Berlin-Mitte).Blick_vom_Fernsehturm.09011381.ajb.jpg",
+   "lat": 52.52068,
+   "lng": 13.416451,
+   "prio": 2,
+   "dur": 15,
+   "region": "mitte"
+  },
+  {
+   "id": "n-rundfunk",
+   "nameDe": "Haus des Rundfunks",
+   "nameEn": "Broadcasting House",
+   "meta": "Hans Poelzig · 1929–1931",
+   "labels": [
+    "vor1939",
+    "expressionismus"
+   ],
+   "teaserDe": "Poelzigs Funkhaus: ein dreieckiger Klinkerbau mit Lichthof und drei Sendesälen im Inneren.",
+   "teaserEn": "Poelzig's broadcasting house: a triangular clinker building with an atrium and three studios inside.",
+   "bodyDe": "Hans Poelzig baute eines der ersten eigens für den Rundfunk entworfenen Häuser. Die lange Klinkerfassade an der Masurenallee wird durch senkrechte Keramikstreifen rhythmisiert. Innen liegen die Sendesäle schalltechnisch getrennt im Kern, umgeben von einem Lichthof mit hellen Galerien. Nach 1945 sendete von hier jahrelang der sowjetisch kontrollierte Rundfunk mitten im britischen Sektor.",
+   "bodyEn": "Hans Poelzig built one of the first buildings designed specifically for radio. Vertical ceramic strips give rhythm to the long clinker facade on Masurenallee. Inside, the studios sit acoustically separated at the core, surrounded by an atrium with bright galleries. After 1945, Soviet-controlled radio broadcast from here for years in the middle of the British sector.",
+   "storyDe": "",
+   "storyEn": "",
+   "accessDe": "Sendehaus des rbb, Lichthof gelegentlich bei Führungen und Konzerten. U2 Theodor-Heuss-Platz oder S-Bahn Messe Süd.",
+   "accessEn": "rbb broadcasting house, atrium occasionally on tours and at concerts. U2 Theodor-Heuss-Platz or S-Bahn Messe Süd.",
+   "photos": [
+    "assets/berlin-arch-tour/n-rundfunk.jpg"
+   ],
+   "credit": "Steffen Zahn from Berlin, Germany, CC BY 2.0, Wikimedia Commons",
+   "creditUrl": "https://commons.wikimedia.org/wiki/File:Haus_des_Rundfunks_(14341686119).jpg",
+   "lat": 52.507942,
+   "lng": 13.276628,
+   "prio": 2,
+   "dur": 20,
+   "region": "west"
+  },
+  {
+   "id": "d5-lemke",
+   "nameDe": "Haus Lemke",
+   "nameEn": "Haus Lemke",
+   "meta": "Mies van der Rohe · 1932/33 · Eintritt frei",
+   "labels": [
+    "vor1939",
+    "moderne",
+    "ausstellung"
+   ],
+   "teaserDe": "Letztes deutsches Wohnhaus vor Mies' Emigration. L-förmiger Klinkerbau am Obersee.",
+   "teaserEn": "Mies' last German house before emigration. L-shaped brick building on the Obersee.",
+   "bodyDe": "Eingeschossiger L-förmiger Klinkerbau am Obersee. Erste Umsetzung des Hofhaus-Prinzips. Nach 1945 von der Stasi als Lager genutzt, heute Ausstellungsort.",
+   "bodyEn": "Single-storey L-shaped brick house on the Obersee. First courtyard-house principle. Later Stasi storage, now exhibition venue.",
+   "storyDe": "",
+   "storyEn": "",
+   "accessDe": "Eintritt frei. Di–So 11–17 Uhr. miesvanderrohehaus.de.",
+   "accessEn": "Free admission. Tue–Sun 11–17. miesvanderrohehaus.de.",
+   "photos": [
+    "assets/berlin-arch-tour/2023-05-21-HausLemke_MvdRohe_01.jpg",
+    "assets/berlin-arch-tour/d5-lemke.jpg",
+    "assets/berlin-arch-tour/2023-05-21-HausLemke_MvdRohe_02.jpg",
+    "assets/berlin-arch-tour/2023-05-21-HausLemke_MvdRohe_03.jpg"
+   ],
+   "lat": 52.549299,
+   "lng": 13.490824,
+   "prio": 3,
+   "dur": 45,
+   "region": "ost"
+  },
+  {
+   "id": "d4-newton",
+   "nameDe": "Helmut Newton Foundation",
+   "nameEn": "Helmut Newton Foundation",
+   "meta": "Museum für Fotografie · Mitte",
+   "labels": [
+    "nach1990",
+    "postmoderne",
+    "ausstellung"
+   ],
+   "teaserDe": "Fotografie im ehemaligen Offizierskasino – Newtons Berliner Erbe.",
+   "teaserEn": "Photography in the former officers' mess – Newton's Berlin legacy.",
+   "bodyDe": "Fotografie im ehemaligen Offizierskasino – Newtons Berliner Erbe.",
+   "bodyEn": "Photography in the former officers' mess – Newton's Berlin legacy.",
+   "storyDe": "",
+   "storyEn": "",
+   "accessDe": "Von außen zugänglich, sofern nicht anders angegeben.",
+   "accessEn": "Accessible from outside unless noted otherwise.",
+   "photos": [
+    "assets/berlin-arch-tour/2019-01-27-HelmutNewton_Museum_01.jpg",
+    "assets/berlin-arch-tour/2019-01-27-HelmutNewton_Museum_02.jpg",
+    "assets/berlin-arch-tour/2019-01-27-HelmutNewton_Museum_03.jpg"
+   ],
+   "lat": 52.508157,
+   "lng": 13.332092,
+   "prio": 2,
+   "dur": 60,
+   "region": "west"
+  },
+  {
+   "id": "d3-holocaust",
+   "nameDe": "Holocaust-Mahnmal",
+   "nameEn": "Holocaust Memorial",
+   "meta": "Peter Eisenman · 2005",
+   "labels": [
+    "nach1990",
+    "dekonstruktivismus",
+    "zugaenglich"
+   ],
+   "teaserDe": "2711 Stelen. Desorientierung als architektonische Sprache.",
+   "teaserEn": "2711 stelae. Disorientation as architectural language.",
+   "bodyDe": "2711 Stelen ohne Namen. Eisenmans These: Desorientierung als Methode. Das Mahnmal erzeugt einen Zustand.",
+   "bodyEn": "2711 stelae without names. Eisenman's method: disorientation as experience. The memorial produces a state, not a story.",
+   "storyDe": "Debatte - Eisenman wollte kein Pietätsbild, sondern einen Raum, der das Unbegreifliche körperlich erfahrbar macht.",
+   "storyEn": "Debate - Eisenman sought not piety but a space that makes the incomprehensible physically felt.",
+   "accessDe": "Mahnmal jederzeit. Informationszentrum: holocaust-denkmal.de.",
+   "accessEn": "Memorial anytime. Information centre: holocaust-denkmal.de.",
+   "photos": [
+    "assets/berlin-arch-tour/2019-08-27-Holocaust_Mahnmal.jpg",
+    "assets/berlin-arch-tour/d3-holocaust.jpg"
+   ],
+   "lat": 52.513873,
+   "lng": 13.378735,
+   "prio": 3,
+   "dur": 30,
+   "region": "kulturforum"
+  },
+  {
+   "id": "d1-hufeisen",
+   "nameDe": "Hufeisensiedlung",
+   "nameEn": "Horseshoe Estate",
+   "meta": "UNESCO · Bruno Taut · 1930",
+   "labels": [
+    "vor1939",
+    "moderne"
+   ],
+   "teaserDe": "Rund 1.000 Wohneinheiten für Arbeiter - würdevoll, farbig, radikal. Taut zeigt, dass sozialer Wohnungsbau kein Kompromiss sein muss.",
+   "teaserEn": "Around 1,000 workers' dwellings - dignified, colourful, radical. Taut shows social housing need not be a compromise.",
+   "bodyDe": "Bruno Taut und Fritz Förster bauten hier zwischen 1925 und 1933 rund 1.000 Wohneinheiten für Arbeiter - erschwinglich, würdevoll, farbig. Das Herzstück ist der namensgebende Hufeisenbau: ein halbrundes, fünfgeschossiges Gebäude um einen großen Grünraum. Taut nutzte Farbe nicht als Dekoration, sondern als strukturierendes Element. Jeder Hauseingang hat eine andere Akzentfarbe. Die sozialdemokratisch regierten Kommunen finanzierten diese Projekte als politisches Programm: gute Räume für alle. 1933 endete das.",
+   "bodyEn": "Bruno Taut and Fritz Förster built around 1,000 affordable workers' dwellings here between 1925 and 1933 - dignified and colourful. The horseshoe block wraps a large green courtyard. Taut used colour as structure, not decoration. Each entrance has a different accent. Municipal funding made this a political programme of good housing for all. It ended in 1933.",
+   "storyDe": "UNESCO 2008 - 2008 wurden die Hufeisensiedlung und fünf weitere Berliner Siedlungen als UNESCO-Welterbe anerkannt: sie dokumentieren die erste systematische Antwort auf die soziale Wohnungsnot der Industrialisierung.",
+   "storyEn": "UNESCO 2008 - In 2008 the Horseshoe Estate and five other Berlin estates were listed as UNESCO World Heritage, documenting the first systematic response to industrial housing need.",
+   "accessDe": "Jederzeit von außen zugänglich. U-Bahn U8 Haltestelle Parchimer Allee.",
+   "accessEn": "Accessible from outside at all times. U8 Parchimer Allee.",
+   "photos": [
+    "assets/berlin-arch-tour/d1-hufeisen.jpg"
+   ],
+   "lat": 52.448232,
+   "lng": 13.447352,
+   "prio": 3,
+   "dur": 40,
+   "region": "sued"
+  },
+  {
+   "id": "n-humboldt",
+   "nameDe": "Humboldt Forum",
+   "nameEn": "Humboldt Forum",
+   "meta": "Franco Stella · 2020",
+   "labels": [
+    "nach1990",
+    "neoklassizismus",
+    "ausstellung",
+    "zugaenglich"
+   ],
+   "teaserDe": "Drei Barockfassaden des Stadtschlosses als Rekonstruktion, eine Ostfassade als Raster. Ort einer anhaltenden Debatte.",
+   "teaserEn": "Three baroque facades of the City Palace reconstructed, an east facade as a grid. Site of an ongoing debate.",
+   "bodyDe": "An der Stelle des im Krieg beschädigten und 1950 gesprengten Stadtschlosses stand von 1976 bis zum Abriss 2008 der Palast der Republik. Franco Stella gewann den Wettbewerb mit einem Bau, der drei Barockfassaden und den Schlüterhof rekonstruiert und zur Spree eine strenge, moderne Fassade zeigt. Innen liegen ethnologische Sammlungen, deren Herkunft ebenfalls Gegenstand der Debatte ist.",
+   "bodyEn": "On the site of the City Palace, damaged in the war and blown up in 1950, stood the Palace of the Republic from 1976 until its demolition in 2008. Franco Stella won the competition with a building that reconstructs three baroque facades and the Schlüterhof and shows a strict modern facade to the Spree. Inside are ethnological collections whose provenance is also under debate.",
+   "storyDe": "",
+   "storyEn": "",
+   "accessDe": "Passagen und Höfe frei, Ausstellungen teils mit Eintritt; humboldtforum.org. U5 Museumsinsel.",
+   "accessEn": "Passages and courtyards free, some exhibitions with admission; humboldtforum.org. U5 Museumsinsel.",
+   "photos": [
+    "assets/berlin-arch-tour/n-humboldt.jpg"
+   ],
+   "credit": "Fridolin freudenfett, CC BY-SA 4.0, Wikimedia Commons",
+   "creditUrl": "https://commons.wikimedia.org/wiki/File:Humboldt_Forum_Foyer-002.jpg",
+   "lat": 52.517032,
+   "lng": 13.401227,
+   "prio": 2,
+   "dur": 40,
+   "region": "mitte"
+  },
+  {
+   "id": "d3-ig-metall",
+   "nameDe": "IG-Metall-Haus",
+   "nameEn": "IG Metall headquarters",
+   "meta": "Erich Mendelsohn · 1929–1930",
+   "labels": [
+    "vor1939",
+    "moderne",
+    "zugaenglich"
+   ],
+   "teaserDe": "Mendelsohns Haus des Metallarbeiterverbands. Die gerundete Ecke und das ovale Treppenhaus mit Messinggeländer sind Ikonen.",
+   "teaserEn": "Mendelsohn's house for the metalworkers' union. The rounded corner and the oval stair with brass railings are icons.",
+   "bodyDe": "Erich Mendelsohn baute das Verbandshaus des Deutschen Metallarbeiterverbands an der Alten Jakobstraße. Ein schmaler Kopfbau mit gläserner Rundung markiert die Ecke, hinter ihm schwingen die Flügel aus. Innen windet sich ein ovales Treppenhaus mit Messinghandläufen und einer Leuchte über alle Geschosse. 1933 besetzten die Nationalsozialisten das Haus, heute gehört es wieder der IG Metall.",
+   "bodyEn": "Erich Mendelsohn built the headquarters of the German Metalworkers' Union on Alte Jakobstraße. A slim head building with a glazed curve marks the corner, the wings sweep out behind it. Inside, an oval stair with brass handrails and a hanging lamp winds through all floors. The Nazis occupied the building in 1933; today it belongs to IG Metall again.",
+   "storyDe": "",
+   "storyEn": "",
+   "accessDe": "Foyer werktags meist zugänglich, Treppenhaus bei Führungen. U6 Kochstraße oder U1/U6 Hallesches Tor.",
+   "accessEn": "Foyer usually accessible on weekdays, stairwell on tours. U6 Kochstraße or U1/U6 Hallesches Tor.",
+   "photos": [
+    "assets/berlin-arch-tour/2018-07-21_IG_Metall_Haus-Kreuzberg.jpg",
+    "assets/berlin-arch-tour/2018-07-21-IG_Metall.jpg"
+   ],
+   "lat": 52.5032,
+   "lng": 13.4098,
+   "prio": 3,
+   "dur": 20,
+   "region": "kreuzberg"
+  },
+  {
+   "id": "d6-james",
+   "nameDe": "James Simon Galerie",
+   "nameEn": "James Simon Galerie",
+   "meta": "David Chipperfield · 2019",
+   "labels": [
+    "nach1990",
+    "zeitgenoessisch",
+    "ausstellung"
+   ],
+   "teaserDe": "Neues Eingangsgebäude der Museumsinsel - benannt nach dem jüdischen Mäzen James Simon.",
+   "teaserEn": "New entrance to Museum Island - named after Jewish patron James Simon.",
+   "bodyDe": "Zurückhaltende Kolonnade am Kupfergraben. Foyer für alle fünf Museen der Insel.",
+   "bodyEn": "Restrained colonnade on the Kupfergraben. Foyer for all five museums on the island.",
+   "storyDe": "",
+   "storyEn": "",
+   "accessDe": "Freier Zugang als öffentlicher Raum.",
+   "accessEn": "Free access as public space.",
+   "photos": [
+    "assets/berlin-arch-tour/d6-james.jpg"
+   ],
+   "lat": 52.51983,
+   "lng": 13.397151,
+   "prio": 3,
+   "dur": 20,
+   "region": "mitte"
+  },
+  {
+   "id": "d3-jm",
+   "nameDe": "Jüdisches Museum",
+   "nameEn": "Jewish Museum",
+   "meta": "Daniel Libeskind · 1999",
+   "labels": [
+    "nach1990",
+    "dekonstruktivismus",
+    "ausstellung"
+   ],
+   "teaserDe": "Die Voids sind das Gebäude. Kein Ausstellungsstück muss erklärt werden, wenn man den Raum kennt.",
+   "teaserEn": "The voids are the building. No exhibit needs explanation once you know the space.",
+   "bodyDe": "Libeskinds Durchbruch: Architektur als Aussage. Die Voids stehen für Abwesenheit. Der Garten des Exils: 49 Betonsäulen auf geneigtem Boden.",
+   "bodyEn": "Libeskind's breakthrough: architecture as statement. The voids stand for absence. Garden of Exile: 49 concrete columns on sloped ground.",
+   "storyDe": "",
+   "storyEn": "",
+   "accessDe": "Täglich 10–20 Uhr. Eintritt ca. 8 €. jmberlin.de.",
+   "accessEn": "Daily 10–20. Admission approx. €8. jmberlin.de.",
+   "photos": [
+    "assets/berlin-arch-tour/2020-01-12-Juedisches_Museum.jpg",
+    "assets/berlin-arch-tour/jüdischesMuseum-Dead.JPG",
+    "assets/berlin-arch-tour/jüdischesMuseum-Void.JPG",
+    "assets/berlin-arch-tour/jüdischesMuseum-Wall.JPG"
+   ],
+   "lat": 52.502247,
+   "lng": 13.395147,
+   "prio": 3,
+   "dur": 90,
+   "region": "kreuzberg"
+  },
+  {
+   "id": "d2-gedaechtniskirche",
+   "nameDe": "Kaiser-Wilhelm-Gedächtniskirche",
+   "nameEn": "Kaiser Wilhelm Memorial Church",
+   "meta": "Franz Schwechten 1895 · Egon Eiermann 1961",
+   "labels": [
+    "vor1900",
+    "brd",
+    "moderne",
+    "zugaenglich"
+   ],
+   "teaserDe": "Die Turmruine als Mahnmal, daneben Eiermanns Achteck mit Wänden aus blauem Glas. Wiederaufbau als Gegenüberstellung.",
+   "teaserEn": "The ruined tower as a memorial, beside it Eiermann's octagon with walls of blue glass. Reconstruction as juxtaposition.",
+   "bodyDe": "Die Kirche von Franz Schwechten wurde 1943 schwer getroffen. Egon Eiermann wollte sie zunächst ganz ersetzen, nach Protesten blieb die Turmruine stehen. Er stellte ihr einen achteckigen Kirchenraum und einen sechseckigen Glockenturm gegenüber. Die Wände bestehen aus über 20.000 Glasbausteinen von Gabriel Loire aus Chartres, innen entsteht ein tiefblauer Raum.",
+   "bodyEn": "Franz Schwechten's church was badly hit in 1943. Egon Eiermann first wanted to replace it entirely; after protests the ruined tower was kept. He set an octagonal church and a hexagonal bell tower beside it. The walls consist of more than 20,000 glass blocks by Gabriel Loire of Chartres, creating a deep blue interior.",
+   "storyDe": "",
+   "storyEn": "",
+   "accessDe": "Kirche täglich geöffnet, Eintritt frei. S/U Zoologischer Garten.",
+   "accessEn": "Church open daily, free entry. S/U Zoologischer Garten.",
+   "photos": [
+    "assets/berlin-arch-tour/Gedaechniskirche_Innen.jpg"
+   ],
+   "lat": 52.504706,
+   "lng": 13.335032,
+   "prio": 3,
+   "dur": 25,
+   "region": "west"
+  },
+  {
+   "id": "n-versoehnung",
+   "nameDe": "Kapelle der Versöhnung",
+   "nameEn": "Chapel of Reconciliation",
+   "meta": "Sassenroth & Reitermann · 2000",
+   "labels": [
+    "nach1990",
+    "zeitgenoessisch",
+    "zugaenglich"
+   ],
+   "teaserDe": "Ein ovaler Raum aus Stampflehm im Grenzstreifen, gebaut auf dem Grundriss der 1985 gesprengten Versöhnungskirche.",
+   "teaserEn": "An oval room of rammed earth in the border strip, built on the footprint of the Church of Reconciliation blown up in 1985.",
+   "bodyDe": "Die neugotische Versöhnungskirche stand nach 1961 isoliert im Todesstreifen und wurde 1985 von der DDR gesprengt. Peter Sassenroth und Rudolf Reitermann bauten an ihrer Stelle eine Kapelle aus Stampflehm, in den Ziegelbruch der alten Kirche eingemischt ist. Ein Umgang aus Holzlamellen umschließt den ovalen Kern. Sie gilt als einer der ersten öffentlichen Lehmbauten in Deutschland seit vielen Jahrzehnten.",
+   "bodyEn": "The neo-Gothic Church of Reconciliation stood isolated in the death strip after 1961 and was blown up by the GDR in 1985. Peter Sassenroth and Rudolf Reitermann built a chapel of rammed earth on its site, mixing in brick rubble from the old church. A ring of timber slats surrounds the oval core. It is considered one of the first public earth buildings in Germany in many decades.",
+   "storyDe": "",
+   "storyEn": "",
+   "accessDe": "Meist Di bis So tagsüber offen, Andacht für die Maueropfer werktags mittags. Teil der Gedenkstätte Berliner Mauer.",
+   "accessEn": "Usually open Tue to Sun during the day, weekday noon devotion for the Wall's victims. Part of the Berlin Wall Memorial.",
+   "photos": [
+    "assets/berlin-arch-tour/n-versoehnung.jpg"
+   ],
+   "credit": "Ansgar Koreng, CC BY 3.0 de, Wikimedia Commons",
+   "creditUrl": "https://commons.wikimedia.org/wiki/File:Berlin_Mauergedenkst%C3%A4tte_Kapelle_der_Vers%C3%B6hnung.jpg",
+   "lat": 52.53611,
+   "lng": 13.391496,
+   "prio": 3,
+   "dur": 20,
+   "region": "nord"
+  },
+  {
+   "id": "d2-kma",
+   "nameDe": "Karl-Marx-Allee",
+   "nameEn": "Karl-Marx-Allee",
+   "meta": "DDR · 1952–1965",
+   "labels": [
+    "ddr",
+    "neoklassizismus"
+   ],
+   "teaserDe": "Zu Fuß vom Frankfurter Tor: erst Zuckerbäckerstil, dann DDR-Moderne. Zwei Epochen auf einem Boulevard.",
+   "teaserEn": "On foot from Frankfurter Tor: Stalinist wedding-cake, then GDR modernism. Two eras on one boulevard.",
+   "bodyDe": "Abschnitt 1: Sozialistischer Klassizismus. Abschnitt 2 nach 1953: internationaler Modernismus. Das Kino International und das Café Moskau entstanden hier.",
+   "bodyEn": "Section 1: socialist classicism. After 1953, section 2 turns to international modernism. Kino International and Café Moskau were built here.",
+   "storyDe": "",
+   "storyEn": "",
+   "accessDe": "Jederzeit zugänglich. U5 Frankfurter Tor.",
+   "accessEn": "Accessible at all times. U5 Frankfurter Tor.",
+   "photos": [
+    "assets/berlin-arch-tour/d2-kma.jpg"
+   ],
+   "lat": 52.515945,
+   "lng": 13.449141,
+   "prio": 3,
+   "dur": 45,
+   "region": "ost"
+  },
+  {
+   "id": "n-kindl",
+   "nameDe": "KINDL Zentrum für zeitgenössische Kunst",
+   "nameEn": "KINDL Centre for Contemporary Art",
+   "meta": "Hans Claus, Richard Schepke 1926–1930 · Umbau Grisard'architektur 2016",
+   "labels": [
+    "vor1939",
+    "expressionismus",
+    "ausstellung"
+   ],
+   "teaserDe": "Sudhaus der ehemaligen Kindl-Brauerei. Kupferkessel, ein 20 Meter hohes Kesselhaus und Kunst im Backsteinexpressionismus.",
+   "teaserEn": "Brewhouse of the former Kindl brewery. Copper vats, a 20-metre boiler house and art in brick expressionism.",
+   "bodyDe": "Die Brauerei auf dem Rollberg in Neukölln entstand in den späten 1920er Jahren im Stil des Backsteinexpressionismus. Nach der Stilllegung kauften Salome Grisard und Burkhard Varnholt das Areal und bauten das Sudhaus mit Grisard'architektur zum Kunstzentrum um. Im Kesselhaus zeigt eine jährlich wechselnde Großinstallation, wie viel Raum der Bau hergibt; im Sudhaus stehen die Kupferkessel noch, dort ist heute ein Café.",
+   "bodyEn": "The brewery on the Rollberg in Neukölln was built in the late 1920s in brick expressionism. After it closed, Salome Grisard and Burkhard Varnholt bought the site and converted the brewhouse into an art centre with Grisard'architektur. In the boiler house an annually changing large installation shows the space's scale; the copper vats remain in the brewhouse, now a café.",
+   "storyDe": "",
+   "storyEn": "",
+   "accessDe": "Mi bis So geöffnet, Eintritt; Zeiten auf kindl-berlin.de. U8 Boddinstraße.",
+   "accessEn": "Open Wed to Sun, admission; hours on kindl-berlin.de. U8 Boddinstraße.",
+   "photos": [
+    "assets/berlin-arch-tour/n-kindl.jpg"
+   ],
+   "credit": "Fridolin freudenfett, CC BY-SA 4.0, Wikimedia Commons",
+   "creditUrl": "https://commons.wikimedia.org/wiki/File:Kindl_%E2%80%93_Zentrum_f%C3%BCr_zeitgen%C3%B6ssische_Kunst_03.jpg",
+   "lat": 52.479464,
+   "lng": 13.431275,
+   "prio": 2,
+   "dur": 60,
+   "region": "sued"
+  },
+  {
+   "id": "d2-kino",
+   "nameDe": "Kino International",
+   "nameEn": "Kino International",
+   "meta": "Josef Kaiser · 1963",
+   "labels": [
+    "ddr",
+    "moderne",
+    "zugaenglich"
+   ],
+   "teaserDe": "Am 9. November 1989 lief hier \"Coming Out\" - der erste queere DDR-Film. Der Kinosaal stand noch offen.",
+   "teaserEn": "On 9 November 1989 \"Coming Out\" - the GDR's first queer film - screened here as the Wall opened.",
+   "bodyDe": "Das eleganteste Gebäude der DDR-Moderne an der Allee. Am 9. November 1989 lief hier Coming Out. Nach der Vorstellung erfuhren die Besucher, dass die Mauer geöffnet worden war.",
+   "bodyEn": "The most elegant GDR modern building on the boulevard. On 9 November 1989 Coming Out screened here; after the show, audiences learned the Wall had opened.",
+   "storyDe": "9. November 1989 - Kein anderes Gebäude Berlins verdichtet die Widersprüche der DDR so präzise.",
+   "storyEn": "9 November 1989 - Few buildings compress GDR contradictions as precisely as this one.",
+   "accessDe": "Sanierung bis voraussichtlich 2026 - vorab prüfen: kino-international.com. U5 Schillingstraße.",
+   "accessEn": "Renovation until approx. 2026 - check kino-international.com. U5 Schillingstraße.",
+   "photos": [
+    "assets/berlin-arch-tour/d2-kino.jpg"
+   ],
+   "lat": 52.520682,
+   "lng": 13.423045,
+   "prio": 3,
+   "dur": 20,
+   "region": "mitte"
+  },
+  {
+   "id": "n-hohenzollernplatz",
+   "nameDe": "Kirche am Hohenzollernplatz",
+   "nameEn": "Church at Hohenzollernplatz",
+   "meta": "Fritz Höger · 1930–1933",
+   "labels": [
+    "vor1939",
+    "expressionismus",
+    "zugaenglich"
+   ],
+   "teaserDe": "Backsteinexpressionismus in Wilmersdorf. Der Architekt des Hamburger Chilehauses baute hier eine Kirche aus Klinker und Licht.",
+   "teaserEn": "Brick expressionism in Wilmersdorf. The architect of Hamburg's Chilehaus built a church of clinker and light.",
+   "bodyDe": "Fritz Höger entwarf die evangelische Kirche 1930 bis 1933. Vertikale Klinkerpfeiler ziehen die Fassade nach oben, das spitzbogige Portal und der frei stehende Turm geben dem Bau seinen Spitznamen \"Kraftwerk Gottes\". Innen spannen Stahlbetonbögen über das Kirchenschiff, das Licht fällt durch schmale Fensterbänder.",
+   "bodyEn": "Fritz Höger designed the Protestant church between 1930 and 1933. Vertical clinker piers pull the facade upward; the pointed portal and free-standing tower earned it the nickname \"God's power station\". Inside, reinforced concrete arches span the nave and light falls through narrow window bands.",
+   "storyDe": "",
+   "storyEn": "",
+   "accessDe": "Kirchenraum zu Gottesdiensten, Konzerten und meist tagsüber offen; Zeiten bei der Gemeinde prüfen. U3 Hohenzollernplatz.",
+   "accessEn": "Church open for services, concerts and usually during the day; check times with the parish. U3 Hohenzollernplatz.",
+   "photos": [
+    "assets/berlin-arch-tour/n-hohenzollernplatz.jpg"
+   ],
+   "credit": "Jorge Pérez de Lara, CC BY-SA 4.0, Wikimedia Commons",
+   "creditUrl": "https://commons.wikimedia.org/wiki/File:Kirche_am_Hohenzollernplatz_01A.jpg",
+   "lat": 52.493835,
+   "lng": 13.326597,
+   "prio": 3,
+   "dur": 30,
+   "region": "west"
+  },
+  {
+   "id": "d5-koenig",
+   "nameDe": "König Galerie · St. Agnes",
+   "nameEn": "König Galerie · St. Agnes",
+   "meta": "Werner Düttmann 1967 · Umbau Brandlhuber+ 2015",
+   "labels": [
+    "nach1990",
+    "zeitgenoessisch",
+    "ausstellung"
+   ],
+   "teaserDe": "Düttmanns brutalistische Kirche St. Agnes, von Brandlhuber+ in eine Galerie umgebaut.",
+   "teaserEn": "Düttmann's brutalist church of St. Agnes, converted into a gallery by Brandlhuber+.",
+   "bodyDe": "Werner Düttmann baute St. Agnes 1964 bis 1967 als katholische Kirche mit Gemeindezentrum aus grob verputztem Beton. Nach der Entwidmung erhielt Johann König das Gebäude in Erbpacht; Brandlhuber+ zogen in das Kirchenschiff eine Betondecke ein, oben liegt heute der große Ausstellungsraum. Turm und rohe Hülle blieben erhalten.",
+   "bodyEn": "Werner Düttmann built St. Agnes between 1964 and 1967 as a Catholic church with a parish centre in roughly rendered concrete. After deconsecration Johann König leased the building; Brandlhuber+ inserted a concrete slab into the nave, and the upper level is now the main exhibition hall. The tower and raw shell remain.",
+   "storyDe": "",
+   "storyEn": "",
+   "accessDe": "Galerie meist Di bis So geöffnet, Zeiten auf koeniggalerie.com. U1/U6 Hallesches Tor oder U8 Moritzplatz.",
+   "accessEn": "Gallery usually open Tue to Sun, hours on koeniggalerie.com. U1/U6 Hallesches Tor or U8 Moritzplatz.",
+   "photos": [
+    "assets/berlin-arch-tour/2019-11-03-KönigGalerie.jpg"
+   ],
+   "lat": 52.500742,
+   "lng": 13.400911,
+   "prio": 3,
+   "dur": 40,
+   "region": "kreuzberg"
+  },
+  {
+   "id": "d3-lima",
+   "nameDe": "LiMa Wohnhof",
+   "nameEn": "LiMa courtyard housing",
+   "meta": "IBA 1987 · Kreuzberg",
+   "labels": [
+    "brd",
+    "postmoderne",
+    "privat"
+   ],
+   "teaserDe": "Innenhofwohnen an der Ritterstraße – IBA als Labor für dichtes Wohnen.",
+   "teaserEn": "Courtyard housing on Ritterstraße – IBA as a lab for dense living.",
+   "bodyDe": "Innenhofwohnen an der Ritterstraße – IBA als Labor für dichtes Wohnen.",
+   "bodyEn": "Courtyard housing on Ritterstraße – IBA as a lab for dense living.",
+   "storyDe": "",
+   "storyEn": "",
+   "accessDe": "Von außen zugänglich, sofern nicht anders angegeben.",
+   "accessEn": "Accessible from outside unless noted otherwise.",
+   "photos": [
+    "assets/berlin-arch-tour/2018-07-21-LiMa_Wohnhof_IBA-Kreuzberg.jpg"
+   ],
+   "lat": 52.5007,
+   "lng": 13.4082,
+   "prio": 2,
+   "dur": 15,
+   "region": "kreuzberg"
+  },
+  {
+   "id": "n-maeusebunker",
+   "nameDe": "Mäusebunker",
+   "nameEn": "Mäusebunker",
+   "meta": "Gerd und Magdalena Hänska · 1971–1981",
+   "labels": [
+    "brd",
+    "moderne",
+    "privat"
+   ],
+   "teaserDe": "Ein Tierversuchslabor wie ein gestrandetes Schlachtschiff. Ikone des Brutalismus, lange vom Abriss bedroht.",
+   "teaserEn": "An animal research lab like a stranded battleship. A brutalist icon, long threatened with demolition.",
+   "bodyDe": "Das Zentrale Tierlaboratorium der Freien Universität ist eine geneigte Betonpyramide, aus der blaue Lüftungsrohre wie Kanonen ragen; dreieckige Fenster sitzen in den schrägen Wänden. Nach der Stilllegung sollte es abgerissen werden, eine breite Kampagne erreichte 2023 den Denkmalschutz. Heute wird über eine neue Nutzung nachgedacht.",
+   "bodyEn": "The Free University's central animal laboratory is an inclined concrete pyramid from which blue ventilation pipes protrude like cannons; triangular windows sit in the sloping walls. After closure it was slated for demolition; a broad campaign secured its listing in 2023. A new use is now under discussion.",
+   "storyDe": "",
+   "storyEn": "",
+   "accessDe": "Gesperrt, Außenansicht von der Krahmerstraße und dem Teltowkanal. S-Bahn Botanischer Garten.",
+   "accessEn": "Closed, exterior from Krahmerstraße and the Teltow Canal. S-Bahn Botanischer Garten.",
+   "photos": [
+    "assets/berlin-arch-tour/n-maeusebunker.jpg"
+   ],
+   "credit": "Denis Barthel, CC BY-SA 4.0, Wikimedia Commons",
+   "creditUrl": "https://commons.wikimedia.org/wiki/File:FEM_Seite.jpg",
+   "lat": 52.437202,
+   "lng": 13.317638,
+   "prio": 2,
+   "dur": 15,
+   "region": "suedwest"
+  },
+  {
+   "id": "d4-icc",
+   "nameDe": "Messe Berlin · ICC",
+   "nameEn": "Messe Berlin · ICC",
+   "meta": "Postmoderne · Messe",
+   "labels": [
+    "brd",
+    "postmoderne",
+    "privat"
+   ],
+   "teaserDe": "Raumschiff am Funkturm - High-Tech-Postmoderne als Messepalast des Westens.",
+   "teaserEn": "Spaceship at the Funkturm - high-tech postmodernism as the West's fair palace.",
+   "bodyDe": "Das ICC ist eines der größten und spektakulärsten Gebäude der Berliner Nachkriegsmoderne. Der Beton-Metall-Körper dominiert das Messegelände - Zugang derzeit eingeschränkt, Außenwirkung prägend.",
+   "bodyEn": "The ICC is among the largest and most spectacular buildings of Berlin's post-war modernism. Its concrete-and-metal body dominates the fairgrounds - access currently limited, exterior impact defining.",
+   "storyDe": "",
+   "storyEn": "",
+   "accessDe": "Außenansicht vom Messegelände und S-Bahn Messe Nord/ICC. Innenraum derzeit meist geschlossen.",
+   "accessEn": "Exterior from the fairgrounds and S-Bahn Messe Nord/ICC. Interior mostly closed.",
+   "photos": [
+    "assets/berlin-arch-tour/ICC_Berliner_Messe.jpg"
+   ],
+   "lat": 52.504186,
+   "lng": 13.28042,
+   "prio": 2,
+   "dur": 15,
+   "region": "west"
+  },
+  {
+   "id": "n-mosse",
+   "nameDe": "Mossehaus",
+   "nameEn": "Mosse House",
+   "meta": "Erich Mendelsohn · 1921–1923",
+   "labels": [
+    "vor1939",
+    "expressionismus",
+    "privat"
+   ],
+   "teaserDe": "Mendelsohn setzte dem kriegsbeschädigten Verlagshaus eine dynamische Ecke aus horizontalen Bändern auf.",
+   "teaserEn": "Mendelsohn gave the war-damaged publishing house a dynamic corner of horizontal bands.",
+   "bodyDe": "Das Verlagshaus Rudolf Mosse wurde während des Spartakusaufstands 1919 beschädigt. Erich Mendelsohn, mit Richard Neutra im Büro, gab der Ecke Schützen- und Jerusalemer Straße einen neuen Kopf: geschwungene Bänder aus Keramik und Fenstern, die wie eine Bewegung um die Ecke laufen. Ein frühes Hauptwerk der Moderne im Zeitungsviertel.",
+   "bodyEn": "The Rudolf Mosse publishing house was damaged during the Spartacist uprising in 1919. Erich Mendelsohn, with Richard Neutra in his office, gave the corner of Schützenstraße and Jerusalemer Straße a new head: curving bands of ceramics and windows that seem to run around the corner. An early key work of modernism in the newspaper quarter.",
+   "storyDe": "",
+   "storyEn": "",
+   "accessDe": "Bürogebäude, Außenansicht. U6 Kochstraße oder U2 Spittelmarkt.",
+   "accessEn": "Office building, exterior only. U6 Kochstraße or U2 Spittelmarkt.",
+   "photos": [
+    "assets/berlin-arch-tour/n-mosse.jpg"
+   ],
+   "credit": "Jörg Zägel, CC BY-SA 3.0, Wikimedia Commons",
+   "creditUrl": "https://commons.wikimedia.org/wiki/File:Berlin,_Mitte,_Schuetzenstrasse,_Mosse-Zentrum_05.jpg",
+   "lat": 52.508595,
+   "lng": 13.395898,
+   "prio": 2,
+   "dur": 15,
+   "region": "kulturforum"
+  },
+  {
+   "id": "d4-tchoban",
+   "nameDe": "Museum für Architekturzeichnung",
+   "nameEn": "Museum for Architectural Drawing",
+   "meta": "Sergei Tchoban · Mitte",
+   "labels": [
+    "nach1990",
+    "zeitgenoessisch",
+    "ausstellung"
+   ],
+   "teaserDe": "Tchobans Zeichenturm – Sammlung und Ausstellung architektonischer Grafik.",
+   "teaserEn": "Tchoban's drawing tower – collection and display of architectural graphics.",
+   "bodyDe": "Tchobans Zeichenturm – Sammlung und Ausstellung architektonischer Grafik.",
+   "bodyEn": "Tchoban's drawing tower – collection and display of architectural graphics.",
+   "storyDe": "",
+   "storyEn": "",
+   "accessDe": "Von außen zugänglich, sofern nicht anders angegeben.",
+   "accessEn": "Accessible from outside unless noted otherwise.",
+   "photos": [
+    "assets/berlin-arch-tour/2018-07-31-Museum_für_Architekturzeichnung_Tchoban-Mitte.jpg"
+   ],
+   "lat": 52.53207,
+   "lng": 13.41001,
+   "prio": 2,
+   "dur": 40,
+   "region": "mitte"
+  },
+  {
+   "id": "d2-nng",
+   "nameDe": "Neue Nationalgalerie",
+   "nameEn": "Neue Nationalgalerie",
+   "meta": "Mies 1968 · Chipperfield 2021",
+   "labels": [
+    "brd",
+    "moderne",
+    "ausstellung"
+   ],
+   "teaserDe": "Mies' Rückkehr nach Deutschland. Sein letztes europäisches Werk. Chipperfields Sanierung ist kaum sichtbar - das ist der Erfolg.",
+   "teaserEn": "Mies' return to Germany. His last European work. Chipperfield's restoration is barely visible - that is its success.",
+   "bodyDe": "Ein Stahlglas-Tempel für den universellen Raum. Chipperfields Sanierung (2015–2021) dokumentierte jede Oberfläche und restaurierte originalgetreu. Kaum sichtbar - das ist der Erfolg.",
+   "bodyEn": "A steel-and-glass temple for the universal space. Chipperfield's 2015–2021 restoration is almost invisible - that is its success.",
+   "storyDe": "Chipperfield-Faden - Neue Nationalgalerie, Neues Museum, James Simon Galerie, Haus Bastian, Joachimstraße-Campus - fünf Berliner Werke eines Architekten.",
+   "storyEn": "Chipperfield thread - Neue Nationalgalerie, Neues Museum, James Simon Galerie, Haus Bastian, Joachimstraße campus - five Berlin works by one architect.",
+   "accessDe": "smb.museum · Di–Fr 10–18 Uhr, Do bis 20 Uhr. Eintritt ca. 14 €.",
+   "accessEn": "smb.museum · Tue–Fri 10–18, Thu until 20. Admission approx. €14.",
+   "photos": [
+    "assets/berlin-arch-tour/d2-nng.jpg",
+    "assets/berlin-arch-tour/2022-01-22_Neue_Nationalgalerie_Nacht.jpg",
+    "assets/berlin-arch-tour/2023-04-18_Neue_Nationalgalerie_Innen.jpg",
+    "assets/berlin-arch-tour/2022-01-22_Neue_Nationalgalerie_Skulpturengarten.jpg",
+    "assets/berlin-arch-tour/2023-04-18_Neue_Nationalgalerie_Installation_01.jpg"
+   ],
+   "lat": 52.507041,
+   "lng": 13.367621,
+   "prio": 3,
+   "dur": 60,
+   "region": "kulturforum"
+  },
+  {
+   "id": "d6-neues",
+   "nameDe": "Neues Museum",
+   "nameEn": "Neues Museum",
+   "meta": "David Chipperfield · 2009",
+   "labels": [
+    "vor1900",
+    "nach1990",
+    "ausstellung"
+   ],
+   "teaserDe": "Das Zerstörte wurde nicht rekonstruiert, sondern ehrlich belassen. Kontinuität vor Perfektion.",
+   "teaserEn": "The destroyed was retained honestly, not reconstructed. Continuity over perfection.",
+   "bodyDe": "Chipperfield ergänzte Zerstörtes in neuer Materialität - Beton statt Stuck. Einschusslöcher und verblichene Fresken bleiben sichtbar.",
+   "bodyEn": "Chipperfield added new material where destroyed - concrete instead of stucco. Bullet holes and faded frescoes remain visible.",
+   "storyDe": "Kontinuität - Das Alte tritt in Dialog mit dem Neuen. Denkmalpflege als architektonische Haltung.",
+   "storyEn": "Continuity - Old and new in dialogue. Conservation as architectural attitude.",
+   "accessDe": "smb.museum · Eintritt ca. 14 €. Museumsinsel-Ticket 19 €.",
+   "accessEn": "smb.museum · Admission approx. €14. Museum Island ticket €19.",
+   "photos": [
+    "assets/berlin-arch-tour/2018-04-02-Neues_Museum.jpg",
+    "assets/berlin-arch-tour/NeuesMuseum-Gang.JPG",
+    "assets/berlin-arch-tour/NeuesMuseum-Erweiterung.png"
+   ],
+   "lat": 52.52017,
+   "lng": 13.397717,
+   "prio": 3,
+   "dur": 75,
+   "region": "mitte"
+  },
+  {
+   "id": "d4-nl",
+   "nameDe": "Niederländische Botschaft",
+   "nameEn": "Netherlands Embassy",
+   "meta": "OMA · Rem Koolhaas · 2003",
+   "labels": [
+    "nach1990",
+    "dekonstruktivismus"
+   ],
+   "teaserDe": "Eine spiralförmige Wegführung durch alle Stockwerke. Einer der wichtigsten Botschaftsbauten weltweit.",
+   "teaserEn": "A spiral route through all floors. One of the most significant embassy buildings worldwide.",
+   "bodyDe": "Koolhaas' überzeugendstes Gebäude in Berlin: eine Rampe durch alle Etagen, Fenster transparent oder opak je nach Raum.",
+   "bodyEn": "Among Koolhaas' strongest Berlin works: a ramp through every floor, windows opaque or clear by function.",
+   "storyDe": "",
+   "storyEn": "",
+   "accessDe": "Außenansicht jederzeit. Open Days gelegentlich.",
+   "accessEn": "Exterior anytime. Open days occasionally.",
+   "photos": [
+    "assets/berlin-arch-tour/d4-nl.jpg"
+   ],
+   "lat": 52.507041,
+   "lng": 13.367621,
+   "prio": 3,
+   "dur": 20,
+   "region": "kulturforum"
+  },
+  {
+   "id": "n-nordic",
+   "nameDe": "Nordische Botschaften",
+   "nameEn": "Nordic Embassies",
+   "meta": "Berger + Parkkinen · 1999",
+   "labels": [
+    "nach1990",
+    "zeitgenoessisch",
+    "zugaenglich"
+   ],
+   "teaserDe": "Fünf Botschaften unter einem Band aus grünen Kupferlamellen. Das Gemeinschaftshaus ist öffentlich.",
+   "teaserEn": "Five embassies within a band of green copper louvres. The shared building is open to the public.",
+   "bodyDe": "Dänemark, Finnland, Island, Norwegen und Schweden teilen sich ein Grundstück am Tiergarten. Berger + Parkkinen umschlossen es mit einem geschwungenen Band aus Kupferlamellen, innerhalb stehen fünf Häuser verschiedener Architekten an einem gemeinsamen Platz. Das Felleshus mit Ausstellungen und Kantine ist das öffentliche Herz der Anlage.",
+   "bodyEn": "Denmark, Finland, Iceland, Norway and Sweden share a site by the Tiergarten. Berger + Parkkinen enclosed it with a curving band of copper louvres; inside, five houses by different architects stand around a shared square. The Felleshus with exhibitions and a canteen is the public heart of the complex.",
+   "storyDe": "",
+   "storyEn": "",
+   "accessDe": "Felleshus werktags und am Wochenende nachmittags offen, Zeiten auf nordischebotschaften.org. Bus 100, 200.",
+   "accessEn": "Felleshus open on weekdays and weekend afternoons, hours on nordischebotschaften.org. Bus 100, 200.",
+   "photos": [
+    "assets/berlin-arch-tour/n-nordic.jpg"
+   ],
+   "credit": "Mangan2002, CC BY 2.5, Wikimedia Commons",
+   "creditUrl": "https://commons.wikimedia.org/wiki/File:Schwedische_Botschaft_Berlin_2004.jpg",
+   "lat": 52.50908,
+   "lng": 13.350136,
+   "prio": 2,
+   "dur": 25,
+   "region": "regierung"
+  },
+  {
+   "id": "d5-oberbaum",
+   "nameDe": "Oberbaumbrücke",
+   "nameEn": "Oberbaum Bridge",
+   "meta": "Friedrichshain-Kreuzberg",
+   "labels": [
+    "vor1900",
+    "zugaenglich"
+   ],
+   "teaserDe": "Verbindung über die Spree - Brücke, Mauer, Wiedervereinigung. U-Bahn-Station Oberbaumbrücke als ehemalige Grenzstation.",
+   "teaserEn": "Connection across the Spree - bridge, Wall, reunification. Oberbaumbrücke U-Bahn station as a former border crossing.",
+   "bodyDe": "Die Oberbaumbrücke verbindet Friedrichshain und Kreuzberg. Während der Teilung war sie Grenzübergang - die U-Bahn-Station Oberbaumbrücke (U1) markiert die ehemalige Grenzstation im Stadtgefüge.",
+   "bodyEn": "Oberbaum Bridge links Friedrichshain and Kreuzberg. During division it was a border crossing - Oberbaumbrücke U-Bahn station (U1) marks the former border station in the urban fabric.",
+   "storyDe": "",
+   "storyEn": "",
+   "accessDe": "Von außen zugänglich, sofern nicht anders angegeben.",
+   "accessEn": "Accessible from outside unless noted otherwise.",
+   "photos": [
+    "assets/berlin-arch-tour/2018-10-01-Oberbaumbrücke.jpg"
+   ],
+   "lat": 52.501729,
+   "lng": 13.445731,
+   "prio": 2,
+   "dur": 15,
+   "region": "ost"
+  },
+  {
+   "id": "d1-olympia",
+   "nameDe": "Olympiastadion",
+   "nameEn": "Olympic Stadium",
+   "meta": "Werner March · 1936 · Kontrast",
+   "labels": [
+    "vor1939",
+    "neoklassizismus"
+   ],
+   "teaserDe": "Neoklassizismus als Machtgeste. Liegt direkt neben dem Corbusier-Haus - der Kontrast ist Teil der Route.",
+   "teaserEn": "Neoclassicism as an act of power. Right next to the Corbusier building - the contrast is part of the itinerary.",
+   "bodyDe": "Das Olympiastadion liegt direkt neben dem Corbusier-Haus in Westend. Auf der einen Seite die Wohnmaschine der Interbau 1957, auf der anderen die Machtarchitektur von 1936. Werner March entwarf das Stadion ursprünglich sachlicher - Hitler ließ es nachträglich in Neoklassizismus umplanen.",
+   "bodyEn": "The stadium sits next to Corbusier's Unité in Westend: Interbau housing machine on one side, power architecture of 1936 on the other. March's design was reworked into neoclassical monumentality.",
+   "storyDe": "Ambivalenz - Das Olympiastadion in einer Architektur-Tour aufzunehmen ist berechtigt. Das Verdrängen ist das Gegenteil von Aufarbeitung. Das Stadion steht noch. Hinschauen lohnt sich.",
+   "storyEn": "Ambivalence - Including the Olympic Stadium is justified. Erasure is the opposite of working through history. The building still stands.",
+   "accessDe": "Täglich geöffnet, Öffnungszeiten saisonal. Führungen buchbar über olympiastadion-berlin.de. S-Bahn S5/S75 Haltestelle Olympiastadion.",
+   "accessEn": "Open daily, seasonal hours. Tours via olympiastadion-berlin.de. S5/S75 Olympiastadion.",
+   "photos": [
+    "assets/berlin-arch-tour/d1-olympia.jpg",
+    "assets/berlin-arch-tour/2019-01-25_Olympiastadion_01.jpg",
+    "assets/berlin-arch-tour/2019-01-25_Olympiastadion_02.jpg",
+    "assets/berlin-arch-tour/2019-01-25_Olympiastadion_03.jpg",
+    "assets/berlin-arch-tour/2019-01-25_Olympiastadion_04.jpg"
+   ],
+   "lat": 52.514585,
+   "lng": 13.239814,
+   "prio": 3,
+   "dur": 45,
+   "region": "west"
+  },
+  {
+   "id": "d5-paul-lincke",
+   "nameDe": "Paul-Lincke-Ufer",
+   "nameEn": "Paul-Lincke-Ufer",
+   "meta": "Kreuzberg · Spreeufer",
+   "labels": [
+    "neoklassizismus",
+    "zugaenglich"
+   ],
+   "teaserDe": "Wohnen am Landwehrkanal – Spreeufer als städtischer Raum.",
+   "teaserEn": "Living on the Landwehr Canal – Spree bank as urban space.",
+   "bodyDe": "Wohnen am Landwehrkanal – Spreeufer als städtischer Raum.",
+   "bodyEn": "Living on the Landwehr Canal – Spree bank as urban space.",
+   "storyDe": "",
+   "storyEn": "",
+   "accessDe": "Von außen zugänglich, sofern nicht anders angegeben.",
+   "accessEn": "Accessible from outside unless noted otherwise.",
+   "photos": [
+    "assets/berlin-arch-tour/2023-09-16-Paul-Lincke_Ufer_Kreuzberg.jpg"
+   ],
+   "lat": 52.495126,
+   "lng": 13.425708,
+   "prio": 1,
+   "dur": 15,
+   "region": "kreuzberg"
+  },
+  {
+   "id": "d2-pavillon-breitscheid",
+   "nameDe": "Pavillon am Breitscheidplatz",
+   "nameEn": "Breitscheidplatz pavilion",
+   "meta": "Charlottenburg · 1950er",
+   "labels": [
+    "brd",
+    "moderne"
+   ],
+   "teaserDe": "Leichtbau am Breitscheidplatz – Zwischen Kurfürstendamm und Gedächtniskirche.",
+   "teaserEn": "Lightweight structure at Breitscheidplatz – between Ku'damm and the memorial church.",
+   "bodyDe": "Leichtbau am Breitscheidplatz – Zwischen Kurfürstendamm und Gedächtniskirche.",
+   "bodyEn": "Lightweight structure at Breitscheidplatz – between Ku'damm and the memorial church.",
+   "storyDe": "",
+   "storyEn": "",
+   "accessDe": "Von außen zugänglich, sofern nicht anders angegeben.",
+   "accessEn": "Accessible from outside unless noted otherwise.",
+   "photos": [
+    "assets/berlin-arch-tour/2023-05-20_Pavillon_Breitscheidplatz.jpg"
+   ],
+   "lat": 52.504968,
+   "lng": 13.335294,
+   "prio": 1,
+   "dur": 15,
+   "region": "west"
+  },
+  {
+   "id": "d2-philharmonie",
+   "nameDe": "Philharmonie",
+   "nameEn": "Philharmonie",
+   "meta": "Hans Scharoun · 1960–1963",
+   "labels": [
+    "brd",
+    "expressionismus",
+    "zugaenglich"
+   ],
+   "teaserDe": "Scharoun gegen das rechte Winkel-Dogma. Organische Expressivität als West-Berliner Gegenentwurf.",
+   "teaserEn": "Scharoun against the right-angle dogma. Organic expressivity as West Berlin's counter-proposal.",
+   "bodyDe": "Die Philharmonie ist sein Hauptwerk: das Orchester im Zentrum, Zuschauer ringsum auf terrassierten Ebenen. Am Kulturforum stehen Scharoun und Mies nebeneinander - zwei Haltungen, zwei Welten.",
+   "bodyEn": "The Philharmonie places the orchestra at the centre with terraced seating around it. At the Kulturforum Scharoun and Mies stand side by side - two attitudes, two worlds.",
+   "storyDe": "",
+   "storyEn": "",
+   "accessDe": "berliner-philharmoniker.de für Führungen und Konzertkarten.",
+   "accessEn": "berliner-philharmoniker.de for tours and tickets.",
+   "photos": [
+    "assets/berlin-arch-tour/d2-philharmonie.jpg",
+    "assets/berlin-arch-tour/philharmonie02.JPG",
+    "assets/berlin-arch-tour/philharminie_03.JPG"
+   ],
+   "lat": 52.509995,
+   "lng": 13.369542,
+   "prio": 3,
+   "dur": 30,
+   "region": "kulturforum"
+  },
+  {
+   "id": "d4-sony",
+   "nameDe": "Potsdamer Platz",
+   "nameEn": "Potsdamer Platz",
+   "meta": "Sony Center · Kollhoff · Piano · Jahn",
+   "labels": [
+    "nach1990",
+    "postmoderne",
+    "zugaenglich"
+   ],
+   "teaserDe": "Größtes privates Stadtbauprojekt Europas nach 1989: Sony Center, Kollhoff-Hochhaus, Pianos Quartiere - drei Architekten, ein Platz.",
+   "teaserEn": "Europe's largest private urban project after 1989: Sony Center, Kollhoff tower, Piano's blocks - three architects, one square.",
+   "bodyDe": "Nach der Wende entstand auf leerem Terrain ein neues Stück Stadt. Jahns Sony Center mit Zeltdach, Kollhoffs Backstein-Turm und Pianos Blockrandbebauung lesen sich als Kontrastprogramm der Berliner Republik.",
+   "bodyEn": "After reunification a new city quarter rose on empty ground. Jahn's Sony Center with its tent roof, Kollhoff's brick tower and Piano's perimeter blocks read as the Berlin Republic's contrast programme.",
+   "storyDe": "",
+   "storyEn": "",
+   "accessDe": "Öffentlicher Raum. Sony Center: frei begehbares Atrium. U/S Potsdamer Platz.",
+   "accessEn": "Public space. Sony Center atrium freely accessible. U/S Potsdamer Platz.",
+   "photos": [
+    "assets/berlin-arch-tour/SonyCenter_oben.jpeg",
+    "assets/berlin-arch-tour/2015-11-21_Potsdamer_Platz_Hochhaus.jpg",
+    "assets/berlin-arch-tour/d4-sony.jpg",
+    "assets/berlin-arch-tour/2021-04-01-PotsdamerPlatz_RicahrdRogers.jpg",
+    "assets/berlin-arch-tour/PotsdamerPlatz-Details.JPG",
+    "assets/berlin-arch-tour/PotsdamerPlatz-Bahneingang.JPG"
+   ],
+   "lat": 52.509801,
+   "lng": 13.37559,
+   "prio": 3,
+   "dur": 30,
+   "region": "kulturforum"
+  },
+  {
+   "id": "n-publix",
+   "nameDe": "Publix",
+   "nameEn": "Publix",
+   "meta": "AFF Architekten · 2024",
+   "labels": [
+    "nach1990",
+    "zeitgenoessisch",
+    "zugaenglich"
+   ],
+   "teaserDe": "Haus für Journalismus und Öffentlichkeit an der Hermannstraße. Rot pigmentierter Beton, wiederverwendete Ziegel.",
+   "teaserEn": "A house for journalism and the public on Hermannstraße. Red-pigmented concrete and reused bricks.",
+   "bodyDe": "Die Schöpflin Stiftung ließ an der Hermannstraße zwei Häuser von AFF Architekten bauen. Publix ist ein offenes Haus für Journalismus mit Café, Veranstaltungssaal und Arbeitsplätzen. Der Sockel aus rot pigmentiertem Sichtbeton geht über in wiederverwendete Ziegel, oben folgt neuer Ziegel. Innen tragen Rippendecken aus Ortbeton große Spannweiten.",
+   "bodyEn": "The Schöpflin Foundation commissioned two buildings on Hermannstraße from AFF Architekten. Publix is an open house for journalism with a café, event hall and workspaces. A plinth of red-pigmented fair-faced concrete turns into reused brick, topped by new brick. Inside, ribbed cast-in-place slabs span wide spaces.",
+   "storyDe": "",
+   "storyEn": "",
+   "accessDe": "Café und Erdgeschoss öffentlich, Veranstaltungen auf publix.de. U8 / S-Bahn Hermannstraße.",
+   "accessEn": "Café and ground floor public, events on publix.de. U8 / S-Bahn Hermannstraße.",
+   "photos": [],
+   "credit": "",
+   "creditUrl": "",
+   "lat": 52.470957,
+   "lng": 13.429011,
+   "prio": 2,
+   "dur": 25,
+   "region": "sued"
+  },
+  {
+   "id": "d4-quartier-schuetzen",
+   "nameDe": "Quartier Schützenstraße",
+   "nameEn": "Schützenstraße quarter",
+   "meta": "Mitte · Blockrand",
+   "labels": [
+    "brd",
+    "postmoderne"
+   ],
+   "teaserDe": "Stadtbauliche Neuordnung nach der Wende – Innenhöfe und Blockstruktur.",
+   "teaserEn": "Urban reordering after reunification – courtyards and block structure.",
+   "bodyDe": "Stadtbauliche Neuordnung nach der Wende – Innenhöfe und Blockstruktur.",
+   "bodyEn": "Urban reordering after reunification – courtyards and block structure.",
+   "storyDe": "",
+   "storyEn": "",
+   "accessDe": "Von außen zugänglich, sofern nicht anders angegeben.",
+   "accessEn": "Accessible from outside unless noted otherwise.",
+   "photos": [
+    "assets/berlin-arch-tour/2020-02-09-Quartier_Schuetzenstrasse.jpg",
+    "assets/berlin-arch-tour/2019-03-23-Quartier_Schuetzenstrasse.jpg"
+   ],
+   "lat": 52.508941,
+   "lng": 13.396252,
+   "prio": 2,
+   "dur": 15,
+   "region": "kulturforum"
+  },
+  {
+   "id": "d4-reichstag",
+   "nameDe": "Reichstag · Foster-Kuppel",
+   "nameEn": "Reichstag · Foster dome",
+   "meta": "Norman Foster · 1999",
+   "labels": [
+    "vor1900",
+    "nach1990",
+    "zugaenglich"
+   ],
+   "teaserDe": "Transparenz als Demokratie-Metapher. Der Besucher steht über dem Parlament und schaut in den Plenarsaal.",
+   "teaserEn": "Transparency as democracy. Visitors stand above parliament and look down into the chamber.",
+   "bodyDe": "Foster gewann 1992. Die Kuppel aus Stahl und Glas: Besucher gehen über eine Spiralrampe und schauen durch einen Spiegel in den Plenarsaal. Voranmeldung obligatorisch.",
+   "bodyEn": "Foster won in 1992. The glass dome lets visitors spiral up and look down into the chamber via a mirror. Registration required.",
+   "storyDe": "",
+   "storyEn": "",
+   "accessDe": "Voranmeldung: besucherservice.bundestag.de. Kostenlos. Früh buchen.",
+   "accessEn": "Register at besucherservice.bundestag.de. Free. Book early.",
+   "photos": [
+    "assets/berlin-arch-tour/2021-04-01_Reichstag.jpg"
+   ],
+   "lat": 52.518654,
+   "lng": 13.376102,
+   "prio": 3,
+   "dur": 60,
+   "region": "kulturforum"
+  },
+  {
+   "id": "n-schaubuehne",
+   "nameDe": "Schaubühne am Lehniner Platz",
+   "nameEn": "Schaubühne am Lehniner Platz",
+   "meta": "Erich Mendelsohn 1928 · Umbau Jürgen Sawade 1981",
+   "labels": [
+    "vor1939",
+    "expressionismus",
+    "zugaenglich"
+   ],
+   "teaserDe": "Mendelsohns Universum-Kino mit der gerundeten Stirnseite, heute eines der wichtigsten Theater Europas.",
+   "teaserEn": "Mendelsohn's Universum cinema with its rounded front, today one of Europe's leading theatres.",
+   "bodyDe": "Der Woga-Komplex am Kurfürstendamm war ein Ensemble aus Kino, Kabarett, Läden und Wohnungen. Vom Universum-Kino blieb nach Kriegsschäden und Umbauten vor allem die Form: Jürgen Sawade rekonstruierte die Hülle und baute innen ein flexibles Theater mit verschiebbaren Bühnen für die Schaubühne. Die horizontale Rundung bleibt Mendelsohns Zeichen.",
+   "bodyEn": "The Woga complex on Kurfürstendamm combined a cinema, cabaret, shops and flats. After war damage and alterations, mainly the form of the Universum cinema survived: Jürgen Sawade reconstructed the shell and built a flexible theatre with movable stages inside for the Schaubühne. The horizontal curve remains Mendelsohn's signature.",
+   "storyDe": "",
+   "storyEn": "",
+   "accessDe": "Foyer zu Vorstellungen, Außenansicht jederzeit. U7 Adenauerplatz.",
+   "accessEn": "Foyer during performances, exterior anytime. U7 Adenauerplatz.",
+   "photos": [
+    "assets/berlin-arch-tour/n-schaubuehne.jpg"
+   ],
+   "credit": "Rainer Lück http://1RL.de, CC BY-SA 3.0, Wikimedia Commons",
+   "creditUrl": "https://commons.wikimedia.org/wiki/File:Schaubuehne_am_Lehniner_Platz_2009_IMGP1721.JPG",
+   "lat": 52.498661,
+   "lng": 13.302275,
+   "prio": 2,
+   "dur": 15,
+   "region": "west"
+  },
+  {
+   "id": "d2-hkw",
+   "nameDe": "Schwangere Auster (Haus der Kulturen der Welt)",
+   "nameEn": "House of World Cultures",
+   "meta": "Hugh Stubbins · 1957",
+   "labels": [
+    "brd",
+    "moderne"
+   ],
+   "teaserDe": "US-Propagandabau, bewusst sichtbar von der DDR-Grenze. Der Architekt selbst nannte es einen Propagandabau Richtung Sowjets.",
+   "teaserEn": "US propaganda building, deliberately visible from the GDR border. The architect called it propaganda aimed at the Soviets.",
+   "bodyDe": "Schenkung der USA an West-Berlin, 1957. Hugh Stubbins entwarf eine freitragende Spannbeton-Schale. Am 21. Mai 1980 stürzte ein Teil des Daches ein. Nach dem Wiederaufbau 1987 gilt das Gebäude als politisches Dokument.",
+   "bodyEn": "A US gift to West Berlin, 1957. Stubbins designed a cantilevered concrete shell. Part of the roof collapsed in 1980; rebuilt by 1987 as a political document.",
+   "storyDe": "Propagandabau - Man ließ einen Hügel aufschütten, damit die Bürger der DDR das Gebäude von der Grenze aus sehen konnten.",
+   "storyEn": "Propaganda building - A mound was raised so GDR citizens could see the building from the border.",
+   "accessDe": "Frei zugänglich als Außenanlage. hkw.de für Programm. Bus 100/187 Haus der Kulturen der Welt.",
+   "accessEn": "Exterior freely accessible. hkw.de for events. Bus 100/187.",
+   "photos": [
+    "assets/berlin-arch-tour/d2-hkw.jpg",
+    "assets/berlin-arch-tour/2021-04-01-Haus_der_Kulturen_der_Welt.jpg"
+   ],
+   "lat": 52.518788,
+   "lng": 13.364836,
+   "prio": 3,
+   "dur": 25,
+   "region": "regierung"
+  },
+  {
+   "id": "d3-botschaft",
+   "nameDe": "Schweizer Botschaft + Diener & Diener Anbau",
+   "nameEn": "Swiss Embassy + Diener & Diener extension",
+   "meta": "Stadtpalais 1919 · Diener & Diener 2000",
+   "labels": [
+    "vor1939",
+    "nach1990",
+    "privat"
+   ],
+   "teaserDe": "Das einzige Gebäude im Spreebogen, das Speers Germania-Pläne überstand. Am 28. April 1945 Hauptquartier für den Sturm auf den Reichstag.",
+   "teaserEn": "The only building in the Spreebogen that survived Speer's Germania plans. HQ for the assault on the Reichstag in April 1945.",
+   "bodyDe": "Die Schweizer Botschaft steht direkt neben dem Reichstag - das einzige Gebäude im Spreebogen, das Germania-Pläne, Bombardierungen und die Zeit danach überlebte. Der Anbau von Diener & Diener (2000) erinnert an Carlo Scarpa.",
+   "bodyEn": "The Swiss Embassy beside the Reichstag is the only Spreebogen building that survived Germania plans and bombing. Diener & Diener's 2000 extension recalls Carlo Scarpa.",
+   "storyDe": "Glück der Neutralität - Die These, die Alliierten hätten die Botschaft absichtlich verschont, gilt als unplausibel.",
+   "storyEn": "Luck of neutrality - The claim that Allies deliberately spared the embassy is considered implausible.",
+   "accessDe": "Außenansicht jederzeit. Botschafts-Open-Days jährlich.",
+   "accessEn": "Exterior anytime. Embassy open days annually.",
+   "photos": [
+    "assets/berlin-arch-tour/2020-03-24_Schweizer_Botschaft_01.jpg",
+    "assets/berlin-arch-tour/2020-03-24_Schweizer_Botschaft_02.jpg"
+   ],
+   "lat": 52.50745,
+   "lng": 13.37512,
+   "prio": 3,
+   "dur": 20,
+   "region": "kulturforum"
+  },
+  {
+   "id": "d2-shellhaus",
+   "nameDe": "Shell-Haus",
+   "nameEn": "Shell-Haus",
+   "meta": "Emil Fahrenkamp · 1932",
+   "labels": [
+    "vor1939",
+    "moderne"
+   ],
+   "teaserDe": "Geschwungene Fassade am Landwehrkanal – eines der letzten großen Bürohäuser vor 1945.",
+   "teaserEn": "Curved facade on the Landwehr Canal – one of the last major office buildings before 1945.",
+   "bodyDe": "Geschwungene Fassade am Landwehrkanal – eines der letzten großen Bürohäuser vor 1945.",
+   "bodyEn": "Curved facade on the Landwehr Canal – one of the last major office buildings before 1945.",
+   "storyDe": "",
+   "storyEn": "",
+   "accessDe": "Von außen zugänglich, sofern nicht anders angegeben.",
+   "accessEn": "Accessible from outside unless noted otherwise.",
+   "photos": [
+    "assets/berlin-arch-tour/2020-05-14-ShellHaus.jpg"
+   ],
+   "lat": 52.506281,
+   "lng": 13.363704,
+   "prio": 3,
+   "dur": 20,
+   "region": "kulturforum"
+  },
+  {
+   "id": "d1-onkel",
+   "nameDe": "Siedlung Onkel-Toms-Hütte",
+   "nameEn": "Onkel Tom's Cabin Estate",
+   "meta": "UNESCO · Taut / Häring · 1931",
+   "labels": [
+    "vor1939",
+    "moderne",
+    "privat"
+   ],
+   "teaserDe": "Stadtwald als Wohnlandschaft. Organischer als Britz. Hugo Härings Beitrag als Kontrapunkt zu Taut.",
+   "teaserEn": "Urban forest as living landscape. More organic than Britz. Hugo Häring's counterpoint to Taut.",
+   "bodyDe": "Die Siedlung liegt im Zehlendorfer Kiefernwald. Taut, Häring und Salvisberg entwarfen Reihenhäuser, die sich in den Wald einschmiegen - organische Wegeführung, Dialog zwischen Gebäude und Baum. Hugo Häring war Tauts intellektueller Gegenspieler: Er interessierte sich für Formen, die aus der Funktion entstehen, nicht aus geometrischen Vorgaben. Die U-Bahnstation Onkel Toms Hütte von Alfred Grenander (1929) ist ein eigenes Meisterwerk der Weimarer Moderne.",
+   "bodyEn": "The estate sits in Zehlendorf's pine forest. Taut, Häring and Salvisberg designed row houses woven into the trees. Häring pursued forms arising from function, not geometry. Alfred Grenander's U-Bahn station (1929) is a Weimar-era masterpiece in its own right.",
+   "storyDe": "",
+   "storyEn": "",
+   "accessDe": "Jederzeit von außen zugänglich. U-Bahn U3 Haltestelle Onkel Toms Hütte.",
+   "accessEn": "Accessible from outside at all times. U3 Onkel Toms Hütte.",
+   "photos": [
+    "assets/berlin-arch-tour/2018-07-21_Onkel_Tom_Siedlung_03.jpg",
+    "assets/berlin-arch-tour/2018-07-21_Onkel_Tom_Siedlung_04.jpg",
+    "assets/berlin-arch-tour/2018-07-21_Onkel_Tom_Siedlung_05.jpg",
+    "assets/berlin-arch-tour/2018-07-21_Onkel_Tom_Siedlung_06.jpg",
+    "assets/berlin-arch-tour/2018-07-21_Onkel_Tom_Siedlung_07.jpg"
+   ],
+   "lat": 52.449891,
+   "lng": 13.253075,
+   "prio": 3,
+   "dur": 45,
+   "region": "suedwest"
+  },
+  {
+   "id": "n-schillerpark",
+   "nameDe": "Siedlung Schillerpark",
+   "nameEn": "Schillerpark Housing Estate",
+   "meta": "UNESCO · Bruno Taut · 1924–1930",
+   "labels": [
+    "vor1939",
+    "moderne",
+    "privat"
+   ],
+   "teaserDe": "Rote Ziegel, weiße Fensterbänder, Anklänge an die Amsterdamer Schule. Die erste Großsiedlung der Weimarer Republik in Berlin.",
+   "teaserEn": "Red brick, white window bands, echoes of the Amsterdam School. The first large estate of the Weimar Republic in Berlin.",
+   "bodyDe": "Taut hatte vor dem Entwurf die Wohnbauten in Amsterdam besucht, der Einfluss ist an den Ziegelflächen und den tiefen Loggien abzulesen. Die Zeilen sind um begrünte Höfe angeordnet und öffnen sich zum Schillerpark. In den 1950er Jahren ergänzte Hans Hoffmann die Siedlung behutsam.",
+   "bodyEn": "Before designing it, Taut had visited the housing in Amsterdam; the influence shows in the brick surfaces and deep loggias. The rows are arranged around green courts and open towards Schillerpark. In the 1950s Hans Hoffmann extended the estate with care.",
+   "storyDe": "",
+   "storyEn": "",
+   "accessDe": "Wohnanlage, von außen. U6 Rehberge.",
+   "accessEn": "Residential, exterior only. U6 Rehberge.",
+   "photos": [
+    "assets/berlin-arch-tour/n-schillerpark.jpg"
+   ],
+   "credit": "Marbot, CC BY-SA 3.0 de, Wikimedia Commons",
+   "creditUrl": "https://commons.wikimedia.org/wiki/File:20080715_14995_DSC01769_Siedlung_Schillerpark_Bristolstra%C3%9Fe_5_bis_1.JPG",
+   "lat": 52.560678,
+   "lng": 13.347304,
+   "prio": 2,
+   "dur": 20,
+   "region": "nord"
+  },
+  {
+   "id": "d4-siegessaeule",
+   "nameDe": "Siegessäule und Tiergarten",
+   "nameEn": "Victory Column and Tiergarten",
+   "meta": "Tiergarten · Denkmal",
+   "labels": [
+    "vor1900",
+    "neoklassizismus",
+    "zugaenglich"
+   ],
+   "teaserDe": "Monument im Großen Stern – Achse und Symbol im Tiergarten.",
+   "teaserEn": "Monument at Großer Stern – axis and symbol in Tiergarten.",
+   "bodyDe": "Monument im Großen Stern – Achse und Symbol im Tiergarten.",
+   "bodyEn": "Monument at Großer Stern – axis and symbol in Tiergarten.",
+   "storyDe": "",
+   "storyEn": "",
+   "accessDe": "Von außen zugänglich, sofern nicht anders angegeben.",
+   "accessEn": "Accessible from outside unless noted otherwise.",
+   "photos": [
+    "assets/berlin-arch-tour/2021-04-04_Siegessaeule.jpg",
+    "assets/berlin-arch-tour/Eichhörnchen.jpeg",
+    "assets/berlin-arch-tour/NeuerSee.JPG",
+    "assets/berlin-arch-tour/Siegessäule_2.JPG",
+    "assets/berlin-arch-tour/Neuer See.jpeg",
+    "assets/berlin-arch-tour/Siegessäule_3.jpeg"
+   ],
+   "lat": 52.514508,
+   "lng": 13.350111,
+   "prio": 1,
+   "dur": 30,
+   "region": "regierung"
+  },
+  {
+   "id": "d6-so36",
+   "nameDe": "SO36",
+   "nameEn": "SO36",
+   "meta": "Oranienstraße · Kreuzberg",
+   "labels": [
+    "brd",
+    "zeitgenoessisch",
+    "privat"
+   ],
+   "teaserDe": "Legendärer Kreuzberger Kulturort - Nachkriegsgebäude, Subkultur, Stadtgeschichte.",
+   "teaserEn": "Legendary Kreuzberg venue - post-war building, subculture, urban history.",
+   "bodyDe": "Das SO36 in der Oranienstraße ist seit den 1970ern Bühne für Punk, Queer-Kultur und Berliner Nachtleben. Das Gebäude steht für Kreuzbergs Selbstverständnis als Gegenentwurf.",
+   "bodyEn": "SO36 on Oranienstraße has been a stage for punk, queer culture and Berlin nightlife since the 1970s. The building stands for Kreuzberg's counter-identity.",
+   "storyDe": "",
+   "storyEn": "",
+   "accessDe": "Oranienstraße 190. Programm auf so36.de. U1 Görlitzer Bahnhof.",
+   "accessEn": "Oranienstraße 190. Programme at so36.de. U1 Görlitzer Bahnhof.",
+   "photos": [
+    "assets/berlin-arch-tour/SO36_Oranienstrasse.jpg"
+   ],
+   "lat": 52.500391,
+   "lng": 13.422161,
+   "prio": 1,
+   "dur": 15,
+   "region": "kreuzberg"
+  },
+  {
+   "id": "n-spore",
+   "nameDe": "Spore Initiative",
+   "nameEn": "Spore Initiative",
+   "meta": "AFF Architekten · 2023",
+   "labels": [
+    "nach1990",
+    "zeitgenoessisch",
+    "zugaenglich"
+   ],
+   "teaserDe": "Zweites Haus der Schöpflin Stiftung neben Publix. Ein unregelmäßiges Balkenraster aus Beton trägt den offenen Saal.",
+   "teaserEn": "The Schöpflin Foundation's second building next to Publix. An irregular concrete beam grid carries the open hall.",
+   "bodyDe": "Die Spore Initiative ist ein Ort für Bildung, Kultur und Biodiversität mit Bezug zu Lateinamerika. AFF Architekten setzten ein historisches Sandsteinportal in die Ziegelfassade. Im Inneren trägt ein gekrümmtes, unregelmäßiges Balkenraster aus Ortbeton die Decke, entwickelt mit 3D-Modellen. Zusammen mit Publix bildet das Haus einen neuen öffentlichen Ort an der Grenze zum alten Friedhof.",
+   "bodyEn": "Spore Initiative is a venue for education, culture and biodiversity with links to Latin America. AFF Architekten set a historic sandstone portal into the brick facade. Inside, a curved, irregular grid of cast-in-place concrete beams carries the ceiling, developed with 3D models. Together with Publix it forms a new public place next to the old cemetery.",
+   "storyDe": "",
+   "storyEn": "",
+   "accessDe": "Erdgeschoss und Café meist offen, Programm auf spore-initiative.org. U8 / S-Bahn Hermannstraße.",
+   "accessEn": "Ground floor and café usually open, programme on spore-initiative.org. U8 / S-Bahn Hermannstraße.",
+   "photos": [],
+   "credit": "",
+   "creditUrl": "",
+   "lat": 52.471647,
+   "lng": 13.428601,
+   "prio": 2,
+   "dur": 20,
+   "region": "sued"
+  },
+  {
+   "id": "n-spreefeld",
+   "nameDe": "Spreefeld",
+   "nameEn": "Spreefeld",
+   "meta": "Carpaneto Schöningh, FAT Koehl, BARarchitekten · 2014",
+   "labels": [
+    "nach1990",
+    "zeitgenoessisch",
+    "zugaenglich"
+   ],
+   "teaserDe": "Drei Genossenschaftshäuser am Spreeufer, deren Erdgeschosse und Uferweg öffentlich bleiben.",
+   "teaserEn": "Three cooperative buildings on the Spree whose ground floors and riverside path stay public.",
+   "bodyDe": "Die Genossenschaft Spreefeld baute auf einem Ufergrundstück, auf dem sonst Investorenprojekte entstanden. Drei Häuser mit umlaufenden Balkonen stehen frei im Gelände, das Ufer bleibt für alle zugänglich. In den Erdgeschossen liegen Optionsräume für Werkstätten, Nachbarschaft und Kultur. Ein Referenzprojekt für gemeinschaftliches Bauen in Berlin.",
+   "bodyEn": "The Spreefeld cooperative built on a riverside plot where investor projects would usually rise. Three buildings with wraparound balconies stand freely on the site, and the riverbank remains open to everyone. The ground floors hold optional spaces for workshops, neighbours and culture. A reference project for collaborative housing in Berlin.",
+   "storyDe": "",
+   "storyEn": "",
+   "accessDe": "Uferweg öffentlich, Häuser privat. U8 Heinrich-Heine-Straße.",
+   "accessEn": "Riverside path public, buildings private. U8 Heinrich-Heine-Straße.",
+   "photos": [],
+   "credit": "",
+   "creditUrl": "",
+   "lat": 52.510789,
+   "lng": 13.424903,
+   "prio": 2,
+   "dur": 20,
+   "region": "kreuzberg"
+  },
+  {
+   "id": "n-stabi",
+   "nameDe": "Staatsbibliothek Potsdamer Straße",
+   "nameEn": "State Library, Potsdamer Straße",
+   "meta": "Hans Scharoun, Edgar Wisniewski · 1967–1978",
+   "labels": [
+    "brd",
+    "expressionismus",
+    "zugaenglich"
+   ],
+   "teaserDe": "Scharouns Lesesaallandschaft unter einem Feld runder Oberlichter. Gegenstück zur Philharmonie am Kulturforum.",
+   "teaserEn": "Scharoun's landscape of reading rooms beneath a field of round skylights. Counterpart to the Philharmonie at the Kulturforum.",
+   "bodyDe": "Die Bibliothek wurde nach Scharouns Tod 1972 von Edgar Wisniewski fertiggestellt. Der Lesesaal ist eine offene Landschaft auf mehreren Ebenen, die Galerien und Treppen fließen ineinander, darüber liegt ein Raster runder Oberlichter. Der lange Magazinriegel schirmte das Kulturforum einst zur Mauer hin ab. Wim Wenders drehte hier Szenen für \"Der Himmel über Berlin\".",
+   "bodyEn": "After Scharoun's death in 1972 the library was completed by Edgar Wisniewski. The reading room is an open landscape on several levels, galleries and stairs flowing into each other beneath a grid of round skylights. The long stack block once screened the Kulturforum from the Wall. Wim Wenders filmed scenes for \"Wings of Desire\" here.",
+   "storyDe": "",
+   "storyEn": "",
+   "accessDe": "Foyer frei; Lesesäle mit Tageskarte oder Bibliotheksausweis. Führungen über staatsbibliothek-berlin.de. Bus M41, 200 oder U2 Potsdamer Platz.",
+   "accessEn": "Foyer free; reading rooms with a day pass or library card. Tours via staatsbibliothek-berlin.de. Bus M41, 200 or U2 Potsdamer Platz.",
+   "photos": [
+    "assets/berlin-arch-tour/n-stabi.jpg"
+   ],
+   "credit": "Gunnar Klack, CC BY-SA 4.0, Wikimedia Commons",
+   "creditUrl": "https://commons.wikimedia.org/wiki/File:Staatsbibliothek-Berlin-Haus-Potsdamer-Str-Berlin-Tiergarten-Lesesaal-Mrz-2011-d.jpg",
+   "lat": 52.50737,
+   "lng": 13.370841,
+   "prio": 3,
+   "dur": 40,
+   "region": "kulturforum"
+  },
+  {
+   "id": "d4-strandbad-ploetzensee",
+   "nameDe": "Strandbad Plötzensee",
+   "nameEn": "Plötzensee open-air pool",
+   "meta": "Martin Päuler · 1929",
+   "labels": [
+    "vor1939",
+    "moderne",
+    "zugaenglich"
+   ],
+   "teaserDe": "Weimarer Freibad-Moderne am See - flache Dachterrassen, klare Linien, Stadtstrand für Wedding.",
+   "teaserEn": "Weimar-era open-air pool modernism by the lake - flat roof terraces, clear lines, Wedding's urban beach.",
+   "bodyDe": "Das 1929 eröffnete Strandbad Plötzensee gehört zu Berlins großen Freibädern der 1920er: funktionalistische Baukörper, Liegewiesen und Uferpromenade als öffentlicher Raum. Nach Sanierung wieder Badebetrieb und beliebter Sommerort.",
+   "bodyEn": "Opened in 1929, Plötzensee is among Berlin's great 1920s open-air pools: functionalist structures, lawns and lakeside promenade as public space. Restored and again a popular summer destination.",
+   "storyDe": "",
+   "storyEn": "",
+   "accessDe": "Öffentliches Freibad (saisonal). U9 Amrumer Straße, Tram M27.",
+   "accessEn": "Public open-air pool (seasonal). U9 Amrumer Straße, tram M27.",
+   "photos": [
+    "assets/berlin-arch-tour/2022-08-14_Strandbad_Plötzensee.jpg",
+    "assets/berlin-arch-tour/2022-08-14_Strandbad_Plötzensee-2.jpeg"
+   ],
+   "lat": 52.543325,
+   "lng": 13.328451,
+   "prio": 1,
+   "dur": 15,
+   "region": "regierung"
+  },
+  {
+   "id": "d3-taz",
+   "nameDe": "TAZ-Redaktionsgebäude",
+   "nameEn": "taz editorial building",
+   "meta": "IBA 1987 · Kreuzberg",
+   "labels": [
+    "nach1990",
+    "zeitgenoessisch",
+    "privat"
+   ],
+   "teaserDe": "IBA-Beitrag für die Tageszeitung – kompakte Stadtarchitektur in Kreuzberg.",
+   "teaserEn": "IBA contribution for the daily paper – compact urban architecture in Kreuzberg.",
+   "bodyDe": "IBA-Beitrag für die Tageszeitung – kompakte Stadtarchitektur in Kreuzberg.",
+   "bodyEn": "IBA contribution for the daily paper – compact urban architecture in Kreuzberg.",
+   "storyDe": "",
+   "storyEn": "",
+   "accessDe": "Von außen zugänglich, sofern nicht anders angegeben.",
+   "accessEn": "Accessible from outside unless noted otherwise.",
+   "photos": [
+    "assets/berlin-arch-tour/2018-07-21-TAZ_Redaktionsgebäude-Kreuzberg.jpg",
+    "assets/berlin-arch-tour/2018-10-03-TAZ_Redaktionsgebäude-.jpg"
+   ],
+   "lat": 52.503209,
+   "lng": 13.39139,
+   "prio": 2,
+   "dur": 15,
+   "region": "kulturforum"
+  },
+  {
+   "id": "n-lobe",
+   "nameDe": "Terrassenhaus Lobe Block",
+   "nameEn": "Terrassenhaus Lobe Block",
+   "meta": "Brandlhuber+, Muck Petzet · 2018",
+   "labels": [
+    "nach1990",
+    "zeitgenoessisch",
+    "privat"
+   ],
+   "teaserDe": "Ein Rohbau als Haltung: offene Terrassen, eine Außentreppe auf das Dach und ein Erdgeschoss für die Nachbarschaft.",
+   "teaserEn": "A shell as a statement: open terraces, an outdoor stair to the roof and a ground floor for the neighbourhood.",
+   "bodyDe": "Im Wedding bauten Brandlhuber+ und Muck Petzet ein terrassiertes Haus aus Sichtbeton mit flexibel nutzbaren Etagen für Ateliers und Gewerbe. Eine breite Freitreppe führt außen über die Terrassen bis aufs Dach. Vorhänge statt fester Trennwände und ein großzügiges, gemeinschaftlich nutzbares Sockelgeschoss machen das Gebäude zu einem Experiment über Gemeinwohl im privaten Bauen.",
+   "bodyEn": "In Wedding, Brandlhuber+ and Muck Petzet built a terraced fair-faced concrete house with flexible floors for studios and businesses. A wide outdoor stair leads across the terraces up to the roof. Curtains instead of fixed partitions and a generous shared base make the building an experiment in public value within private development.",
+   "storyDe": "",
+   "storyEn": "",
+   "accessDe": "Privat genutzt, Außenansicht. U6 Wedding oder S-Bahn Humboldthain.",
+   "accessEn": "Privately used, exterior only. U6 Wedding or S-Bahn Humboldthain.",
+   "photos": [
+    "assets/berlin-arch-tour/n-lobe.jpg"
+   ],
+   "credit": "Photos: Erica Overmeer, David von Becker Grafic: Brandlhuber+ Emde, Burlon / Muc, CC BY-SA 4.0, Wikimedia Commons",
+   "creditUrl": "https://commons.wikimedia.org/wiki/File:Csm_Lobe-Block-Brandlhuber-1_6396c4677d.jpg",
+   "lat": 52.54878,
+   "lng": 13.380916,
+   "prio": 2,
+   "dur": 15,
+   "region": "nord"
+  },
+  {
+   "id": "n-feuerle",
+   "nameDe": "The Feuerle Collection",
+   "nameEn": "The Feuerle Collection",
+   "meta": "John Pawson · 2016",
+   "labels": [
+    "nach1990",
+    "zeitgenoessisch",
+    "ausstellung"
+   ],
+   "teaserDe": "Ein Telekommunikationsbunker aus dem Zweiten Weltkrieg, von John Pawson in einen dunklen Raum für Kunst und Stille verwandelt.",
+   "teaserEn": "A WWII telecommunications bunker turned by John Pawson into a dark space for art and silence.",
+   "bodyDe": "Der Bunker am Landwehrkanal wurde ab 1942 für die Reichsbahn gebaut. John Pawson ließ die rohen Betonoberflächen fast unberührt und setzte nur wenige präzise Eingriffe: Glaswände, Licht, Wege. Gezeigt werden Möbel aus der chinesischen Kaiserzeit, Khmer-Skulpturen und zeitgenössische Kunst, im Halbdunkel und ohne Beschriftung.",
+   "bodyEn": "The bunker on the Landwehr Canal was built for the Reichsbahn from 1942. John Pawson left the raw concrete surfaces almost untouched and added only a few precise interventions: glass walls, light, routes. On show are imperial Chinese furniture, Khmer sculptures and contemporary art, in half-light and without labels.",
+   "storyDe": "",
+   "storyEn": "",
+   "accessDe": "Nur mit gebuchter Führung, ab 18 Jahren: thefeuerlecollection.org. U1/U7 Möckernbrücke.",
+   "accessEn": "Guided visits only, 18+: thefeuerlecollection.org. U1/U7 Möckernbrücke.",
+   "photos": [
+    "assets/berlin-arch-tour/n-feuerle.jpg"
+   ],
+   "credit": "HMUHH, CC BY-SA 4.0, Wikimedia Commons",
+   "creditUrl": "https://commons.wikimedia.org/wiki/File:BASA-Bunker_Berlin-Kreuzberg_Sitz_der_Feuerle_Collection.jpg",
+   "lat": 52.500575,
+   "lng": 13.378264,
+   "prio": 2,
+   "dur": 75,
+   "region": "kulturforum"
+  },
+  {
+   "id": "d3-topo",
+   "nameDe": "Topographie des Terrors",
+   "nameEn": "Topography of Terror",
+   "meta": "Ursula Wilms · 2010",
+   "labels": [
+    "nach1990",
+    "zeitgenoessisch",
+    "ausstellung"
+   ],
+   "teaserDe": "Auf den Kellerfundamenten von SS und Gestapo. Architektur als Rahmung des Verbrechens - ein Dokument.",
+   "teaserEn": "On the cellar foundations of the SS and Gestapo. Architecture framing crime - a document.",
+   "bodyDe": "Kein Denkmal, sondern ein Dokumentationszentrum auf dem Grundriss eines Verbrechens. Der Freiraum zeigt noch die Kellermauern.",
+   "bodyEn": "Not a memorial but a documentation centre on the footprint of crime. The open ground still shows cellar walls.",
+   "storyDe": "",
+   "storyEn": "",
+   "accessDe": "Eintritt frei. topographie.de. U2 oder S-Bahn Potsdamer Platz.",
+   "accessEn": "Free admission. topographie.de. U2 or S-Bahn Potsdamer Platz.",
+   "photos": [
+    "assets/berlin-arch-tour/d3-topo.jpg"
+   ],
+   "lat": 52.506214,
+   "lng": 13.384155,
+   "prio": 3,
+   "dur": 60,
+   "region": "kulturforum"
+  },
+  {
+   "id": "n-cssr",
+   "nameDe": "Tschechische Botschaft",
+   "nameEn": "Czech Embassy",
+   "meta": "Věra Machoninová, Vladimír Machonin, Klaus Pätzmann · 1978",
+   "labels": [
+    "ddr",
+    "moderne",
+    "privat"
+   ],
+   "teaserDe": "Brutalismus im Diplomatenviertel der DDR. Gestaffelte Geschosse, dunkle Gläser, ein Interieur in Holz und Orange.",
+   "teaserEn": "Brutalism in the GDR's diplomatic quarter. Stepped floors, dark glass, an interior of timber and orange.",
+   "bodyDe": "Das Architektenpaar Machonin baute die Botschaft der ČSSR in der DDR. Die Geschosse kragen schräg aus, die Fassade aus vorgefertigten Betonteilen und dunklem Glas wirkt wie eine Skulptur an der Wilhelmstraße. Innen sind Holzverkleidungen, Leuchten und Möbel der 1970er Jahre weitgehend erhalten. Der Bau gilt als eines der stärksten Zeugnisse des tschechoslowakischen Brutalismus außerhalb des Landes.",
+   "bodyEn": "The architect couple Machonin built the ČSSR's embassy in the GDR. The floors cantilever at an angle; the facade of precast concrete and dark glass reads as a sculpture on Wilhelmstraße. Inside, 1970s timber panelling, lights and furniture survive largely intact. It counts among the strongest examples of Czechoslovak brutalism outside the country.",
+   "storyDe": "",
+   "storyEn": "",
+   "accessDe": "Botschaft, Außenansicht; innen nur bei Sonderveranstaltungen. U6 Stadtmitte oder S-Bahn Brandenburger Tor.",
+   "accessEn": "Embassy, exterior only; interior at special events. U6 Stadtmitte or S-Bahn Brandenburger Tor.",
+   "photos": [
+    "assets/berlin-arch-tour/n-cssr.jpg"
+   ],
+   "credit": "Fred Romero from Paris, France, CC BY 2.0, Wikimedia Commons",
+   "creditUrl": "https://commons.wikimedia.org/wiki/File:Berlin_-_Botschaft_der_Tschechischen_Republik.jpg",
+   "lat": 52.511439,
+   "lng": 13.384316,
+   "prio": 3,
+   "dur": 15,
+   "region": "kulturforum"
+  },
+  {
+   "id": "d1-u3-krumme",
+   "nameDe": "U-Bahnhof Krumme Lanke",
+   "nameEn": "Krumme Lanke U-Bahn station",
+   "meta": "Alfred Grenander · 1929",
+   "labels": [
+    "vor1939",
+    "moderne",
+    "zugaenglich"
+   ],
+   "teaserDe": "Grenanders Stationsarchitektur als Einstieg in die Onkel-Toms-Hütte-Siedlung.",
+   "teaserEn": "Grenander's station architecture as the gateway to the Onkel Tom's Cabin estate.",
+   "bodyDe": "Grenanders Stationsarchitektur als Einstieg in die Onkel-Toms-Hütte-Siedlung.",
+   "bodyEn": "Grenander's station architecture as the gateway to the Onkel Tom's Cabin estate.",
+   "storyDe": "",
+   "storyEn": "",
+   "accessDe": "Von außen zugänglich, sofern nicht anders angegeben.",
+   "accessEn": "Accessible from outside unless noted otherwise.",
+   "photos": [
+    "assets/berlin-arch-tour/2021-07-21_UBahn_Krumme_Lanke.jpg"
+   ],
+   "lat": 52.447072,
+   "lng": 13.247155,
+   "prio": 2,
+   "dur": 15,
+   "region": "suedwest"
+  },
+  {
+   "id": "d5-ullsteinhaus",
+   "nameDe": "Ullsteinhaus",
+   "nameEn": "Ullsteinhaus",
+   "meta": "Eugen Schmohl · 1925–1927",
+   "labels": [
+    "vor1939",
+    "expressionismus"
+   ],
+   "teaserDe": "Das erste Stahlbetonhochhaus Berlins, verkleidet mit Klinker. Expressionistische Druckerei am Tempelhofer Hafen.",
+   "teaserEn": "Berlin's first reinforced concrete high-rise, clad in clinker. An expressionist printing works at the Tempelhof harbour.",
+   "bodyDe": "Eugen Schmohl baute für den Ullstein Verlag eine Druckerei mit 77 Meter hohem Turm am Teltowkanal. Die Klinkerfassade mit spitzen Pfeilern und Bauschmuck täuscht über die moderne Stahlbetonkonstruktion hinweg. 1934 wurde der jüdische Verlag enteignet. Heute ist das Haus ein Gewerbezentrum.",
+   "bodyEn": "Eugen Schmohl built a printing works with a 77-metre tower on the Teltow Canal for the Ullstein publishing house. The clinker facade with pointed piers and ornament conceals a modern reinforced concrete frame. In 1934 the Jewish-owned publisher was expropriated. Today the building is a business centre.",
+   "storyDe": "",
+   "storyEn": "",
+   "accessDe": "Außenansicht, Foyer werktags. U6 Ullsteinstraße.",
+   "accessEn": "Exterior, foyer on weekdays. U6 Ullsteinstraße.",
+   "photos": [
+    "assets/berlin-arch-tour/2023-09-19_Ullsteinhaus_Tempelhof.jpg"
+   ],
+   "lat": 52.453423,
+   "lng": 13.385301,
+   "prio": 2,
+   "dur": 15,
+   "region": "sued"
+  },
+  {
+   "id": "d1-unite",
+   "nameDe": "Unité d'Habitation",
+   "nameEn": "Unité d'Habitation",
+   "meta": "Le Corbusier · 1957–1958",
+   "labels": [
+    "brd",
+    "moderne",
+    "privat"
+   ],
+   "teaserDe": "Corbusiers Berliner Wohnmaschine - für die Interbau 1957 gebaut, heute Wohnanlage. Direkt neben dem Olympiastadion.",
+   "teaserEn": "Corbusier's Berlin living machine - built for Interbau 1957, today a housing block. Right next to the Olympiastadion.",
+   "bodyDe": "Corbusiers Berliner Unité ist nicht die bekannteste - das ist Marseille (1952). Als Interbau-Beitrag gebaut, war sie das westliche Bekenntnis zur sozialen Wohnmaschine: Wohnen als Infrastruktur. Der Weg vom Olympiastadion zur Unité ist kurz. Der Kontrastwechsel erheblich.",
+   "bodyEn": "Berlin's Unité is not the famous one - that is Marseille (1952). Built for Interbau, it declared housing as infrastructure. The walk from the stadium to the Unité is short; the contrast is vast.",
+   "storyDe": "",
+   "storyEn": "",
+   "accessDe": "Wohngebäude, nicht öffentlich zugänglich. Von außen gut lesbar.",
+   "accessEn": "Residential building, not open to the public. Readable from outside.",
+   "photos": [
+    "assets/berlin-arch-tour/2023-04-22_Le_Corbusier_Haus_01.jpg",
+    "assets/berlin-arch-tour/2023-04-22_Le_Corbusier_Haus_02.jpg",
+    "assets/berlin-arch-tour/2023-04-22_Le_Corbusier_Haus_04.jpg"
+   ],
+   "lat": 52.5102,
+   "lng": 13.243893,
+   "prio": 3,
+   "dur": 20,
+   "region": "west"
+  },
+  {
+   "id": "d1-schorlemer",
+   "nameDe": "Versuchssiedlung Schorlemerallee",
+   "nameEn": "Schorlemerallee experimental estate",
+   "meta": "Zehlendorf · 1920er",
+   "labels": [
+    "vor1939",
+    "moderne",
+    "privat"
+   ],
+   "teaserDe": "Experimentelle Wohnformen am Stadtrand – weniger bekannt als die UNESCO-Siedlungen, aber prägend für Zehlendorf.",
+   "teaserEn": "Experimental housing on the edge of the city – less famous than the UNESCO estates, but defining for Zehlendorf.",
+   "bodyDe": "Experimentelle Wohnformen am Stadtrand – weniger bekannt als die UNESCO-Siedlungen, aber prägend für Zehlendorf.",
+   "bodyEn": "Experimental housing on the edge of the city – less famous than the UNESCO estates, but defining for Zehlendorf.",
+   "storyDe": "",
+   "storyEn": "",
+   "accessDe": "Von außen zugänglich, sofern nicht anders angegeben.",
+   "accessEn": "Accessible from outside unless noted otherwise.",
+   "photos": [
+    "assets/berlin-arch-tour/2018-07-21-Versuchssiedlung_Schorlemerallee.jpg"
+   ],
+   "lat": 52.464638,
+   "lng": 13.296996,
+   "prio": 2,
+   "dur": 15,
+   "region": "suedwest"
+  },
+  {
+   "id": "n-weissestadt",
+   "nameDe": "Weiße Stadt",
+   "nameEn": "White City",
+   "meta": "UNESCO · Salvisberg, Ahrends, Büning · 1929–1931",
+   "labels": [
+    "vor1939",
+    "moderne",
+    "privat"
+   ],
+   "teaserDe": "Weiß verputzte Zeilen und ein Brückenhaus über der Aroser Allee. Licht, Luft und Sonne als Programm.",
+   "teaserEn": "White rendered rows and a bridge house over Aroser Allee. Light, air and sun as a programme.",
+   "bodyDe": "Otto Rudolf Salvisberg, Bruno Ahrends und Wilhelm Büning planten in Reinickendorf rund 1.200 Wohnungen mit Zentralwäscherei, Läden und Kindergarten. Wahrzeichen ist das Brückenhaus, das die Aroser Allee wie ein Tor überspannt. Farbige Fensterrahmen und Dachkanten akzentuieren die weißen Flächen.",
+   "bodyEn": "Otto Rudolf Salvisberg, Bruno Ahrends and Wilhelm Büning planned some 1,200 flats in Reinickendorf with a central laundry, shops and a kindergarten. Its landmark is the bridge house spanning Aroser Allee like a gate. Coloured window frames and eaves accent the white surfaces.",
+   "storyDe": "",
+   "storyEn": "",
+   "accessDe": "Wohnanlage, von außen. U8 Paracelsus-Bad.",
+   "accessEn": "Residential, exterior only. U8 Paracelsus-Bad.",
+   "photos": [
+    "assets/berlin-arch-tour/n-weissestadt.jpg"
+   ],
+   "credit": "Kvikk, CC BY-SA 3.0, Wikimedia Commons",
+   "creditUrl": "https://commons.wikimedia.org/wiki/File:Berlin_Reinickendorf_Aroser_Allee_Laubenganghaus_(1).JPG",
+   "lat": 52.570005,
+   "lng": 13.351443,
+   "prio": 2,
+   "dur": 25,
+   "region": "nord"
+  },
+  {
+   "id": "d3-zanderroth",
+   "nameDe": "WH_17",
+   "nameEn": "WH_17",
+   "meta": "Zanderroth · Kreuzberg",
+   "labels": [
+    "nach1990",
+    "zeitgenoessisch",
+    "privat"
+   ],
+   "teaserDe": "Zeitgenössische Wohnarchitektur – dichte Grundrisse, präzise Fassade.",
+   "teaserEn": "Contemporary housing – dense plans, precise facade.",
+   "bodyDe": "Zeitgenössische Wohnarchitektur – dichte Grundrisse, präzise Fassade.",
+   "bodyEn": "Contemporary housing – dense plans, precise facade.",
+   "storyDe": "",
+   "storyEn": "",
+   "accessDe": "Von außen zugänglich, sofern nicht anders angegeben.",
+   "accessEn": "Accessible from outside unless noted otherwise.",
+   "photos": [
+    "assets/berlin-arch-tour/2019-04-06-Zanderroth_Wohngebäude_wa17-Kreuzberg.jpg"
+   ],
+   "lat": 52.504441,
+   "lng": 13.416627,
+   "prio": 2,
+   "dur": 15,
+   "region": "kreuzberg"
+  },
+  {
+   "id": "d6-hallesches-ufer",
+   "nameDe": "Wohnbebauung Hallesches Ufer",
+   "nameEn": "Hallesches Ufer housing",
+   "meta": "Fehling + Gogel · 1971",
+   "labels": [
+    "brd",
+    "moderne",
+    "privat"
+   ],
+   "teaserDe": "Polygonaler Hochpunkt am Landwehrkanal – runde Eckbalkone, Spätexpressionismus gegenüber Scharouns AOK-Bau.",
+   "teaserEn": "Polygonal high point on the Landwehr Canal – round corner balconies, late expressionism opposite Scharoun's AOK building.",
+   "bodyDe": "Das denkmalgeschützte Wohn- und Geschäftshaus (Hallesches Ufer 24–28) von Fehling + Gogel setzt mit siebengeschossigem und 22-geschossigem Bauteil einen städtebaulichen Akzent am Kanal – Dialog mit Hans Scharoun am gegenüberliegenden Ufer.",
+   "bodyEn": "The listed mixed-use block (Hallesches Ufer 24–28) by Fehling + Gogel marks the canal with seven- and 22-storey sections – in dialogue with Hans Scharoun across the water.",
+   "storyDe": "",
+   "storyEn": "",
+   "accessDe": "Wohngebäude. Von der Straße und vom Ufer lesbar. U1/U3 Hallesches Tor.",
+   "accessEn": "Residential. Readable from street and canal. U1/U3 Hallesches Tor.",
+   "photos": [
+    "assets/berlin-arch-tour/Wohnbebauung-Hallesches-Ufer-Berlin-Kreuzberg-Fehling-Gogel.jpeg"
+   ],
+   "lat": 52.501669,
+   "lng": 13.377601,
+   "prio": 2,
+   "dur": 15,
+   "region": "kulturforum"
+  },
+  {
+   "id": "d5-kottbusser-tor",
+   "nameDe": "Wohnbebauung Kottbusser Tor",
+   "nameEn": "Kottbusser Tor housing",
+   "meta": "Kreuzberg · Wohnen",
+   "labels": [
+    "brd",
+    "zeitgenoessisch",
+    "privat"
+   ],
+   "teaserDe": "Stadtumbau am Kotti – Verdichtung und Alltag Kreuzberg.",
+   "teaserEn": "Urban renewal at Kotti – density and everyday Kreuzberg.",
+   "bodyDe": "Stadtumbau am Kotti – Verdichtung und Alltag Kreuzberg.",
+   "bodyEn": "Urban renewal at Kotti – density and everyday Kreuzberg.",
+   "storyDe": "",
+   "storyEn": "",
+   "accessDe": "Von außen zugänglich, sofern nicht anders angegeben.",
+   "accessEn": "Accessible from outside unless noted otherwise.",
+   "photos": [
+    "assets/berlin-arch-tour/2021-04-18KottbusserTor_Wohnbebauung.jpg",
+    "assets/berlin-arch-tour/2018-09-14-Kreuzberg_Nachkriegsbau_Brutalismus.jpg"
+   ],
+   "lat": 52.498942,
+   "lng": 13.417829,
+   "prio": 1,
+   "dur": 15,
+   "region": "kreuzberg"
+  },
+  {
+   "id": "d1-lokdepot",
+   "nameDe": "Wohnhaus Am Lokdepot",
+   "nameEn": "Am Lokdepot housing",
+   "meta": "Schöneberg · Wohnbau",
+   "labels": [
+    "nach1990",
+    "zeitgenoessisch",
+    "privat"
+   ],
+   "teaserDe": "Wohnbau am Lokdepot – Schöneberg zwischen Siedlung und Stadt.",
+   "teaserEn": "Housing at Lokdepot – Schöneberg between estate and city.",
+   "bodyDe": "Wohnbau am Lokdepot – Schöneberg zwischen Siedlung und Stadt.",
+   "bodyEn": "Housing at Lokdepot – Schöneberg between estate and city.",
+   "storyDe": "",
+   "storyEn": "",
+   "accessDe": "Von außen zugänglich, sofern nicht anders angegeben.",
+   "accessEn": "Accessible from outside unless noted otherwise.",
+   "photos": [
+    "assets/berlin-arch-tour/2018-07-14_Wohnhaus_Am-Lokdepot-Schöneberg.jpg"
+   ],
+   "lat": 52.487249,
+   "lng": 13.373394,
+   "prio": 1,
+   "dur": 15,
+   "region": "sued"
+  },
+  {
+   "id": "d6-taut-neukoelln",
+   "nameDe": "Wohnhaus Bruno Taut · Neukölln",
+   "nameEn": "Bruno Taut housing · Neukölln",
+   "meta": "Bruno Taut · Neukölln",
+   "labels": [
+    "vor1939",
+    "moderne",
+    "privat"
+   ],
+   "teaserDe": "Tauts farbige Moderne in Neukölln - Wohnbau als Teil der großen Siedlungsprogramme der Weimarer Republik.",
+   "teaserEn": "Taut's colourful modernism in Neukölln - housing as part of the Weimar Republic's large estate programmes.",
+   "bodyDe": "Bruno Taut prägte Neukölln und Britz mit farbigem, sozial orientiertem Wohnungsbau. Neben der Hufeisensiedlung finden sich weitere Zeugnisse seiner Haltung: Farbe als Struktur, Würde im Alltag.",
+   "bodyEn": "Bruno Taut shaped Neukölln and Britz with colourful, socially oriented housing. Beyond the Horseshoe Estate, further witnesses to his approach remain: colour as structure, dignity in everyday life.",
+   "storyDe": "",
+   "storyEn": "",
+   "accessDe": "Fuldastraße / Ecke Ossastraße, Neukölln. Von außen zugänglich. U8 Schönleinstraße.",
+   "accessEn": "Fuldastraße / corner Ossastraße, Neukölln. Viewable from outside. U8 Schönleinstraße.",
+   "photos": [
+    "assets/berlin-arch-tour/2024-11-16-Wohnhaus_BrunoTaut-Neukölln.jpg"
+   ],
+   "lat": 52.486501,
+   "lng": 13.437853,
+   "prio": 2,
+   "dur": 15,
+   "region": "kreuzberg"
+  },
+  {
+   "id": "d1-fischerhuette-106",
+   "nameDe": "Wohnhaus Fischerhüttenstraße 106, Gropius",
+   "nameEn": "Fischerhüttenstraße 106 housing, Gropius",
+   "meta": "Walter Gropius · 1928",
+   "labels": [
+    "vor1939",
+    "moderne",
+    "privat"
+   ],
+   "teaserDe": "Gropius' Haus Lewin in der Villenkolonie Zehlendorf - kompakter Kubus, großzügige Verglasung, Moderne im Grünen.",
+   "teaserEn": "Gropius's Lewin House in Zehlendorf's villa colony - compact cube, generous glazing, modernism in the green.",
+   "bodyDe": "Das Wohnhaus in der Fischerhüttenstraße 106 (1928) entstand für jüdische Auftraggeber und zeigt Gropius' Übergang vom Bauhaus zur freien Praxis: klare Geometrie, offene Grundrisse, zurückhaltende Materialität im Dialog mit der Umgebung.",
+   "bodyEn": "The house at Fischerhüttenstraße 106 (1928) was built for Jewish clients and shows Gropius's shift from the Bauhaus to private practice: clear geometry, open plans, restrained materials in dialogue with the surroundings.",
+   "storyDe": "",
+   "storyEn": "",
+   "accessDe": "Privatgebäude. Von der Straße lesbar. S-Bahn S1 Schlachtensee.",
+   "accessEn": "Private building. Readable from the street. S1 Schlachtensee.",
+   "photos": [
+    "assets/berlin-arch-tour/Fischerhüttenstraße106_1.JPG"
+   ],
+   "lat": 52.44527,
+   "lng": 13.233887,
+   "prio": 3,
+   "dur": 20,
+   "region": "suedwest"
+  },
+  {
+   "id": "d6-r50",
+   "nameDe": "Wohnhaus R50",
+   "nameEn": "R50 housing",
+   "meta": "Kreuzberg · Nachhaltigkeit",
+   "labels": [
+    "nach1990",
+    "zeitgenoessisch",
+    "privat"
+   ],
+   "teaserDe": "Zeitgenössisches Mehrfamilienhaus – kompakte, energieeffiziente Wohnform.",
+   "teaserEn": "Contemporary apartment building – compact, energy-efficient living.",
+   "bodyDe": "Zeitgenössisches Mehrfamilienhaus – kompakte, energieeffiziente Wohnform.",
+   "bodyEn": "Contemporary apartment building – compact, energy-efficient living.",
+   "storyDe": "",
+   "storyEn": "",
+   "accessDe": "Von außen zugänglich, sofern nicht anders angegeben.",
+   "accessEn": "Accessible from outside unless noted otherwise.",
+   "photos": [
+    "assets/berlin-arch-tour/2018-07-29-Wohnhaus_R50-Kreuzbeg.jpg"
+   ],
+   "lat": 52.50235,
+   "lng": 13.4052,
+   "prio": 2,
+   "dur": 15,
+   "region": "kreuzberg"
+  },
+  {
+   "id": "d3-krier",
+   "nameDe": "Wohnhaus Rob Krier",
+   "nameEn": "Rob Krier housing",
+   "meta": "IBA 1987 · Kreuzberg",
+   "labels": [
+    "brd",
+    "postmoderne",
+    "privat"
+   ],
+   "teaserDe": "Postmoderne Wohnarchitektur – Krier als Gegenentwurf zur strengen Moderne.",
+   "teaserEn": "Postmodern housing – Krier as counterpoint to strict modernism.",
+   "bodyDe": "Postmoderne Wohnarchitektur – Krier als Gegenentwurf zur strengen Moderne.",
+   "bodyEn": "Postmodern housing – Krier as counterpoint to strict modernism.",
+   "storyDe": "",
+   "storyEn": "",
+   "accessDe": "Von außen zugänglich, sofern nicht anders angegeben.",
+   "accessEn": "Accessible from outside unless noted otherwise.",
+   "photos": [
+    "assets/berlin-arch-tour/2025-03-19-Wohnhaus_RobKrier-IBA-Kreuzberg.jpg"
+   ],
+   "lat": 52.4994,
+   "lng": 13.3938,
+   "prio": 2,
+   "dur": 15,
+   "region": "kreuzberg"
+  },
+  {
+   "id": "n-carllegien",
+   "nameDe": "Wohnstadt Carl Legien",
+   "nameEn": "Carl Legien Housing Estate",
+   "meta": "UNESCO · Bruno Taut, Franz Hillinger · 1928–1930",
+   "labels": [
+    "vor1939",
+    "moderne",
+    "privat"
+   ],
+   "teaserDe": "Tauts dichteste Siedlung: offene Höfe in U-Form, Loggien in kräftigen Farben, mitten im Prenzlauer Berg.",
+   "teaserEn": "Taut's densest estate: open U-shaped courtyards, loggias in strong colours, in the middle of Prenzlauer Berg.",
+   "bodyDe": "Im Unterschied zu den Siedlungen am Stadtrand baute Taut hier innerstädtisch und viergeschossig. Die Blöcke öffnen sich mit U-förmigen Gartenhöfen zur Erich-Weinert-Straße. Farbige Loggien in Gelb, Rot und Blau gliedern die Innenhöfe. Seit 2008 gehört die Wohnstadt zum UNESCO-Welterbe der Siedlungen der Berliner Moderne.",
+   "bodyEn": "Unlike the estates on the city's edge, Taut built here in the inner city and four storeys high. The blocks open towards Erich-Weinert-Straße with U-shaped garden courts. Coloured loggias in yellow, red and blue structure the courtyards. Since 2008 it has been part of the UNESCO World Heritage of Berlin Modernism housing estates.",
+   "storyDe": "",
+   "storyEn": "",
+   "accessDe": "Wohnanlage, von der Straße und den Hofeingängen sichtbar. S-Bahn Prenzlauer Allee.",
+   "accessEn": "Residential, visible from the street and courtyard entrances. S-Bahn Prenzlauer Allee.",
+   "photos": [
+    "assets/berlin-arch-tour/n-carllegien.jpg"
+   ],
+   "credit": "Florianmk (Website: Clio Berlin Blog), CC BY-SA 4.0, Wikimedia Commons",
+   "creditUrl": "https://commons.wikimedia.org/wiki/File:Clio-berlin-carl-legien-siedlung-1-5.jpg",
+   "lat": 52.546263,
+   "lng": 13.43225,
+   "prio": 3,
+   "dur": 25,
+   "region": "nord"
+  },
+  {
+   "id": "d3-hejduk",
+   "nameDe": "Wohnturm John Hejduk",
+   "nameEn": "John Hejduk residential tower",
+   "meta": "John Hejduk · 1988",
+   "labels": [
+    "brd",
+    "postmoderne",
+    "privat"
+   ],
+   "teaserDe": "Hejduks Berliner Beitrag – skulpturaler Wohnturm in Kreuzberg.",
+   "teaserEn": "Hejduk's Berlin contribution – sculptural housing tower in Kreuzberg.",
+   "bodyDe": "John Hejduks einziger großer Bau in Europa entstand für die IBA an der Charlottenstraße. Ein schlanker Wohnturm mit grünen Metallerkern und zwei flankierenden Riegeln, mehr Figur als Gebäude. Nach Jahren des Verfalls wurde er saniert.",
+   "bodyEn": "John Hejduk's only major building in Europe was built for the IBA on Charlottenstraße. A slim residential tower with green metal bays and two flanking wings, more figure than building. It was restored after years of decay.",
+   "storyDe": "",
+   "storyEn": "",
+   "accessDe": "Wohnhaus, Außenansicht. U6 Kochstraße.",
+   "accessEn": "Residential, exterior only. U6 Kochstraße.",
+   "photos": [
+    "assets/berlin-arch-tour/Wohnturm_Hejduk-Platz.JPG",
+    "assets/berlin-arch-tour/2018-07-21-Wohnturm_John_Hejduk-Kreuzberg.jpg"
+   ],
+   "lat": 52.504928,
+   "lng": 13.392175,
+   "prio": 2,
+   "dur": 15,
+   "region": "kulturforum"
+  },
+  {
+   "id": "n-zku",
+   "nameDe": "ZK/U Zentrum für Kunst und Urbanistik",
+   "nameEn": "ZK/U Centre for Art and Urbanistics",
+   "meta": "Peter Grundmann Architekten · Erweiterung 2024",
+   "labels": [
+    "nach1990",
+    "zeitgenoessisch",
+    "zugaenglich"
+   ],
+   "teaserDe": "Ein alter Güterschuppen, aufgestockt mit einem leichten Stahlgerüst. DAM Preis 2026.",
+   "teaserEn": "An old freight shed topped with a light steel structure. DAM Prize 2026.",
+   "bodyDe": "Seit 2012 betreibt der Verein KUNSTrePUBLIK im ehemaligen Güterbahnhof Moabit ein Zentrum für Kunst und Stadtforschung. Peter Grundmann entfernte das alte Dach, behielt Ziegelwände und Keller und legte eine offene Struktur aus Stahl und Glas um den Bestand, mit Außentreppen und Terrassen zum Stadtgarten. Das Deutsche Architekturmuseum zeichnete den Bau 2026 mit dem DAM Preis aus.",
+   "bodyEn": "Since 2012 the association KUNSTrePUBLIK has run a centre for art and urban research in the former Moabit freight station. Peter Grundmann removed the old roof, kept the brick walls and cellar and wrapped an open steel and glass structure around them, with outdoor stairs and terraces towards the city garden. The German Architecture Museum awarded it the DAM Prize in 2026.",
+   "storyDe": "",
+   "storyEn": "",
+   "accessDe": "Park und Erdgeschoss meist offen, Programm auf zku-berlin.org. U9 Birkenstraße oder S-Bahn Westhafen.",
+   "accessEn": "Park and ground floor usually open, programme on zku-berlin.org. U9 Birkenstraße or S-Bahn Westhafen.",
+   "photos": [
+    "assets/berlin-arch-tour/n-zku.jpg"
+   ],
+   "credit": "Carl Ha, CC BY-SA 4.0, Wikimedia Commons",
+   "creditUrl": "https://commons.wikimedia.org/wiki/File:Berlin-Moabit,_Zentrum_f%C3%BCr_Kunst_und_Urbanistik_(ZKU),_Seite_zur_Bahn.jpg",
+   "lat": 52.533893,
+   "lng": 13.336529,
+   "prio": 2,
+   "dur": 30,
+   "region": "regierung"
+  }
+ ],
+ "dining": [
+  {
+   "id": "x-volk",
+   "name": "VOLK",
+   "bodyDe": "Brunnenstraße 182, Mitte. Austernbar und Bistro – französisch inspiriert, täglich wechselnde Karte, Szene-Kiez statt Touristenfallen.",
+   "bodyEn": "Brunnenstraße 182, Mitte. Oyster bar and bistro – French-inspired daily menu, neighbourhood scene not a tourist trap.",
+   "url": "https://volkmitte.de/",
+   "photo": "assets/berlin-arch-tour/VOLK_Brunnenstrasse.jpg",
+   "meals": [
+    "lunch"
+   ],
+   "lat": 52.531554,
+   "lng": 13.399503
+  },
+  {
+   "id": "x-cl-rchens-ballhaus",
+   "name": "Clärchens Ballhaus",
+   "bodyDe": "Auguststraße 24, Mitte. Tanzsaal von 1913 - Weimarer Republik, DDR, Wende, Original-Interieur.",
+   "bodyEn": "Auguststraße 24, Mitte. Dance hall from 1913 - Weimar, GDR, reunification, original interior.",
+   "url": "https://www.claerchensballhaus.de/",
+   "photo": "assets/berlin-arch-tour/2018-07-21-ClärchensBallhaus.jpg",
+   "meals": [
+    "lunch",
+    "dinner"
+   ],
+   "lat": 52.526474,
+   "lng": 13.39691
+  },
+  {
+   "id": "x-der-kretaner",
+   "name": "Der Kretaner",
+   "bodyDe": "Riemeisterstraße 129, Zehlendorf. Griechische Landhausküche direkt gegenüber der U-Bahn Onkel Tom's-Hütte (U3).",
+   "bodyEn": "Riemeisterstraße 129, Zehlendorf. Greek country-style cuisine opposite Onkel Tom's-Hütte U-Bahn (U3).",
+   "url": "https://derkretaner.de/",
+   "photo": "assets/berlin-arch-tour/2018-07-21_Restaurant_Der_Kretaner-Zehlendorf.jpg",
+   "meals": [
+    "lunch",
+    "dinner"
+   ],
+   "lat": 52.450101,
+   "lng": 13.255075
+  },
+  {
+   "id": "x-restaurant-fischerh-tte-am-schlachtensee",
+   "name": "Restaurant Fischerhütte am Schlachtensee",
+   "bodyDe": "Fischerhüttenstraße 136, Zehlendorf. Historisches Gasthaus seit 1723 direkt am See – Wirtshaus, Terrasse und Biergarten.",
+   "bodyEn": "Fischerhüttenstraße 136, Zehlendorf. Historic inn since 1723 on the lake – restaurant, terrace and beer garden.",
+   "url": "https://fischerhuette-berlin.de/",
+   "photo": "assets/berlin-arch-tour/schlachtensee.jpeg",
+   "meals": [
+    "lunch",
+    "dinner"
+   ],
+   "lat": 52.445144,
+   "lng": 13.227449
+  },
+  {
+   "id": "x-caf-am-neuen-see",
+   "name": "Café am Neuen See",
+   "bodyDe": "Lichtensteinallee 2, Tiergarten. Biergarten und Restaurant am Neuen See – mitten im Park, nahe Siegessäule und Regierungsviertel.",
+   "bodyEn": "Lichtensteinallee 2, Tiergarten. Beer garden and restaurant on the Neuer See – in the park, near the Victory Column and government quarter.",
+   "url": "https://www.cafeamneuensee.de/",
+   "photo": "assets/berlin-arch-tour/CaféAmNeuenSee.jpeg",
+   "meals": [
+    "breakfast",
+    "lunch",
+    "dinner"
+   ],
+   "lat": 52.510379,
+   "lng": 13.344492
+  },
+  {
+   "id": "x-lon-men-s-noodle-house",
+   "name": "Lon Men's Noodle House",
+   "bodyDe": "Kantstraße 33, Charlottenburg. Authentische taiwanesische Nudeln und Wan-Tan – Institution in der Kantstraße seit 2003.",
+   "bodyEn": "Kantstraße 33, Charlottenburg. Authentic Taiwanese noodles and wontons – a Kantstraße institution since 2003.",
+   "url": "https://lonmen.eatbu.com/",
+   "photo": "assets/berlin-arch-tour/Lon_Mens_Noodle_House.jpg",
+   "meals": [
+    "lunch"
+   ],
+   "lat": 52.506552,
+   "lng": 13.316449
+  },
+  {
+   "id": "x-paris-bar",
+   "name": "Paris Bar",
+   "bodyDe": "Kantstraße 152, Charlottenburg. Künstlerlokal seit den 1970ern – Wände voller Kunst, französische Küche, Savignyplatz-Nähe.",
+   "bodyEn": "Kantstraße 152, Charlottenburg. Artists' haunt since the 1970s – art-covered walls, French cuisine, near Savignyplatz.",
+   "url": "https://www.parisbar.net/",
+   "photo": "assets/berlin-arch-tour/Paris_Bar_Kantstrasse.jpg",
+   "meals": [
+    "dinner"
+   ],
+   "lat": 52.506498,
+   "lng": 13.326314
+  },
+  {
+   "id": "x-goldies",
+   "name": "Goldies",
+   "bodyDe": "Graefestraße 93, Kreuzberg. Smashburger und Street Food von zwei Sterneköchen – direkt am Kottbusser Tor.",
+   "bodyEn": "Graefestraße 93, Kreuzberg. Smash burgers and street food from two Michelin-star chefs – right by Kottbusser Tor.",
+   "url": "https://www.goldies-smashburger.de/",
+   "photo": "assets/berlin-arch-tour/2025-07-07-GoldiesBurger-Kreuzberg.jpg",
+   "meals": [
+    "lunch"
+   ],
+   "lat": 52.495266,
+   "lng": 13.419701
+  },
+  {
+   "id": "x-il-casolare",
+   "name": "Il Casolare",
+   "bodyDe": "Grimmstraße 30, Kreuzberg. Pizza aus dem Holzofen am Landwehrkanal – gegenüber der Admiralbrücke, beliebter Kreuzberg-Klassiker.",
+   "bodyEn": "Grimmstraße 30, Kreuzberg. Wood-oven pizza on the Landwehr Canal – opposite Admiralbrücke, a Kreuzberg classic.",
+   "url": "https://ilcasolare.foodpearl.com/",
+   "photo": "assets/berlin-arch-tour/Il_Casolare_Grimmstrasse.jpg",
+   "meals": [
+    "lunch",
+    "dinner"
+   ],
+   "lat": 52.494913,
+   "lng": 13.415513
+  },
+  {
+   "id": "x-sale-e-tabacchi",
+   "name": "Sale e Tabacchi",
+   "bodyDe": "Rudi-Dutschke-Straße 23, Kreuzberg. Italienisches Restaurant im Erdgeschoss des taz-Altbaus, Innenraum von Max Dudler. Nahe Checkpoint Charlie und GSW-Hochhaus.",
+   "bodyEn": "Rudi-Dutschke-Straße 23, Kreuzberg. Italian restaurant on the ground floor of the old taz building, interior by Max Dudler. Near Checkpoint Charlie and the GSW tower.",
+   "url": "https://www.saleetabacchi.de/",
+   "photo": "assets/berlin-arch-tour/SaleETabacchi.JPG",
+   "meals": [
+    "lunch",
+    "dinner"
+   ],
+   "lat": 52.506649,
+   "lng": 13.391387
+  },
+  {
+   "id": "x-borchardt",
+   "name": "Borchardt",
+   "bodyDe": "Französische Straße 47, Mitte. Brasserie mit Säulen und Mosaiken in einem Gründerzeitsaal, nahe Gendarmenmarkt.",
+   "bodyEn": "Französische Straße 47, Mitte. Brasserie with columns and mosaics in a Gründerzeit hall, near Gendarmenmarkt.",
+   "url": "https://www.borchardt-restaurant.de/",
+   "photo": "",
+   "meals": [
+    "lunch",
+    "dinner"
+   ],
+   "lat": 52.515003,
+   "lng": 13.390388
+  },
+  {
+   "id": "x-paulysaal",
+   "name": "Pauly Saal",
+   "bodyDe": "Auguststraße 11 bis 13, Mitte. In der Turnhalle der ehemaligen Jüdischen Mädchenschule von 1930, Bauhaus-Klinker und gehobene Küche.",
+   "bodyEn": "Auguststraße 11 to 13, Mitte. In the gym of the former Jewish Girls' School of 1930, Bauhaus-era brick and fine dining.",
+   "url": "https://paulysaal.com/",
+   "photo": "",
+   "meals": [
+    "dinner"
+   ],
+   "lat": 52.526457,
+   "lng": 13.394336
+  },
+  {
+   "id": "x-lutter",
+   "name": "Lutter & Wegner",
+   "bodyDe": "Charlottenstraße 56, Mitte. Weinhaus am Gendarmenmarkt mit Wiener Küche, Tradition seit 1811.",
+   "bodyEn": "Charlottenstraße 56, Mitte. Wine house on Gendarmenmarkt with Viennese cuisine, a tradition since 1811.",
+   "url": "https://www.l-w-berlin.de/",
+   "photo": "",
+   "meals": [
+    "lunch",
+    "dinner"
+   ],
+   "lat": 52.513212,
+   "lng": 13.391178
+  },
+  {
+   "id": "x-prater",
+   "name": "Prater Garten",
+   "bodyDe": "Kastanienallee 7 bis 9, Prenzlauer Berg. Ältester Biergarten Berlins, im Winter Gaststätte im Haus.",
+   "bodyEn": "Kastanienallee 7 to 9, Prenzlauer Berg. Berlin's oldest beer garden, in winter an indoor restaurant.",
+   "url": "https://www.pratergarten.de/",
+   "photo": "",
+   "meals": [
+    "lunch",
+    "dinner"
+   ],
+   "lat": 52.539802,
+   "lng": 13.410758
+  },
+  {
+   "id": "x-sibylle",
+   "name": "Café Sibylle",
+   "bodyDe": "Karl-Marx-Allee 72, Friedrichshain. Café aus den 1950er Jahren direkt an der Allee, mit kleiner Ausstellung zur Baugeschichte. Öffnungszeiten vorab prüfen.",
+   "bodyEn": "Karl-Marx-Allee 72, Friedrichshain. A 1950s café right on the boulevard, with a small exhibition on its building history. Check opening hours in advance.",
+   "url": "",
+   "photo": "",
+   "meals": [
+    "breakfast",
+    "lunch"
+   ],
+   "lat": 52.517183,
+   "lng": 13.436985
+  },
+  {
+   "id": "x-literaturhaus",
+   "name": "Café im Literaturhaus",
+   "bodyDe": "Fasanenstraße 23, Charlottenburg. Café in einer Villa von 1889 mit Wintergarten und Garten, nahe Kurfürstendamm.",
+   "bodyEn": "Fasanenstraße 23, Charlottenburg. Café in an 1889 villa with conservatory and garden, near Kurfürstendamm.",
+   "url": "",
+   "photo": "",
+   "meals": [
+    "breakfast",
+    "lunch"
+   ],
+   "lat": 52.502139,
+   "lng": 13.326865
+  }
+ ]
+}

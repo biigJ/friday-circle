@@ -32,10 +32,14 @@ cd friday-circle
 python3 -m http.server 5173
 ```
 
-Berlin Architecture Tour neu generieren:
+Berlin Architecture Tour (`berlinarchtour.html`):
+
+- **Daten:** `data/berlin-arch-tour.json` ist die einzige Quelle. Pro Projekt: Namen DE/EN, `meta`, `labels`, Texte DE/EN, `photos` (erstes = Kachel), `lat`/`lng`, `region`, `dur` (Minuten vor Ort), `prio` (1 bis 3, Gewicht im Tourplaner), optional `credit`/`creditUrl` für Commons-Fotos. Dazu `dining` mit `meals` (`breakfast`, `lunch`, `dinner`).
+- **Logik:** `berlin-arch-tour.js` (Gesamtliste, Modal, Tourplaner mit rund 6 h netto pro Tag, Karte mit OpenStreetMap-Kacheln), Styles in `berlin-arch-tour.css`.
+- **Neue Fotos:** nach `assets/berlin-arch-tour/` legen, dann `npm run optimize:images -- --dir assets/berlin-arch-tour`.
+- Kein Build-Schritt mehr; der frühere Generator `scripts/build-berlin-arch-tour.mjs` ist entfernt.
 
 ```bash
-node scripts/build-berlin-arch-tour.mjs
 node scripts/build-partial-js.mjs   # wenn site-header.html geändert wurde
 ```
 
