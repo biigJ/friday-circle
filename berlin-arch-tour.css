@@ -301,3 +301,78 @@ body.bat-page .bat-brand-logo__light { font-weight: 200; }
   body.bat-page .nav__inner > .nav__cta-bucket { display: flex !important; align-self: center; justify-self: center; width: auto; flex: 0 0 auto; margin: 0; }
   body.bat-page .nav__lang { width: auto; align-self: center; }
 }
+
+/* ---------- Konto, Redaktion, Admin ---------- */
+.bat2-menu__tab--acct { flex: 0 0 auto; margin-left: auto; display: inline-flex; align-items: center; justify-content: center; gap: 8px; }
+.bat2-acct-dot { display: inline-grid; place-items: center; width: 22px; height: 22px; border-radius: 50%; background: var(--bat-red); color: #fff; font-size: 12px; letter-spacing: 0; }
+.bat2-menu__tab.is-active .bat2-acct-dot { background: #fff; color: var(--bat-black); }
+@media (max-width: 640px) {
+  .bat2-menu__tab--acct { padding: 11px 12px; }
+  .bat2-acct-name { display: none; }
+}
+.bat2-btn--sm { padding: 8px 12px; font-size: 12px; }
+.bat2-btn[disabled] { opacity: .5; cursor: default; }
+.bat2-acct { padding: 28px 0 60px; }
+.bat2-acct__grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 340px), 1fr)); gap: 18px; align-items: start; }
+.bat2-panel { min-width: 0; padding: 20px; border: 1px solid var(--bat-line); border-radius: 14px; background: #fff; }
+.bat2-panel--wide { grid-column: 1 / -1; }
+.bat2-panel--narrow { max-width: 520px; margin: 0 auto; }
+.bat2-panel__h { margin: 0 0 12px; font: 600 1.25rem/1.2 var(--font-sans); }
+.bat2-panel__sub { margin: 22px 0 8px; font: 600 1rem/1.3 var(--font-sans); }
+.bat2-panel p { margin: 0 0 12px; line-height: 1.5; }
+.bat2-acct__meta { color: var(--bat-muted); font-size: 13.5px; }
+.bat2-acct__msg { padding: 10px 12px; border-radius: 10px; background: var(--bat-soft); font-size: 14px; }
+.bat2-form { display: grid; gap: 12px; }
+.bat2-form__row { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; }
+.bat2-field { display: grid; gap: 6px; min-width: 0; }
+.bat2-field > span { font-size: 11px; font-weight: 600; letter-spacing: .12em; text-transform: uppercase; color: var(--bat-muted); }
+.bat2-field input, .bat2-field select, .bat2-field textarea, .bat2-edgeo input { width: 100%; min-width: 0; box-sizing: border-box; padding: 10px 12px; border: 1px solid #cfcdc6; border-radius: 10px; background: #fff; font: 400 15px/1.4 var(--font-sans); color: var(--bat-black); }
+.bat2-field textarea { resize: vertical; }
+.bat2-field input:focus, .bat2-field select:focus, .bat2-field textarea:focus { outline: 2px solid var(--bat-black); outline-offset: 0; }
+.bat2-role { display: inline-block; padding: 2px 8px; border-radius: 999px; background: var(--bat-soft); color: var(--bat-black); font-size: 12px; font-weight: 600; }
+.bat2-role--admin { background: var(--bat-black); color: #fff; }
+.bat2-role--editor { background: var(--bat-red); color: #fff; }
+.bat2-tours { list-style: none; margin: 0; padding: 0; }
+.bat2-tours__item { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; padding: 12px 0; border-top: 1px solid var(--bat-line); }
+.bat2-tours__txt { flex: 1 1 200px; min-width: 0; display: grid; gap: 2px; }
+.bat2-tours__txt span { color: var(--bat-muted); font-size: 13px; }
+.bat2-tours__act { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
+.bat2-tours__act .bat2-mini { margin-left: 0; }
+.bat2-status { padding: 3px 9px; border-radius: 999px; font-size: 12px; font-weight: 600; background: var(--bat-soft); }
+.bat2-status--approved { background: #e4f1e6; color: #1f6b2c; }
+.bat2-status--rejected { background: #f6e3e1; color: var(--bat-red); }
+.bat2-saveform { display: grid; gap: 10px; margin-top: 12px; padding: 14px; border: 1px solid var(--bat-line); border-radius: 12px; background: var(--bat-soft); }
+.bat2-saveok { margin: 10px 0 0; font-size: 14px; }
+.bat2-modal__edit { margin-top: 14px; }
+.bat2-edpick { list-style: none; margin: 6px 0 0; padding: 0; border: 1px solid var(--bat-line); border-radius: 10px; overflow: hidden; }
+.bat2-edpick button { display: grid; width: 100%; padding: 10px 12px; border: 0; border-top: 1px solid var(--bat-line); background: #fff; text-align: left; font: 500 14.5px/1.3 var(--font-sans); cursor: pointer; }
+.bat2-edpick li:first-child button { border-top: 0; }
+.bat2-edpick small { color: var(--bat-muted); font-size: 12.5px; font-weight: 400; }
+.bat2-edform { gap: 16px; }
+.bat2-edform__head { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; }
+.bat2-edform__head .bat2-panel__sub { margin: 0; }
+.bat2-ed2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 200px), 1fr)); gap: 12px; }
+.bat2-edgeo { display: flex; gap: 8px; }
+.bat2-edmap { height: 240px; margin: 8px 0; border-radius: 10px; overflow: hidden; border: 1px solid var(--bat-line); }
+.bat2-edphotos { list-style: none; display: flex; flex-wrap: wrap; gap: 8px; margin: 0 0 8px; padding: 0; }
+.bat2-edphoto { position: relative; width: 110px; aspect-ratio: 4 / 3; border-radius: 8px; overflow: hidden; background: var(--bat-soft); }
+.bat2-edphoto img { width: 100%; height: 100%; object-fit: cover; }
+.bat2-edphoto .bat2-ic { position: absolute; top: 4px; right: 4px; width: 26px; height: 26px; background: #fff; }
+.bat2-admtabs { margin-bottom: 12px; }
+.bat2-admtabs .bat2-badge { position: static; margin-left: 4px; }
+.bat2-admmsg { margin: 6px 0 0; padding: 8px 10px; border-left: 3px solid var(--bat-line); background: var(--bat-soft); font-size: 14px; white-space: pre-wrap; }
+.bat2-admedits { list-style: none; margin: 0; padding: 0; }
+.bat2-admedits__item { border-top: 1px solid var(--bat-line); }
+.bat2-admedits__head { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 12px; width: 100%; padding: 12px 0; border: 0; background: none; text-align: left; font: inherit; cursor: pointer; }
+.bat2-admedits__head span:not(.bat2-status) { flex: 1 1 220px; color: var(--bat-muted); font-size: 13px; }
+.bat2-admedits__body { display: grid; gap: 12px; padding: 0 0 16px; }
+.bat2-admtable { overflow-x: auto; }
+.bat2-admtable table { width: 100%; border-collapse: collapse; font-size: 14px; }
+.bat2-admtable th, .bat2-admtable td { padding: 8px; border-top: 1px solid var(--bat-line); text-align: left; vertical-align: top; }
+.bat2-admtable th[scope=row] { width: 140px; color: var(--bat-muted); font-weight: 600; font-size: 12.5px; }
+.bat2-admold { color: var(--bat-muted); }
+.bat2-admnew { background: #f3f8f1; }
+.bat2-admempty { color: #9a9a9a; }
+.bat2-admphotos { display: flex; flex-wrap: wrap; gap: 6px; }
+.bat2-admphotos img { width: 90px; height: 68px; object-fit: cover; border-radius: 6px; }
+.bat2-tours__item select { padding: 6px 8px; border: 1px solid #cfcdc6; border-radius: 8px; font-size: 13px; }

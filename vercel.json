@@ -2,59 +2,118 @@
   "redirects": [
     {
       "source": "/",
-      "has": [{ "type": "host", "value": "bjgrope.de" }],
+      "has": [
+        {
+          "type": "host",
+          "value": "bjgrope.de"
+        }
+      ],
       "destination": "/bjgrope.html",
       "permanent": false
     },
     {
       "source": "/",
-      "has": [{ "type": "host", "value": "www.bjgrope.de" }],
+      "has": [
+        {
+          "type": "host",
+          "value": "www.bjgrope.de"
+        }
+      ],
       "destination": "/bjgrope.html",
       "permanent": false
     },
     {
       "source": "/index.html",
-      "has": [{ "type": "host", "value": "bjgrope.de" }],
+      "has": [
+        {
+          "type": "host",
+          "value": "bjgrope.de"
+        }
+      ],
       "destination": "/bjgrope.html",
       "permanent": false
     },
     {
       "source": "/index.html",
-      "has": [{ "type": "host", "value": "www.bjgrope.de" }],
+      "has": [
+        {
+          "type": "host",
+          "value": "www.bjgrope.de"
+        }
+      ],
       "destination": "/bjgrope.html",
       "permanent": false
     }
   ],
   "rewrites": [
     {
+      "source": "/berlinarchtour",
+      "destination": "/berlinarchtour.html"
+    },
+    {
       "source": "/favicon.ico",
-      "has": [{ "type": "host", "value": "bjgrope.de" }],
+      "has": [
+        {
+          "type": "host",
+          "value": "bjgrope.de"
+        }
+      ],
       "destination": "/favicon-bjg.ico"
     },
     {
       "source": "/favicon.ico",
-      "has": [{ "type": "host", "value": "www.bjgrope.de" }],
+      "has": [
+        {
+          "type": "host",
+          "value": "www.bjgrope.de"
+        }
+      ],
       "destination": "/favicon-bjg.ico"
     },
     {
       "source": "/favicon.svg",
-      "has": [{ "type": "host", "value": "bjgrope.de" }],
+      "has": [
+        {
+          "type": "host",
+          "value": "bjgrope.de"
+        }
+      ],
       "destination": "/favicon-bjg.svg"
     },
     {
       "source": "/favicon.svg",
-      "has": [{ "type": "host", "value": "www.bjgrope.de" }],
+      "has": [
+        {
+          "type": "host",
+          "value": "www.bjgrope.de"
+        }
+      ],
       "destination": "/favicon-bjg.svg"
     },
     {
       "source": "/apple-touch-icon.png",
-      "has": [{ "type": "host", "value": "bjgrope.de" }],
+      "has": [
+        {
+          "type": "host",
+          "value": "bjgrope.de"
+        }
+      ],
       "destination": "/apple-touch-icon-bjg.png"
     },
     {
       "source": "/apple-touch-icon.png",
-      "has": [{ "type": "host", "value": "www.bjgrope.de" }],
+      "has": [
+        {
+          "type": "host",
+          "value": "www.bjgrope.de"
+        }
+      ],
       "destination": "/apple-touch-icon-bjg.png"
     }
-  ]
+  ],
+  "functions": {
+    "api/bat-module.js": {
+      "includeFiles": "api/_bat/**"
+    }
+  }
 }

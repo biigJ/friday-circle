@@ -17,7 +17,7 @@
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@200;300;400;500;600;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="styles.css">
 <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" crossorigin="">
-<link rel="stylesheet" href="berlin-arch-tour.css?v=20261205d">
+<link rel="stylesheet" href="berlin-arch-tour.css?v=20261205e">
 </head>
 <body class="de bat-page">
 <header class="nav" aria-label="Hauptnavigation">
@@ -60,6 +60,7 @@
   <div class="bat2-menu__inner bat-shell" role="tablist">
     <button type="button" class="bat2-menu__tab is-active" data-view="liste" role="tab" aria-selected="true"><span class="de-t">Gesamtliste</span><span class="en-t">All projects</span></button>
     <button type="button" class="bat2-menu__tab" data-view="tour" role="tab" aria-selected="false"><span class="de-t">Tour bauen</span><span class="en-t">Build a tour</span><span class="bat2-badge" id="bat2-pin-count" hidden>0</span></button>
+    <button type="button" class="bat2-menu__tab bat2-menu__tab--acct" data-view="konto" role="tab" aria-selected="false"><span id="bat2-acct-label"><span class="de-t">Anmelden</span><span class="en-t">Sign in</span></span></button>
   </div>
 </nav>
 
@@ -150,7 +151,8 @@
       </div>
       <p class="bat2-hint"><span class="de-t">Jeder Tag hat etwa 6 Stunden netto für Besichtigungen und Wege. Pausen kommen dazu. Wegezeiten sind Schätzungen: bis 1,6 km zu Fuß, darüber mit Bahn und Bus.</span><span class="en-t">Each day has about 6 net hours for visits and transfers; breaks come on top. Transfer times are estimates: up to 1.6 km on foot, beyond that by train and bus.</span></p>
       <div class="bat2-actions">
-        <button type="button" class="bat2-btn" id="bat2-share"><span class="de-t">Tour-Link kopieren</span><span class="en-t">Copy tour link</span></button>
+        <button type="button" class="bat2-btn" id="bat2-save-tour"><span class="de-t">Tour speichern</span><span class="en-t">Save tour</span></button>
+        <button type="button" class="bat2-btn bat2-btn--ghost" id="bat2-share"><span class="de-t">Tour-Link kopieren</span><span class="en-t">Copy tour link</span></button>
         <button type="button" class="bat2-linkbtn" id="bat2-tour-reset"><span class="de-t">Zurücksetzen</span><span class="en-t">Reset</span></button>
       </div>
     </div>
@@ -160,6 +162,10 @@
       <div id="bat2-plan"></div>
     </div>
   </div>
+</section>
+<!-- Konto -->
+<section id="bat2-view-konto" class="bat2-view" aria-label="Konto" hidden>
+  <div class="bat-shell"><div id="bat2-acct" class="bat2-acct"></div></div>
 </section>
 </main>
 
@@ -177,8 +183,10 @@
 <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin="" defer></script>
 <script src="nav.js" defer></script>
 <script src="fc-lang.js" defer></script>
-<script>window.BAT2_VERSION = "20261205d";</script>
-<script src="berlin-arch-tour.js?v=20261205d" defer></script>
+<script>window.BAT2_VERSION = "20261205e";</script>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js" defer></script>
+<script src="bat-account.js?v=20261205e" defer></script>
+<script src="berlin-arch-tour.js?v=20261205e" defer></script>
 <script>
 document.addEventListener("fc-lang-change", function (e) {
   var l = (e.detail && e.detail.lang) || "de";

@@ -59,6 +59,7 @@
   function byId(id) { return DATA.byId[id]; }
   function imgUrl(src) {
     if (!src) return "";
+    if (/^https?:/.test(src)) return src;
     return typeof window.fcOptimizedUrl === "function" ? window.fcOptimizedUrl(src, 1200) : src;
   }
   function imgTag(src, alt, cls) {
@@ -399,6 +400,7 @@
   function encodeState() {
     var T = state.tour;
     var p = new URLSearchParams();
+    if (state.view === "konto") { history.replaceState(null, "", location.pathname + location.search + "#konto"); return; }
     p.set("v", state.view);
     if (state.view === "tour") {
       p.set("m", T.mode);
@@ -416,11 +418,11 @@
   }
   function decodeState() {
     var h = location.hash.replace(/^#/, "");
-    if (!h) return;
-    if (h === "tour" || h === "liste") { state.view = h; return; }
+    if (!h || /access_token=|error_description=/.test(h)) return;
+    if (h === "tour" || h === "liste" || h === "konto") { state.view = h; return; }
     var p = new URLSearchParams(h);
     var T = state.tour;
-    if (p.get("v")) state.view = p.get("v") === "tour" ? "tour" : "liste";
+    if (p.get("v")) state.view = p.get("v") === "tour" ? "tour" : p.get("v") === "konto" ? "konto" : "liste";
     if (p.get("m")) T.mode = p.get("m") === "region" ? "region" : "thema";
     var valid = function (k) { return !!DATA.byId[k]; };
     if (p.get("l")) T.labels = new Set(p.get("l").split(",").filter(function (k) { return DATA.labels.defs[k]; }));
@@ -469,8 +471,7 @@
       b.classList.toggle("is-active", on);
       b.setAttribute("aria-selected", on);
     });
-    $("#bat2-view-liste").hidden = state.view !== "liste";
-    $("#bat2-view-tour").hidden = state.view !== "tour";
+    $all(".bat2-view").forEach(function (v) { v.hidden = v.id !== "bat2-view-" + state.view; });
     var badge = $("#bat2-pin-count");
     if (badge) { badge.textContent = state.tour.pins.size; badge.hidden = !state.tour.pins.size; }
   }
@@ -548,6 +549,7 @@
       (state.view === "tour" && plan && plan.days.length ? "" : '<button type="button" class="bat2-btn' + (pinned ? " is-on" : "") + '" data-pin="' + esc(p.id) + '">' + (pinned ? "★ " + esc(t("Gemerkt für die Tour", "Saved for the tour")) : "☆ " + esc(t("Für die Tour merken", "Save for the tour"))) + "</button>") +
       '<a class="bat2-btn bat2-btn--ghost" href="' + mapsUrl + '" target="_blank" rel="noopener">' + esc(t("In Google Maps öffnen", "Open in Google Maps")) + " ↗</a></div>" +
       modalDayHTML(p) +
+      (typeof window.BAT2.modalExtra === "function" ? window.BAT2.modalExtra(p) : "") +
       (p.credit ? '<p class="bat2-modal__credit">' + esc(t("Foto: ", "Photo: ")) + (p.creditUrl ? '<a href="' + esc(p.creditUrl) + '" target="_blank" rel="noopener">' + esc(p.credit) + "</a>" : esc(p.credit)) + "</p>" : "") +
       "</div>";
     var m = $("#bat2-modal");
@@ -932,7 +934,8 @@
     if ((el = e.target.closest("[data-view]"))) {
       state.view = el.getAttribute("data-view");
       renderTabs();
-      if (state.view === "tour") { renderTourControls(); recompute(); } else { renderList(); encodeState(); }
+      if (state.view === "tour") { renderTourControls(); recompute(); } else if (state.view === "liste") { renderList(); encodeState(); } else { encodeState(); }
+      document.dispatchEvent(new CustomEvent("bat2-view", { detail: { view: state.view } }));
       var top = $(".bat2-menu"); if (top && window.scrollY > top.offsetTop) window.scrollTo({ top: top.offsetTop - 40, behavior: "smooth" });
       return;
     }
@@ -1000,7 +1003,7 @@
     if ((el = e.target.closest("[data-addmore]"))) { state.tour.addLimit += 24; $("#bat2-addlist").innerHTML = addListHTML(); return; }
     if ((el = e.target.closest("[data-unexclude]"))) { state.tour.excluded.delete(el.getAttribute("data-unexclude")); renderTourControls(); scheduleRecompute(); return; }
     if ((el = e.target.closest("#bat2-tour-reset"))) {
-      var T = state.tour; T.labels.clear(); T.regions.clear(); T.pins.clear(); T.excluded.clear(); T.days = 3; T.mode = "thema"; T.manual = null; T.dayOpts = []; T.activeDay = 0;
+      resetTour();
       renderTabs(); renderTourControls(); scheduleRecompute(); return;
     }
     if ((el = e.target.closest("#bat2-share"))) {
@@ -1011,6 +1014,42 @@
       else window.prompt("Link", url);
       return;
     }
+  }
+  function resetTour() {
+    var T = state.tour; T.labels.clear(); T.regions.clear(); T.pins.clear(); T.excluded.clear(); T.days = 3; T.mode = "thema"; T.manual = null; T.dayOpts = []; T.activeDay = 0;
+    T.start = "10:00"; T.pauses = { breakfast: true, lunch: true, dinner: true };
+  }
+  function applyHash(h) {
+    resetTour();
+    history.replaceState(null, "", location.pathname + location.search + "#" + String(h || "").replace(/^#/, ""));
+    decodeState();
+    var st = $("#bat2-start"); if (st) st.value = state.tour.start;
+    closeModal();
+    renderAll();
+    window.scrollTo({ top: 0 });
+  }
+  function mergeRemotePlaces(rows) {
+    if (!Array.isArray(rows)) return;
+    rows.forEach(function (r) {
+      var d = r && r.data;
+      if (!d || typeof d !== "object") return;
+      var p = DATA.byId[r.id];
+      if (p) {
+        Object.keys(d).forEach(function (k) { if (k !== "id" && d[k] != null && d[k] !== "") p[k] = d[k]; });
+        return;
+      }
+      if (!d.nameDe || !isFinite(+d.lat) || !isFinite(+d.lng) || !DATA.regions[d.region]) return;
+      var np = {
+        id: r.id, nameDe: d.nameDe, nameEn: d.nameEn || d.nameDe, meta: d.meta || "",
+        labels: (d.labels || []).filter(function (k) { return DATA.labels.defs[k]; }),
+        teaserDe: d.teaserDe || "", teaserEn: d.teaserEn || "", bodyDe: d.bodyDe || "", bodyEn: d.bodyEn || "",
+        storyDe: d.storyDe || "", storyEn: d.storyEn || "", accessDe: d.accessDe || "", accessEn: d.accessEn || "",
+        photos: Array.isArray(d.photos) ? d.photos : [], credit: d.credit || "", creditUrl: d.creditUrl || "",
+        lat: +d.lat, lng: +d.lng, prio: Math.min(3, Math.max(1, +d.prio || 2)), dur: Math.min(240, Math.max(10, +d.dur || 30)), region: d.region, userAdded: true
+      };
+      DATA.places.push(np);
+      DATA.byId[np.id] = np;
+    });
   }
   function toggleSet(set, k) { if (set.has(k)) set.delete(k); else set.add(k); }
 
@@ -1088,11 +1127,19 @@
         DATA.byId = {};
         DATA.places.forEach(function (p) { DATA.byId[p.id] = p; });
         DATA.dining.forEach(function (x) { x.id = x.id || x.name; });
+        var remote = window.BAT2_REMOTE_PLACES || Promise.resolve(null);
+        var timeout = new Promise(function (res) { setTimeout(function () { res(null); }, 2500); });
+        return Promise.race([remote, timeout]).catch(function () { return null; });
+      })
+      .then(function (rows) {
+        mergeRemotePlaces(rows);
         decodeState();
         bind();
         renderAll();
         if (state.view === "tour") recompute();
         $("#bat2-app").classList.add("is-ready");
+        window.BAT2.isReady = true;
+        document.dispatchEvent(new CustomEvent("bat2-ready"));
       })
       .catch(function (err) {
         $("#bat2-list").innerHTML = '<p class="bat2-empty">' + esc(t("Daten konnten nicht geladen werden.", "Data could not be loaded.")) + "</p>";
@@ -1101,7 +1148,16 @@
   }
 
   // expose planner for tests
-  window.BAT2 = { makePlan: function () { return makePlan(); }, state: state, data: function () { return DATA; } };
+  window.BAT2 = {
+    makePlan: function () { return makePlan(); }, state: state, data: function () { return DATA; },
+    t: t, esc: esc, lang: function () { return lang; }, nameOf: nameOf, labelName: labelName, regionName: function (k) { return regionName(k); },
+    field: field, imgTag: function (a, b, c) { return imgTag(a, b, c); }, fmtMin: function (m) { return fmtMin(m); },
+    openModal: function (id) { openModal(id); }, closeModal: function () { closeModal(); }, renderAll: function () { renderAll(); },
+    currentHash: function () { var v = state.view; state.view = "tour"; encodeState(); state.view = v; return location.hash.replace(/^#/, ""); },
+    applyHash: applyHash, mergeRemotePlaces: function (rows) { mergeRemotePlaces(rows); renderAll(); },
+    setView: function (v) { state.view = v; renderTabs(); if (v === "tour") { renderTourControls(); recompute(); } else if (v === "liste") renderList(); encodeState(); document.dispatchEvent(new CustomEvent("bat2-view", { detail: { view: v } })); },
+    modalExtra: null, isReady: false
+  };
 
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", boot);
   else boot();
