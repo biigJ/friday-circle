@@ -22,3 +22,4 @@ gogogo-export/
 
 # Source files too large for GitHub
 *.psd
+.wga-notion-finalize.json
