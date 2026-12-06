@@ -8,7 +8,7 @@ on:
       mode:
         description: "pull = Notion -> Website (inkl. neue Fotos), seed = fehlende Werke in Notion anlegen, images = Bild-Links in Notion neu setzen"
         type: choice
-        options: [pull, seed, images]
+        options: [pull, seed, images, website-ein]
         default: pull
 
 permissions:

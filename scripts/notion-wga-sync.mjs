@@ -6,6 +6,7 @@
  *   NOTION_TOKEN=... node scripts/notion-wga-sync.mjs finalize  # nach erfolgreichem Push: Notion-Felder leeren, Bild-URLs setzen
  *   NOTION_TOKEN=... node scripts/notion-wga-sync.mjs seed      # fehlende Werke in Notion anlegen
  *   NOTION_TOKEN=... node scripts/notion-wga-sync.mjs images    # Bild-URL + Titelbild aller Notion-Seiten neu setzen
+ *   NOTION_TOKEN=... node scripts/notion-wga-sync.mjs website-ein  # leere Website-Spalte mit "ein" füllen
  *
  * Key: Notion "Werk-Nr" = work.catalogId.
  * Never exported to the website: "Bei wem", "Notiz".
@@ -317,7 +318,18 @@ async function images() {
   console.log(`Bild-URLs gesetzt: ${n}`);
 }
 
-const MODES = { pull, finalize, seed, images };
+async function websiteEin() {
+  let n = 0;
+  for (const page of await allPages()) {
+    if (page.properties["Website"]?.select) continue;
+    await notion("PATCH", `/pages/${page.id}`, { properties: { Website: { select: { name: "ein" } } } });
+    n++;
+    await sleep(350);
+  }
+  console.log(`Website = ein gesetzt: ${n}`);
+}
+
+const MODES = { pull, finalize, seed, images, "website-ein": websiteEin };
 const mode = process.argv[2] || "pull";
 (MODES[mode] || pull)().catch((e) => {
   console.error(e.message);
