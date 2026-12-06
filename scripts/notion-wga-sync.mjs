@@ -27,6 +27,7 @@ const TOKEN = process.env.NOTION_TOKEN;
 const API = "https://api.notion.com/v1";
 const SITE = "https://www.biig.works/";
 const WEBP_WIDTH = 1000;
+const preview = (url) => ({ files: [{ name: "Bild", type: "external", external: { url } }] });
 
 const STATUS_TO_SITE = {
   "Verfügbar": { berlinStatus: "available", availability: "available" },
@@ -247,6 +248,7 @@ async function finalize() {
       "Neues Foto": { files: [] },
       "Als Zusatzbild": { checkbox: false },
       Bild: { url },
+      Vorschau: preview(url),
     };
     if (it.catalogId) properties["Werk-Nr"] = { title: [{ text: { content: it.catalogId } }] };
     await notion("PATCH", `/pages/${it.pageId}`, { properties, cover: { type: "external", external: { url } } });
@@ -277,6 +279,7 @@ async function seed() {
       Status: { select: { name: work.berlinStatus === "available" ? "Verfügbar" : "Unklar" } },
       Ordner: { select: { name: folderKey(section.title) } },
       Bild: { url: img },
+      Vorschau: preview(img),
     };
     if (work.medium) props.Technik = { select: { name: work.medium } };
     if (work.title && work.title !== work.medium) props.Name = { rich_text: [{ text: { content: work.title } }] };
@@ -302,7 +305,7 @@ async function images() {
     if (!img) continue;
     const url = publicImageUrl(img);
     await notion("PATCH", `/pages/${page.id}`, {
-      properties: { Bild: { url } },
+      properties: { Bild: { url }, Vorschau: preview(url) },
       cover: { type: "external", external: { url } },
     });
     n++;
