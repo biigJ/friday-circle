@@ -1,0 +1,42 @@
+name: WGA Katalog aus Notion
+
+on:
+  schedule:
+    - cron: "17 * * * *"   # stündlich
+  workflow_dispatch:
+    inputs:
+      mode:
+        description: "pull = Notion -> Website, seed = fehlende Werke in Notion anlegen"
+        type: choice
+        options: [pull, seed]
+        default: pull
+
+permissions:
+  contents: write
+
+concurrency:
+  group: notion-wga-sync
+  cancel-in-progress: false
+
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - name: Sync
+        env:
+          NOTION_TOKEN: ${{ secrets.NOTION_TOKEN }}
+        run: node scripts/notion-wga-sync.mjs ${{ inputs.mode || 'pull' }}
+      - name: Commit
+        run: |
+          if git diff --quiet -- data/wga-catalog.json data/wga-catalog.js; then
+            echo "Keine Änderungen"; exit 0
+          fi
+          git config user.name "wga-notion-sync"
+          git config user.email "actions@users.noreply.github.com"
+          git add data/wga-catalog.json data/wga-catalog.js
+          git commit -m "chore(wga): Katalog aus Notion aktualisiert"
+          git push
