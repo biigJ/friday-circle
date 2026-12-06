@@ -254,7 +254,10 @@ async function finalize() {
       Bild: { url },
       Vorschau: preview(url),
     };
-    if (it.catalogId) properties["Werk-Nr"] = { title: [{ text: { content: it.catalogId } }] };
+    if (it.catalogId) {
+      properties["Werk-Nr"] = { title: [{ text: { content: it.catalogId } }] };
+      properties.Website = { select: { name: "ein" } };
+    }
     await notion("PATCH", `/pages/${it.pageId}`, { properties, cover: { type: "external", external: { url } } });
     await sleep(350);
   }
