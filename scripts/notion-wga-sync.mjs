@@ -94,6 +94,7 @@ function readProps(page) {
     dimensions: plain(p["Maße"]?.rich_text),
     price: p["Preis"]?.number ?? null,
     status: p["Status"]?.select?.name || "",
+    website: p["Website"]?.select?.name || "",
     folder: p["Ordner"]?.select?.name || "",
     newPhotos: (p["Neues Foto"]?.files || [])
       .map((f) => (f.type === "file" ? f.file.url : f.external?.url))
@@ -171,6 +172,8 @@ function applyProps(work, r) {
   work.dimensions = r.dimensions || "—";
   if (r.price) work.price = { value: r.price };
   else delete work.price;
+  if (r.website === "aus") work.hidden = true;
+  else delete work.hidden;
   const st = STATUS_TO_SITE[r.status];
   if (st) {
     work.berlinStatus = st.berlinStatus;
