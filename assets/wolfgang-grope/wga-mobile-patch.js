@@ -101,7 +101,6 @@
     <a href="${shopHref}" class="wga-mobile-menu__item">
       <span class="de-t">Kaufen</span><span class="en-t">Shop</span>
     </a>
-    <hr class="wga-mobile-menu__divider">
     <a href="/" class="wga-mobile-menu__secondary"><span class="de-t">BIIG Interior</span><span class="en-t">BIIG Interior</span></a>
     <div class="wga-mobile-menu__lang" role="group" aria-label="Sprache">${langButtons}</div>
   </div>
@@ -151,7 +150,17 @@
       burger.focus();
     }
 
-    burger.addEventListener('click', () => { if (menu.hidden) openMenu(); else closeMenu(); });
+    burger.addEventListener('click', (e) => {
+      e.stopPropagation();
+      if (menu.hidden) openMenu(); else closeMenu();
+    });
+
+    // Tippen außerhalb des Menüs schließt es (Landingpage darunter bleibt bedienbar)
+    document.addEventListener('click', (e) => {
+      if (menu.hidden) return;
+      if (menu.contains(e.target) || burger.contains(e.target)) return;
+      closeMenu();
+    });
 
     chapBtn.addEventListener('click', () => {
       const isOpen = !chapList.hidden;

@@ -30,8 +30,10 @@
     text-align: left;
     font-size: clamp(0.58rem, 3.2vw, 0.78rem);
     line-height: 1.25;
-    max-width: calc(100% - 48px);
+    max-width: calc(100% - 64px);
   }
+
+  .wga-page .wga-nav .nav__logo .wga-logo__l2 { display: block; }
 
   .wga-page .wga-nav .wga-nav__menu {
     display: none !important;
@@ -47,9 +49,10 @@
     flex-direction: column;
     align-items: center;
     justify-content: center;
-    gap: 5px;
-    width: 40px;
-    height: 40px;
+    gap: 6.5px;
+    width: 52px;
+    height: 52px;
+    margin-right: -6px;
     padding: 0;
     border: none;
     background: transparent;
@@ -60,8 +63,8 @@
 
   .wga-burger__line {
     display: block;
-    width: 22px;
-    height: 1.5px;
+    width: 29px;
+    height: 2px;
     background: currentColor;
     border-radius: 2px;
     transform-origin: center;
@@ -79,24 +82,28 @@
   }
 
   .wga-burger.is-open .wga-burger__line:nth-child(1) {
-    transform: translateY(6.5px) rotate(45deg);
+    transform: translateY(8.5px) rotate(45deg);
   }
   .wga-burger.is-open .wga-burger__line:nth-child(2) {
     opacity: 0;
     transform: scaleX(0);
   }
   .wga-burger.is-open .wga-burger__line:nth-child(3) {
-    transform: translateY(-6.5px) rotate(-45deg);
+    transform: translateY(-8.5px) rotate(-45deg);
   }
 
   /* — Mobile Overlay-Menü — */
   .wga-mobile-menu {
     display: none;
     position: fixed;
-    inset: 0;
-    z-index: 1100;
+    top: 0;
+    left: 0;
+    right: 0;
+    max-height: 85dvh;
+    z-index: 1050; /* unter der Nav (1100), damit Burger zum Schließen erreichbar bleibt */
     flex-direction: column;
     background: #f0eee6;
+    box-shadow: 0 12px 32px rgba(0,0,0,0.18);
     overflow-y: auto;
     -webkit-overflow-scrolling: touch;
     padding: 0;
@@ -107,10 +114,10 @@
   }
 
   .wga-mobile-menu__inner {
-    flex: 1 1 auto;
+    flex: 0 0 auto;
     display: flex;
     flex-direction: column;
-    padding: calc(clamp(14px, 3.5vw, 20px) + 48px) var(--wga-rail) clamp(32px, 8vw, 56px);
+    padding: calc(clamp(14px, 3.5vw, 20px) * 2 + 56px) var(--wga-rail) clamp(20px, 5vw, 32px);
     gap: 0;
   }
 
@@ -237,7 +244,31 @@
     transform: rotate(180deg);
   }
 
-  body.wga-mobile-open { overflow: hidden; }
+  /* Nav liegt bei offenem Menü auf hellem Grund */
+  body.wga-mobile-open .wga-nav .nav__logo,
+  body.wga-mobile-open .wga-nav .wga-burger {
+    color: var(--text, #0a0a0a) !important;
+    text-shadow: none !important;
+  }
+
+  /* — Hero: Beschriftung unten mittig, Pfeile mittig über den Punkten — */
+  .wga-hero__footer {
+    flex-direction: column-reverse;
+    justify-content: flex-start;
+    align-items: center;
+    gap: 34px;
+    bottom: 14px;
+  }
+  .wga-hero__caption {
+    flex: 0 0 auto;
+    max-width: 100%;
+    text-align: center;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    font-size: 0.68rem;
+  }
+  .wga-hero__dots { bottom: 42px; }
 }
 
 @media (min-width: 761px) {
