@@ -1070,3 +1070,69 @@ body.kaufen-page {
     object-position: center;
   }
 }
+
+/* ============================================================
+   MOBILE HEADER + SHOP-MENÜ
+   Links: wechselnde Marke (alle 1,5 s, kaufen.js), rechts DE/EN.
+   Headline mittig, Kategorien mittig darunter.
+   ============================================================ */
+@media (max-width: 860px) {
+  .kaufen-header {
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    padding: 12px var(--kaufen-header-pad);
+  }
+
+  .kaufen-header__links {
+    order: 1;
+    position: relative;
+    display: block;
+    flex: 1 1 auto;
+    width: auto;
+    height: 32px;
+    overflow: hidden;
+  }
+
+  .kaufen-header__logo {
+    position: absolute;
+    left: 0;
+    top: 50%;
+    transform: translateY(-50%);
+    max-width: 100%;
+    text-align: left;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.35s ease;
+  }
+
+  .kaufen-header__logo.is-current,
+  .kaufen-header__links:not(.is-rotating) .kaufen-header__logo:first-child {
+    opacity: 1;
+    pointer-events: auto;
+  }
+
+  .kaufen-header__logo--fc,
+  .kaufen-header__logo--gogogo { font-size: 1.05rem; }
+  .kaufen-header__logo--biig { font-size: 0.9rem; letter-spacing: 0.22em; }
+  .kaufen-header__logo--bat { font-size: 0.74rem; letter-spacing: 0.1em; text-align: left; }
+  .kaufen-header__logo--wolfgang { font-size: 0.7rem; letter-spacing: 0.08em; text-align: left; }
+
+  .kaufen-lang {
+    order: 2;
+    align-self: center;
+    display: inline-flex;
+    justify-content: flex-start;
+  }
+}
+
+@media (max-width: 860px) and (prefers-reduced-motion: reduce) {
+  .kaufen-header__logo { transition: none; }
+}
+
+@media (max-width: 900px) {
+  .kaufen-main__headline { text-align: center; }
+  .kaufen-layout > .kaufen-main__headline { margin: 0; }
+  .kaufen-sidebar__nav { justify-content: center; }
+}

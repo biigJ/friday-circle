@@ -1285,3 +1285,71 @@
     });
   });
 })();
+
+/* ============================================================
+   MOBILE HEADER: wechselnde Marke + Headline über dem Shop-Menü
+   ============================================================ */
+(function () {
+  "use strict";
+  var MQ_HEADER = window.matchMedia("(max-width: 860px)");
+  var MQ_LAYOUT = window.matchMedia("(max-width: 900px)");
+
+  function initRotation() {
+    var nav = document.querySelector(".kaufen-header__links");
+    if (!nav) return;
+    var links = Array.prototype.slice.call(nav.querySelectorAll(".kaufen-header__logo"));
+    if (links.length < 2) return;
+    var idx = 0;
+    var timer = null;
+
+    function show(i) {
+      links.forEach(function (a, n) {
+        var on = n === i;
+        a.classList.toggle("is-current", on);
+        if (on) a.removeAttribute("tabindex");
+        else a.setAttribute("tabindex", "-1");
+      });
+    }
+    function start() {
+      if (timer) return;
+      nav.classList.add("is-rotating");
+      show(idx);
+      timer = setInterval(function () {
+        if (nav.matches(":focus-within")) return;
+        idx = (idx + 1) % links.length;
+        show(idx);
+      }, 1500);
+    }
+    function stop() {
+      clearInterval(timer);
+      timer = null;
+      nav.classList.remove("is-rotating");
+      links.forEach(function (a) {
+        a.classList.remove("is-current");
+        a.removeAttribute("tabindex");
+      });
+    }
+    function sync() { if (MQ_HEADER.matches) start(); else stop(); }
+    MQ_HEADER.addEventListener("change", sync);
+    sync();
+  }
+
+  function initHeadline() {
+    var headline = document.querySelector(".kaufen-main__headline");
+    var layout = document.querySelector(".kaufen-layout");
+    var sidebar = document.querySelector(".kaufen-sidebar");
+    if (!headline || !layout || !sidebar) return;
+    var home = headline.parentNode;
+    var homeNext = headline.nextSibling;
+    function sync() {
+      if (MQ_LAYOUT.matches) layout.insertBefore(headline, sidebar);
+      else home.insertBefore(headline, homeNext);
+    }
+    MQ_LAYOUT.addEventListener("change", sync);
+    sync();
+  }
+
+  function init() { initRotation(); initHeadline(); }
+  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", init);
+  else init();
+})();
