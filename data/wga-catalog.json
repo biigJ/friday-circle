@@ -137,7 +137,8 @@
           "images": [
             "assets/wolfgang-grope/01 28 Jahre alt, Aquarell - 1960/WG-Aquarell-1960-02.jpg"
           ],
-          "availability": "available"
+          "availability": "available",
+          "hidden": true
         },
         {
           "id": "wg-01-002",
@@ -182,7 +183,8 @@
           "price": {
             "value": 800
           },
-          "availability": "available"
+          "availability": "available",
+          "hidden": true
         }
       ]
     },
@@ -205,7 +207,8 @@
           "images": [
             "assets/wolfgang-grope/02 Knalliges Acryl 1970/WG-Ölmalerei-1960-07.jpg"
           ],
-          "availability": "in_use"
+          "availability": "in_use",
+          "hidden": true
         },
         {
           "id": "wg-02-002",

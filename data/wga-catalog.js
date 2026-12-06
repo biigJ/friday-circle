@@ -6,12 +6,6 @@ window.__WGA_CATALOG__={
   },
   "heroSlides": [
     {
-      "src": "assets/wolfgang-grope/02 Knalliges Acryl 1970/WG-Ölmalerei-1960-07.jpg",
-      "alt": "Wolfgang Grope — Ölmalerei, 1960",
-      "year": "1960",
-      "medium": "Ölmalerei"
-    },
-    {
       "src": "assets/wolfgang-grope/03 früher Radierungen 1972-1974/WG-Grafik-1972-1974-50.jpg",
       "alt": "Wolfgang Grope — Radierung, 1972",
       "year": "1972",
@@ -126,20 +120,6 @@ window.__WGA_CATALOG__={
       "sectionLabel": "1960",
       "works": [
         {
-          "id": "wg-01-001",
-          "catalogId": "WG-01-001",
-          "title": "Aquarell",
-          "year": "1960",
-          "medium": "Aquarell",
-          "dimensions": "—",
-          "body": "",
-          "berlinStatus": "available",
-          "images": [
-            "assets/wolfgang-grope/01 28 Jahre alt, Aquarell - 1960/WG-Aquarell-1960-02.jpg"
-          ],
-          "availability": "available"
-        },
-        {
           "id": "wg-01-002",
           "catalogId": "WG-01-002",
           "title": "Aquarell",
@@ -166,23 +146,6 @@ window.__WGA_CATALOG__={
             "assets/wolfgang-grope/01 28 Jahre alt, Aquarell - 1960/WG-Aquarell-1960-04.jpg"
           ],
           "availability": "available"
-        },
-        {
-          "id": "wg-01-005",
-          "catalogId": "WG-01-005",
-          "title": "Aquarell",
-          "year": "1960",
-          "medium": "Aquarell",
-          "dimensions": "—",
-          "body": "",
-          "berlinStatus": "available",
-          "images": [
-            "assets/wolfgang-grope/01 28 Jahre alt, Aquarell - 1960/WG-Aquarell-1960-06.jpg"
-          ],
-          "price": {
-            "value": 800
-          },
-          "availability": "available"
         }
       ]
     },
@@ -193,20 +156,6 @@ window.__WGA_CATALOG__={
       "chapterYear": "1970",
       "sectionLabel": "1970",
       "works": [
-        {
-          "id": "wg-02-001",
-          "catalogId": "WG-02-001",
-          "title": "Ölmalerei",
-          "year": "1960",
-          "medium": "Ölmalerei",
-          "dimensions": "—",
-          "body": "",
-          "berlinStatus": "unavailable",
-          "images": [
-            "assets/wolfgang-grope/02 Knalliges Acryl 1970/WG-Ölmalerei-1960-07.jpg"
-          ],
-          "availability": "in_use"
-        },
         {
           "id": "wg-02-002",
           "catalogId": "WG-02-002",
