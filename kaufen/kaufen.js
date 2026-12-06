@@ -688,16 +688,6 @@
     return stripped || section.id;
   }
 
-  function priceForCategory(categoryId) {
-    if (categoryId === "keramik") {
-      return { de: "800 € – 2.500 €", en: "€800 – €2,500" };
-    }
-    if (categoryId === "aquarell" || categoryId === "acryl" || categoryId === "olmalerei") {
-      return { de: "500 € – 1.200 €", en: "€500 – €1,200" };
-    }
-    return { de: "ab 300 €", en: "from €300" };
-  }
-
   var sportState = { gender: "mann", slide: 1 };
 
   var SPORT_VARIANTS = {
@@ -973,11 +963,35 @@
       go.href = wgaCatalogHref(slide ? slide.sectionId : "", slide ? slide.workId : "");
     }
 
-    function updateOrderMail() {
-      if (!order) return;
+    function currentWork() {
       var slide = currentSlides[slideIndex];
-      var work = slide ? worksById[slide.workId] : null;
-      order.href = "mailto:" + MAIL + "?subject=" + encodeURIComponent(inquirySubjectForWork(work, 0));
+      return slide ? { work: worksById[slide.workId], section: sectionById[slide.sectionId] } : null;
+    }
+
+    function updateKunstPrice() {
+      if (!priceEl) return;
+      var cur = currentWork();
+      if (!cur || !cur.work || !window.WGA_PRICES) { priceEl.textContent = "—"; return; }
+      var lang = t("de", "en");
+      priceEl.textContent = window.WGA_PRICES.format(window.WGA_PRICES.forWork(cur.work, cur.section), lang);
+    }
+    window.__kaufenKunstRefreshPrice = updateKunstPrice;
+
+    function updateOrderMail() {
+      updateKunstPrice();
+      if (!order) return;
+      var cur = currentWork();
+      var work = cur ? cur.work : null;
+      var subject = inquirySubjectForWork(work, 0);
+      var en = t("de", "en") === "en";
+      var label = work ? [work.catalogId, work.medium, work.year !== "—" ? work.year : ""].filter(Boolean).join(" · ") : "";
+      var priceText = work && window.WGA_PRICES
+        ? window.WGA_PRICES.format(window.WGA_PRICES.forWork(work, cur.section), en ? "en" : "de") : "";
+      var body = (en
+        ? ["Hello,", "", "I am interested in the following work:", label ? "  " + label : "", priceText ? "  " + priceText : "", "", "I look forward to hearing from you.", "", "——", "Sent via fridaycircle.club/kaufen/"]
+        : ["Guten Tag,", "", "ich interessiere mich für folgendes Werk:", label ? "  " + label : "", priceText ? "  " + priceText : "", "", "Ich freue mich auf Ihre Rückmeldung.", "", "——", "Gesendet über fridaycircle.club/kaufen/"]
+      ).join("\n");
+      order.href = "mailto:" + MAIL + "?subject=" + encodeURIComponent(subject) + "&body=" + encodeURIComponent(body);
     }
 
     function worksForCategory(categoryId) {
@@ -1012,13 +1026,8 @@
       return items;
     }
 
-    function updatePrice(categoryId) {
-      if (!priceEl || !categoryId) {
-        if (priceEl) priceEl.textContent = "—";
-        return;
-      }
-      var p = priceForCategory(categoryId);
-      priceEl.textContent = t(p.de, p.en);
+    function updatePrice() {
+      updateKunstPrice();
     }
 
     function updateSectionLabel() {
@@ -1271,12 +1280,7 @@
     bindSweaterPage();
     bindSportPage();
     bindTischPage();
-    var priceEl = document.getElementById("kaufen-kunst-price");
-    var active = document.querySelector(".kaufen-kunst-btn.is-active");
-    if (priceEl && active) {
-      var p = priceForCategory(active.getAttribute("data-value"));
-      priceEl.textContent = t(p.de, p.en);
-    }
+    if (window.__kaufenKunstRefreshPrice) window.__kaufenKunstRefreshPrice();
     document.querySelectorAll(".kaufen-kunst-btn").forEach(function (btn) {
       var entry = KUNST_CATEGORIES.find(function (cat) {
         return cat.id === btn.getAttribute("data-value");

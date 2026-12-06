@@ -216,121 +216,8 @@
       .toLowerCase();
   }
 
-  function formatEuroAmount(amount) {
-    return String(amount).replace(/\B(?=(\d{3})+(?!\d))/g, ".");
-  }
-
-  function formatInquiryPrice(price) {
-    if (price.fixed) return formatEuroAmount(price.value) + " €";
-    return formatEuroAmount(price.min) + " - " + formatEuroAmount(price.max) + " €";
-  }
-
-  const INQUIRY_PRICE_RULES = [
-    {
-      match: function (sectionLabel, medium, sectionTitle) {
-        return /obst in aquarell/.test(sectionLabel);
-      },
-      price: { min: 250, max: 1400 },
-    },
-    {
-      match: function (sectionLabel) {
-        return /skizzenbuch|skribbel/.test(sectionLabel);
-      },
-      price: { min: 300, max: 900 },
-    },
-    {
-      match: function (sectionLabel, medium, sectionTitle) {
-        return /kreide acryl radierung/.test(sectionLabel) || /kreide acryl radierung/.test(sectionTitle);
-      },
-      price: { min: 300, max: 500 },
-    },
-    {
-      match: function (sectionLabel) {
-        return /naives malen/.test(sectionLabel);
-      },
-      price: { value: 150, fixed: true },
-    },
-    {
-      match: function (sectionLabel) {
-        return /grafikdruck/.test(sectionLabel);
-      },
-      price: { value: 1600, fixed: true },
-    },
-    {
-      match: function (sectionLabel, medium) {
-        return /collagen/.test(sectionLabel) || /collage/.test(medium);
-      },
-      price: { value: 900, fixed: true },
-    },
-    {
-      match: function (sectionLabel, medium) {
-        return (
-          sectionLabel === "tuschezeichnung" ||
-          sectionLabel === "tuschestrichzeichnungen" ||
-          (/tuschezeichnung/.test(medium) && !/skizze/.test(medium))
-        );
-      },
-      price: { value: 550, fixed: true },
-    },
-    {
-      match: function (sectionLabel, medium) {
-        return /holzschnitt/.test(medium) || /holzschnitt/.test(sectionLabel);
-      },
-      price: { min: 780, max: 1300 },
-    },
-    {
-      match: function (sectionLabel, medium) {
-        return /aquarell/.test(medium) || /aquarell/.test(sectionLabel);
-      },
-      price: { min: 650, max: 2100 },
-    },
-    {
-      match: function (sectionLabel, medium) {
-        return /skizze|skizzen|buntstift/.test(medium) || /skizzen|buntstift/.test(sectionLabel);
-      },
-      price: { min: 300, max: 900 },
-    },
-    {
-      match: function (sectionLabel, medium) {
-        return /radierung|grafik/.test(medium) || /radierung/.test(sectionLabel);
-      },
-      price: { min: 350, max: 590 },
-    },
-    {
-      match: function (sectionLabel, medium) {
-        return /acryl/.test(medium) || /acryl/.test(sectionLabel);
-      },
-      price: { min: 2500, max: 3500 },
-    },
-    {
-      match: function (sectionLabel, medium) {
-        return /ölkreide|kreidezeichnung/.test(medium) || /ölkreide/.test(sectionLabel);
-      },
-      price: { min: 800, max: 1200 },
-    },
-    {
-      match: function (medium) {
-        return /ölmalerei|ölgemälde|olgem/.test(medium);
-      },
-      price: { min: 2000, max: 5000 },
-    },
-    {
-      match: function (medium) {
-        return /keramik/.test(medium);
-      },
-      price: { min: 500, max: 800 },
-    },
-  ];
-
   function inquiryPriceForWork(work, section) {
-    const sectionLabel = normInquiryText(section && section.sectionLabel);
-    const sectionTitle = normInquiryText(section && section.title);
-    const medium = normInquiryText(work && work.medium);
-    for (let i = 0; i < INQUIRY_PRICE_RULES.length; i++) {
-      const rule = INQUIRY_PRICE_RULES[i];
-      if (rule.match(sectionLabel, medium, sectionTitle)) return rule.price;
-    }
-    return null;
+    return window.WGA_PRICES ? window.WGA_PRICES.forWork(work, section) : null;
   }
 
   function inquiryMessage(work) {
@@ -342,12 +229,12 @@
         ? "Inquiry to the Grope family. Shipped framed. Price on request."
         : "Anfrage an Familie Grope. Gerahmt versendet. Preis auf Anfrage.";
     }
-    const priceStr = formatInquiryPrice(price);
+    const priceStr = window.WGA_PRICES.format(price, lang);
     if (lang === "en") {
-      const pricePart = price.fixed ? "Price " + priceStr : "Price between " + priceStr;
+      const pricePart = price.value ? "Price " + priceStr : "Price between " + priceStr;
       return "Inquiry to the Grope family. Shipped framed. " + pricePart + ".";
     }
-    const pricePart = price.fixed ? "Preis " + priceStr : "Preis zwischen " + priceStr;
+    const pricePart = price.value ? "Preis " + priceStr : "Preis zwischen " + priceStr;
     return "Anfrage an Familie Grope. Gerahmt versendet. " + pricePart + ".";
   }
 
