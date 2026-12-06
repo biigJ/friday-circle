@@ -204,7 +204,8 @@
           "berlinStatus": "unavailable",
           "images": [
             "assets/wolfgang-grope/02 Knalliges Acryl 1970/WG-Ölmalerei-1960-07.jpg"
-          ]
+          ],
+          "availability": "in_use"
         },
         {
           "id": "wg-02-002",
@@ -231,7 +232,8 @@
           "berlinStatus": "unavailable",
           "images": [
             "assets/wolfgang-grope/02 Knalliges Acryl 1970/WG-Ölmalerei-1960-09.jpg"
-          ]
+          ],
+          "availability": "in_use"
         },
         {
           "id": "wg-02-004",
@@ -258,7 +260,8 @@
           "berlinStatus": "unavailable",
           "images": [
             "assets/wolfgang-grope/02 Knalliges Acryl 1970/WG-Ölmalerei-1960-11.jpg"
-          ]
+          ],
+          "availability": "in_use"
         }
       ]
     },
@@ -602,7 +605,8 @@
           "berlinStatus": "unavailable",
           "images": [
             "assets/wolfgang-grope/03 früher Radierungen 1972-1974/WG-Grafik-1972-1974-27.jpg"
-          ]
+          ],
+          "availability": "in_use"
         },
         {
           "id": "wg-03-025",
@@ -988,7 +992,8 @@
           "berlinStatus": "unavailable",
           "images": [
             "assets/wolfgang-grope/04 Holzschnitte 1973-1974 /WG-Holzschnitt-1973 Blaue Masken.jpg"
-          ]
+          ],
+          "availability": "in_use"
         },
         {
           "id": "wg-04-002",
@@ -1254,7 +1259,8 @@
           "berlinStatus": "unavailable",
           "images": [
             "assets/wolfgang-grope/06 Mehr Radierungen 1975-1979/WG-Grafik-1975-07.jpg"
-          ]
+          ],
+          "availability": "in_use"
         },
         {
           "id": "wg-06-008",
@@ -1687,7 +1693,8 @@
           "berlinStatus": "unavailable",
           "images": [
             "assets/wolfgang-grope/06 Mehr Radierungen 1975-1979/WG-Grafik-1975-1979-42.jpg"
-          ]
+          ],
+          "availability": "in_use"
         },
         {
           "id": "wg-06-039",
@@ -2055,11 +2062,11 @@
           "medium": "Skizze",
           "dimensions": "—",
           "body": "",
-          "berlinStatus": "available",
+          "berlinStatus": "unavailable",
           "images": [
             "assets/wolfgang-grope/07 Neue Familie 1976-1979 (Skizzen)/WG-Buntstiftskizze-1976-07.jpg"
           ],
-          "availability": "available"
+          "availability": "in_use"
         },
         {
           "id": "wg-07-013",
@@ -3204,11 +3211,11 @@
           "medium": "Aquarell",
           "dimensions": "—",
           "body": "",
-          "berlinStatus": "available",
+          "berlinStatus": "unavailable",
           "images": [
             "assets/wolfgang-grope/09 90'er Jahre 1990-1995 (Aquarellbilder)/WG-Aquarell-1990-60.jpg"
           ],
-          "availability": "available"
+          "availability": "in_use"
         },
         {
           "id": "wg-09-007",
@@ -3449,7 +3456,8 @@
           "berlinStatus": "unavailable",
           "images": [
             "assets/wolfgang-grope/09 90'er jahre 1992 (Acrylbilder im Großformat)/WG-Acryl-1976-1991-50.jpg"
-          ]
+          ],
+          "availability": "in_use"
         },
         {
           "id": "wg-09-127",
@@ -3462,7 +3470,8 @@
           "berlinStatus": "unavailable",
           "images": [
             "assets/wolfgang-grope/09 90'er jahre 1992 (Acrylbilder im Großformat)/WG-Acryl-1976-1991-51.jpg"
-          ]
+          ],
+          "availability": "in_use"
         },
         {
           "id": "wg-09-128",
@@ -3475,7 +3484,8 @@
           "berlinStatus": "unavailable",
           "images": [
             "assets/wolfgang-grope/09 90'er jahre 1992 (Acrylbilder im Großformat)/WG-Mischtechnik-1990-52.jpg"
-          ]
+          ],
+          "availability": "in_use"
         }
       ]
     },
@@ -3643,11 +3653,11 @@
           "medium": "Skizze",
           "dimensions": "—",
           "body": "",
-          "berlinStatus": "available",
+          "berlinStatus": "unavailable",
           "images": [
             "assets/wolfgang-grope/09 90'er Jahre 1992 (Tuschestrichzeichnungen)/WG-Skizze-1991-1995-09.jpg"
           ],
-          "availability": "available"
+          "availability": "in_use"
         },
         {
           "id": "wg-09-041",
@@ -4112,7 +4122,8 @@
           "berlinStatus": "unavailable",
           "images": [
             "assets/wolfgang-grope/09 90'er Jahre 1993 (Spontanes Objekt)/WG-Skizze-1991-1995-91.jpg"
-          ]
+          ],
+          "availability": "in_use"
         }
       ]
     },
@@ -4269,7 +4280,8 @@
           "berlinStatus": "unavailable",
           "images": [
             "assets/wolfgang-grope/09 90'er Jahre 1995 (Ölkreide)/WG-Acryl-1985-13.jpg"
-          ]
+          ],
+          "availability": "in_use"
         },
         {
           "id": "wg-09-083",
@@ -4938,7 +4950,8 @@
           "berlinStatus": "unavailable",
           "images": [
             "assets/wolfgang-grope/10 2000'er Jahre 1999-2002 (Ölmalerei)/WG-Ölgemälde-2002.jpg"
-          ]
+          ],
+          "availability": "in_use"
         },
         {
           "id": "wg-10-004",
@@ -4962,11 +4975,11 @@
           "medium": "Ölmalerei",
           "dimensions": "—",
           "body": "",
-          "berlinStatus": "available",
+          "berlinStatus": "unavailable",
           "images": [
             "assets/wolfgang-grope/10 2000'er Jahre 1999-2002 (Ölmalerei)/WG-Ölmalerei-1999-03.jpg"
           ],
-          "availability": "available"
+          "availability": "in_use"
         },
         {
           "id": "wg-10-006",
@@ -5007,7 +5020,8 @@
           "berlinStatus": "unavailable",
           "images": [
             "assets/wolfgang-grope/10 2000'er Jahre 1999-2002 (Ölmalerei)/WG-Ölmalerei-2000-06.jpg"
-          ]
+          ],
+          "availability": "in_use"
         }
       ]
     },
