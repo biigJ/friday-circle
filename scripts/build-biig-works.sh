@@ -198,6 +198,10 @@ for BIIG_HTML in "$BIIG_OUT/index.html" "$BIIG_OUT"/*/index.html; do
     "$BIIG_HTML"
 done
 
+# Private Finanzen App (Login via Supabase, RLS nur fuer Joscha). Nach dem Link-Fix-Loop kopiert, damit nichts injiziert wird.
+mkdir -p "$BIIG_OUT/f-mw02y6plkisa"
+cp "$ROOT/apps/finanzen/index.html" "$BIIG_OUT/f-mw02y6plkisa/index.html"
+
 cat > "$BIIG_OUT/README.md" <<'EOF'
 # biig.works
 
