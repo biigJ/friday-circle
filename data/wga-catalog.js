@@ -136,7 +136,8 @@ window.__WGA_CATALOG__={
           "berlinStatus": "available",
           "images": [
             "assets/wolfgang-grope/01 28 Jahre alt, Aquarell - 1960/WG-Aquarell-1960-02.jpg"
-          ]
+          ],
+          "availability": "available"
         },
         {
           "id": "wg-01-002",
@@ -149,7 +150,8 @@ window.__WGA_CATALOG__={
           "berlinStatus": "available",
           "images": [
             "assets/wolfgang-grope/01 28 Jahre alt, Aquarell - 1960/WG-Aquarell-1960-03.jpg"
-          ]
+          ],
+          "availability": "available"
         },
         {
           "id": "wg-01-003",
@@ -162,7 +164,8 @@ window.__WGA_CATALOG__={
           "berlinStatus": "available",
           "images": [
             "assets/wolfgang-grope/01 28 Jahre alt, Aquarell - 1960/WG-Aquarell-1960-04.jpg"
-          ]
+          ],
+          "availability": "available"
         },
         {
           "id": "wg-01-005",
@@ -175,7 +178,11 @@ window.__WGA_CATALOG__={
           "berlinStatus": "available",
           "images": [
             "assets/wolfgang-grope/01 28 Jahre alt, Aquarell - 1960/WG-Aquarell-1960-06.jpg"
-          ]
+          ],
+          "price": {
+            "value": 800
+          },
+          "availability": "available"
         }
       ]
     },
@@ -210,7 +217,8 @@ window.__WGA_CATALOG__={
           "berlinStatus": "available",
           "images": [
             "assets/wolfgang-grope/02 Knalliges Acryl 1970/WG-Ölmalerei-1960-08.jpg"
-          ]
+          ],
+          "availability": "available"
         },
         {
           "id": "wg-02-003",
@@ -236,7 +244,8 @@ window.__WGA_CATALOG__={
           "berlinStatus": "available",
           "images": [
             "assets/wolfgang-grope/02 Knalliges Acryl 1970/WG-Ölmalerei-1960-10.jpg"
-          ]
+          ],
+          "availability": "available"
         },
         {
           "id": "wg-02-005",
@@ -271,7 +280,8 @@ window.__WGA_CATALOG__={
           "berlinStatus": "available",
           "images": [
             "assets/wolfgang-grope/03 früher Radierungen 1972-1974/WG-Grafik-1972-1974-01.jpg"
-          ]
+          ],
+          "availability": "available"
         },
         {
           "id": "wg-03-002",
@@ -284,7 +294,8 @@ window.__WGA_CATALOG__={
           "berlinStatus": "available",
           "images": [
             "assets/wolfgang-grope/03 früher Radierungen 1972-1974/WG-Grafik-1972-1974-02.jpg"
-          ]
+          ],
+          "availability": "available"
         },
         {
           "id": "wg-03-003",
@@ -297,7 +308,8 @@ window.__WGA_CATALOG__={
           "berlinStatus": "available",
           "images": [
             "assets/wolfgang-grope/03 früher Radierungen 1972-1974/WG-Grafik-1972-1974-03.jpg"
-          ]
+          ],
+          "availability": "available"
         },
         {
           "id": "wg-03-004",
@@ -310,7 +322,8 @@ window.__WGA_CATALOG__={
           "berlinStatus": "available",
           "images": [
             "assets/wolfgang-grope/03 früher Radierungen 1972-1974/WG-Grafik-1972-1974-04.jpg"
-          ]
+          ],
+          "availability": "available"
         },
         {
           "id": "wg-03-005",
@@ -323,7 +336,8 @@ window.__WGA_CATALOG__={
           "berlinStatus": "available",
           "images": [
             "assets/wolfgang-grope/03 früher Radierungen 1972-1974/WG-Grafik-1972-1974-05.jpg"
-          ]
+          ],
+          "availability": "available"
         },
         {
           "id": "wg-03-006",
@@ -336,7 +350,8 @@ window.__WGA_CATALOG__={
           "berlinStatus": "available",
           "images": [
             "assets/wolfgang-grope/03 früher Radierungen 1972-1974/WG-Grafik-1972-1974-06.jpg"
-          ]
+          ],
+          "availability": "available"
         },
         {
           "id": "wg-03-007",
@@ -349,7 +364,8 @@ window.__WGA_CATALOG__={
           "berlinStatus": "available",
           "images": [
             "assets/wolfgang-grope/03 früher Radierungen 1972-1974/WG-Grafik-1972-1974-07.jpg"
-          ]
+          ],
+          "availability": "available"
         },
         {
           "id": "wg-03-008",
@@ -362,7 +378,8 @@ window.__WGA_CATALOG__={
           "berlinStatus": "available",
           "images": [
             "assets/wolfgang-grope/03 früher Radierungen 1972-1974/WG-Grafik-1972-1974-08.jpg"
-          ]
+          ],
+          "availability": "available"
         },
         {
           "id": "wg-03-009",
@@ -375,7 +392,8 @@ window.__WGA_CATALOG__={
           "berlinStatus": "available",
           "images": [
             "assets/wolfgang-grope/03 früher Radierungen 1972-1974/WG-Grafik-1972-1974-09.jpg"
-          ]
+          ],
+          "availability": "available"
         },
         {
           "id": "wg-03-010",
@@ -388,7 +406,8 @@ window.__WGA_CATALOG__={
           "berlinStatus": "available",
           "images": [
             "assets/wolfgang-grope/03 früher Radierungen 1972-1974/WG-Grafik-1972-1974-10.jpg"
-          ]
+          ],
+          "availability": "available"
         },
         {
           "id": "wg-03-011",
@@ -401,7 +420,8 @@ window.__WGA_CATALOG__={
           "berlinStatus": "available",
           "images": [
             "assets/wolfgang-grope/03 früher Radierungen 1972-1974/WG-Grafik-1972-1974-12.jpg"
-          ]
+          ],
+          "availability": "available"
         },
         {
           "id": "wg-03-012",
@@ -414,7 +434,8 @@ window.__WGA_CATALOG__={
           "berlinStatus": "available",
           "images": [
             "assets/wolfgang-grope/03 früher Radierungen 1972-1974/WG-Grafik-1972-1974-13.jpg"
-          ]
+          ],
+          "availability": "available"
         },
         {
           "id": "wg-03-013",
@@ -427,7 +448,8 @@ window.__WGA_CATALOG__={
           "berlinStatus": "available",
           "images": [
             "assets/wolfgang-grope/03 früher Radierungen 1972-1974/WG-Grafik-1972-1974-16.jpg"
-          ]
+          ],
+          "availability": "available"
         },
         {
           "id": "wg-03-014",
@@ -440,7 +462,8 @@ window.__WGA_CATALOG__={
           "berlinStatus": "available",
           "images": [
             "assets/wolfgang-grope/03 früher Radierungen 1972-1974/WG-Grafik-1972-1974-17.jpg"
-          ]
+          ],
+          "availability": "available"
         },
         {
           "id": "wg-03-015",
@@ -453,7 +476,8 @@ window.__WGA_CATALOG__={
           "berlinStatus": "available",
           "images": [
             "assets/wolfgang-grope/03 früher Radierungen 1972-1974/WG-Grafik-1972-1974-18.jpg"
-          ]
+          ],
+          "availability": "available"
         },
         {
           "id": "wg-03-016",
@@ -466,7 +490,8 @@ window.__WGA_CATALOG__={
           "berlinStatus": "available",
           "images": [
             "assets/wolfgang-grope/03 früher Radierungen 1972-1974/WG-Grafik-1972-1974-19.jpg"
-          ]
+          ],
+          "availability": "available"
         },
         {
           "id": "wg-03-017",
@@ -479,7 +504,8 @@ window.__WGA_CATALOG__={
           "berlinStatus": "available",
           "images": [
             "assets/wolfgang-grope/03 früher Radierungen 1972-1974/WG-Grafik-1972-1974-20.jpg"
-          ]
+          ],
+          "availability": "available"
         },
         {
           "id": "wg-03-018",
@@ -492,7 +518,8 @@ window.__WGA_CATALOG__={
           "berlinStatus": "available",
           "images": [
             "assets/wolfgang-grope/03 früher Radierungen 1972-1974/WG-Grafik-1972-1974-21.jpg"
-          ]
+          ],
+          "availability": "available"
         },
         {
           "id": "wg-03-019",
@@ -505,7 +532,8 @@ window.__WGA_CATALOG__={
           "berlinStatus": "available",
           "images": [
             "assets/wolfgang-grope/03 früher Radierungen 1972-1974/WG-Grafik-1972-1974-22.jpg"
-          ]
+          ],
+          "availability": "available"
         },
         {
           "id": "wg-03-020",
@@ -518,7 +546,8 @@ window.__WGA_CATALOG__={
           "berlinStatus": "available",
           "images": [
             "assets/wolfgang-grope/03 früher Radierungen 1972-1974/WG-Grafik-1972-1974-23.jpg"
-          ]
+          ],
+          "availability": "available"
         },
         {
           "id": "wg-03-021",
@@ -531,7 +560,8 @@ window.__WGA_CATALOG__={
           "berlinStatus": "available",
           "images": [
             "assets/wolfgang-grope/03 früher Radierungen 1972-1974/WG-Grafik-1972-1974-24.jpg"
-          ]
+          ],
+          "availability": "available"
         },
         {
           "id": "wg-03-022",
@@ -544,7 +574,8 @@ window.__WGA_CATALOG__={
           "berlinStatus": "available",
           "images": [
             "assets/wolfgang-grope/03 früher Radierungen 1972-1974/WG-Grafik-1972-1974-25.jpg"
-          ]
+          ],
+          "availability": "available"
         },
         {
           "id": "wg-03-023",
@@ -557,7 +588,8 @@ window.__WGA_CATALOG__={
           "berlinStatus": "available",
           "images": [
             "assets/wolfgang-grope/03 früher Radierungen 1972-1974/WG-Grafik-1972-1974-26.jpg"
-          ]
+          ],
+          "availability": "available"
         },
         {
           "id": "wg-03-024",
@@ -583,7 +615,8 @@ window.__WGA_CATALOG__={
           "berlinStatus": "available",
           "images": [
             "assets/wolfgang-grope/03 früher Radierungen 1972-1974/WG-Grafik-1972-1974-28.jpg"
-          ]
+          ],
+          "availability": "available"
         },
         {
           "id": "wg-03-026",
@@ -596,7 +629,8 @@ window.__WGA_CATALOG__={
           "berlinStatus": "available",
           "images": [
             "assets/wolfgang-grope/03 früher Radierungen 1972-1974/WG-Grafik-1972-1974-29.jpg"
-          ]
+          ],
+          "availability": "available"
         },
         {
           "id": "wg-03-027",
@@ -609,7 +643,8 @@ window.__WGA_CATALOG__={
           "berlinStatus": "available",
           "images": [
             "assets/wolfgang-grope/03 früher Radierungen 1972-1974/WG-Grafik-1972-1974-30.jpg"
-          ]
+          ],
+          "availability": "available"
         },
         {
           "id": "wg-03-028",
@@ -622,7 +657,8 @@ window.__WGA_CATALOG__={
           "berlinStatus": "available",
           "images": [
             "assets/wolfgang-grope/03 früher Radierungen 1972-1974/WG-Grafik-1972-1974-31.jpg"
-          ]
+          ],
+          "availability": "available"
         },
         {
           "id": "wg-03-029",
@@ -635,7 +671,8 @@ window.__WGA_CATALOG__={
           "berlinStatus": "available",
           "images": [
             "assets/wolfgang-grope/03 früher Radierungen 1972-1974/WG-Grafik-1972-1974-32.jpg"
-          ]
+          ],
+          "availability": "available"
         },
         {
           "id": "wg-03-030",
@@ -648,7 +685,8 @@ window.__WGA_CATALOG__={
           "berlinStatus": "available",
           "images": [
             "assets/wolfgang-grope/03 früher Radierungen 1972-1974/WG-Grafik-1972-1974-33.jpg"
-          ]
+          ],
+          "availability": "available"
         },
         {
           "id": "wg-03-031",
@@ -661,7 +699,8 @@ window.__WGA_CATALOG__={
           "berlinStatus": "available",
           "images": [
             "assets/wolfgang-grope/03 früher Radierungen 1972-1974/WG-Grafik-1972-1974-34.jpg"
-          ]
+          ],
+          "availability": "available"
         },
         {
           "id": "wg-03-032",
@@ -674,7 +713,8 @@ window.__WGA_CATALOG__={
           "berlinStatus": "available",
           "images": [
             "assets/wolfgang-grope/03 früher Radierungen 1972-1974/WG-Grafik-1972-1974-35.jpg"
-          ]
+          ],
+          "availability": "available"
         },
         {
           "id": "wg-03-033",
@@ -687,7 +727,8 @@ window.__WGA_CATALOG__={
           "berlinStatus": "available",
           "images": [
             "assets/wolfgang-grope/03 früher Radierungen 1972-1974/WG-Grafik-1972-1974-36.jpg"
-          ]
+          ],
+          "availability": "available"
         },
         {
           "id": "wg-03-034",
@@ -700,7 +741,8 @@ window.__WGA_CATALOG__={
           "berlinStatus": "available",
           "images": [
             "assets/wolfgang-grope/03 früher Radierungen 1972-1974/WG-Grafik-1972-1974-37.jpg"
-          ]
+          ],
+          "availability": "available"
         },
         {
           "id": "wg-03-035",
@@ -713,7 +755,8 @@ window.__WGA_CATALOG__={
           "berlinStatus": "available",
           "images": [
             "assets/wolfgang-grope/03 früher Radierungen 1972-1974/WG-Grafik-1972-1974-38.jpg"
-          ]
+          ],
+          "availability": "available"
         },
         {
           "id": "wg-03-036",
@@ -726,7 +769,8 @@ window.__WGA_CATALOG__={
           "berlinStatus": "available",
           "images": [
             "assets/wolfgang-grope/03 früher Radierungen 1972-1974/WG-Grafik-1972-1974-39.jpg"
-          ]
+          ],
+          "availability": "available"
         },
         {
           "id": "wg-03-037",
@@ -739,7 +783,8 @@ window.__WGA_CATALOG__={
           "berlinStatus": "available",
           "images": [
             "assets/wolfgang-grope/03 früher Radierungen 1972-1974/WG-Grafik-1972-1974-40.jpg"
-          ]
+          ],
+          "availability": "available"
         },
         {
           "id": "wg-03-038",
@@ -752,7 +797,8 @@ window.__WGA_CATALOG__={
           "berlinStatus": "available",
           "images": [
             "assets/wolfgang-grope/03 früher Radierungen 1972-1974/WG-Grafik-1972-1974-41.jpg"
-          ]
+          ],
+          "availability": "available"
         },
         {
           "id": "wg-03-039",
@@ -765,7 +811,8 @@ window.__WGA_CATALOG__={
           "berlinStatus": "available",
           "images": [
             "assets/wolfgang-grope/03 früher Radierungen 1972-1974/WG-Grafik-1972-1974-42.jpg"
-          ]
+          ],
+          "availability": "available"
         },
         {
           "id": "wg-03-040",
@@ -778,7 +825,8 @@ window.__WGA_CATALOG__={
           "berlinStatus": "available",
           "images": [
             "assets/wolfgang-grope/03 früher Radierungen 1972-1974/WG-Grafik-1972-1974-43.jpg"
-          ]
+          ],
+          "availability": "available"
         },
         {
           "id": "wg-03-041",
@@ -791,7 +839,8 @@ window.__WGA_CATALOG__={
           "berlinStatus": "available",
           "images": [
             "assets/wolfgang-grope/03 früher Radierungen 1972-1974/WG-Grafik-1972-1974-44.jpg"
-          ]
+          ],
+          "availability": "available"
         },
         {
           "id": "wg-03-042",
@@ -804,7 +853,8 @@ window.__WGA_CATALOG__={
           "berlinStatus": "available",
           "images": [
             "assets/wolfgang-grope/03 früher Radierungen 1972-1974/WG-Grafik-1972-1974-45.jpg"
-          ]
+          ],
+          "availability": "available"
         },
         {
           "id": "wg-03-043",
@@ -817,7 +867,8 @@ window.__WGA_CATALOG__={
           "berlinStatus": "available",
           "images": [
             "assets/wolfgang-grope/03 früher Radierungen 1972-1974/WG-Grafik-1972-1974-46.jpg"
-          ]
+          ],
+          "availability": "available"
         },
         {
           "id": "wg-03-044",
@@ -830,7 +881,8 @@ window.__WGA_CATALOG__={
           "berlinStatus": "available",
           "images": [
             "assets/wolfgang-grope/03 früher Radierungen 1972-1974/WG-Grafik-1972-1974-47.jpg"
-          ]
+          ],
+          "availability": "available"
         },
         {
           "id": "wg-03-045",
@@ -843,7 +895,8 @@ window.__WGA_CATALOG__={
           "berlinStatus": "available",
           "images": [
             "assets/wolfgang-grope/03 früher Radierungen 1972-1974/WG-Grafik-1972-1974-48.jpg"
-          ]
+          ],
+          "availability": "available"
         },
         {
           "id": "wg-03-046",
@@ -856,7 +909,8 @@ window.__WGA_CATALOG__={
           "berlinStatus": "available",
           "images": [
             "assets/wolfgang-grope/03 früher Radierungen 1972-1974/WG-Grafik-1972-1974-49.jpg"
-          ]
+          ],
+          "availability": "available"
         },
         {
           "id": "wg-03-047",
@@ -869,7 +923,8 @@ window.__WGA_CATALOG__={
           "berlinStatus": "available",
           "images": [
             "assets/wolfgang-grope/03 früher Radierungen 1972-1974/WG-Grafik-1972-1974-50.jpg"
-          ]
+          ],
+          "availability": "available"
         },
         {
           "id": "wg-03-048",
@@ -882,7 +937,8 @@ window.__WGA_CATALOG__={
           "berlinStatus": "available",
           "images": [
             "assets/wolfgang-grope/03 früher Radierungen 1972-1974/WG-Grafik-1972-1974-51.jpg"
-          ]
+          ],
+          "availability": "available"
         },
         {
           "id": "wg-03-049",
@@ -895,7 +951,8 @@ window.__WGA_CATALOG__={
           "berlinStatus": "available",
           "images": [
             "assets/wolfgang-grope/03 früher Radierungen 1972-1974/WG-Grafik-1972-1974-59.jpg"
-          ]
+          ],
+          "availability": "available"
         },
         {
           "id": "wg-03-050",
@@ -908,7 +965,8 @@ window.__WGA_CATALOG__={
           "berlinStatus": "available",
           "images": [
             "assets/wolfgang-grope/03 früher Radierungen 1972-1974/WG-Grafik-1972-1974-60.jpg"
-          ]
+          ],
+          "availability": "available"
         }
       ]
     },
@@ -943,7 +1001,8 @@ window.__WGA_CATALOG__={
           "berlinStatus": "available",
           "images": [
             "assets/wolfgang-grope/04 Holzschnitte 1973-1974 /WG-Holzschnitt-1973 Rote Masken.jpg"
-          ]
+          ],
+          "availability": "available"
         },
         {
           "id": "wg-04-003",
@@ -956,7 +1015,8 @@ window.__WGA_CATALOG__={
           "berlinStatus": "available",
           "images": [
             "assets/wolfgang-grope/04 Holzschnitte 1973-1974 /WG-Holzschnitt-1974 Farn 01.jpg"
-          ]
+          ],
+          "availability": "available"
         },
         {
           "id": "wg-04-004",
@@ -969,7 +1029,8 @@ window.__WGA_CATALOG__={
           "berlinStatus": "available",
           "images": [
             "assets/wolfgang-grope/04 Holzschnitte 1973-1974 /WG-Holzschnitt-1974 Farn 02.jpg"
-          ]
+          ],
+          "availability": "available"
         },
         {
           "id": "wg-04-005",
@@ -982,7 +1043,8 @@ window.__WGA_CATALOG__={
           "berlinStatus": "available",
           "images": [
             "assets/wolfgang-grope/04 Holzschnitte 1973-1974 /WG-Holzschnitt-1974 Farn 03.jpg"
-          ]
+          ],
+          "availability": "available"
         },
         {
           "id": "wg-04-006",
@@ -995,7 +1057,8 @@ window.__WGA_CATALOG__={
           "berlinStatus": "available",
           "images": [
             "assets/wolfgang-grope/04 Holzschnitte 1973-1974 /WG-Holzschnitt-1974 Farn 04.jpg"
-          ]
+          ],
+          "availability": "available"
         },
         {
           "id": "wg-04-007",
@@ -1008,7 +1071,8 @@ window.__WGA_CATALOG__={
           "berlinStatus": "available",
           "images": [
             "assets/wolfgang-grope/04 Holzschnitte 1973-1974 /WG-Holzschnitt-1974 Menschen 01.jpg"
-          ]
+          ],
+          "availability": "available"
         },
         {
           "id": "wg-04-008",
@@ -1021,7 +1085,8 @@ window.__WGA_CATALOG__={
           "berlinStatus": "available",
           "images": [
             "assets/wolfgang-grope/04 Holzschnitte 1973-1974 /WG-Holzschnitt-1974 Menschen 02.jpg"
-          ]
+          ],
+          "availability": "available"
         },
         {
           "id": "wg-04-009",
@@ -1034,7 +1099,8 @@ window.__WGA_CATALOG__={
           "berlinStatus": "available",
           "images": [
             "assets/wolfgang-grope/04 Holzschnitte 1973-1974 /WG-Holzschnitt-1974 Menschen 03.jpg"
-          ]
+          ],
+          "availability": "available"
         }
       ]
     },
@@ -1104,7 +1170,8 @@ window.__WGA_CATALOG__={
           "berlinStatus": "available",
           "images": [
             "assets/wolfgang-grope/06 Mehr Radierungen 1975-1979/WG-Grafik-1975-01.jpg"
-          ]
+          ],
+          "availability": "available"
         },
         {
           "id": "wg-06-002",
@@ -1117,7 +1184,8 @@ window.__WGA_CATALOG__={
           "berlinStatus": "available",
           "images": [
             "assets/wolfgang-grope/06 Mehr Radierungen 1975-1979/WG-Grafik-1975-02.jpg"
-          ]
+          ],
+          "availability": "available"
         },
         {
           "id": "wg-06-003",
@@ -1130,7 +1198,8 @@ window.__WGA_CATALOG__={
           "berlinStatus": "available",
           "images": [
             "assets/wolfgang-grope/06 Mehr Radierungen 1975-1979/WG-Grafik-1975-03.jpg"
-          ]
+          ],
+          "availability": "available"
         },
         {
           "id": "wg-06-004",
@@ -1143,7 +1212,8 @@ window.__WGA_CATALOG__={
           "berlinStatus": "available",
           "images": [
             "assets/wolfgang-grope/06 Mehr Radierungen 1975-1979/WG-Grafik-1975-04.jpg"
-          ]
+          ],
+          "availability": "available"
         },
         {
           "id": "wg-06-005",
@@ -1156,7 +1226,8 @@ window.__WGA_CATALOG__={
           "berlinStatus": "available",
           "images": [
             "assets/wolfgang-grope/06 Mehr Radierungen 1975-1979/WG-Grafik-1975-05.jpg"
-          ]
+          ],
+          "availability": "available"
         },
         {
           "id": "wg-06-006",
@@ -1169,7 +1240,8 @@ window.__WGA_CATALOG__={
           "berlinStatus": "available",
           "images": [
             "assets/wolfgang-grope/06 Mehr Radierungen 1975-1979/WG-Grafik-1975-06.jpg"
-          ]
+          ],
+          "availability": "available"
         },
         {
           "id": "wg-06-007",
@@ -1195,7 +1267,8 @@ window.__WGA_CATALOG__={
           "berlinStatus": "available",
           "images": [
             "assets/wolfgang-grope/06 Mehr Radierungen 1975-1979/WG-Grafik-1975-08.jpg"
-          ]
+          ],
+          "availability": "available"
         },
         {
           "id": "wg-06-009",
@@ -1208,7 +1281,8 @@ window.__WGA_CATALOG__={
           "berlinStatus": "available",
           "images": [
             "assets/wolfgang-grope/06 Mehr Radierungen 1975-1979/WG-Grafik-1975-09.jpg"
-          ]
+          ],
+          "availability": "available"
         },
         {
           "id": "wg-06-010",
@@ -1221,7 +1295,8 @@ window.__WGA_CATALOG__={
           "berlinStatus": "available",
           "images": [
             "assets/wolfgang-grope/06 Mehr Radierungen 1975-1979/WG-Grafik-1975-10.jpg"
-          ]
+          ],
+          "availability": "available"
         },
         {
           "id": "wg-06-011",
@@ -1234,7 +1309,8 @@ window.__WGA_CATALOG__={
           "berlinStatus": "available",
           "images": [
             "assets/wolfgang-grope/06 Mehr Radierungen 1975-1979/WG-Grafik-1975-11.jpg"
-          ]
+          ],
+          "availability": "available"
         },
         {
           "id": "wg-06-012",
@@ -1247,7 +1323,8 @@ window.__WGA_CATALOG__={
           "berlinStatus": "available",
           "images": [
             "assets/wolfgang-grope/06 Mehr Radierungen 1975-1979/WG-Grafik-1975-12 Kopie.jpg"
-          ]
+          ],
+          "availability": "available"
         },
         {
           "id": "wg-06-013",
@@ -1260,20 +1337,22 @@ window.__WGA_CATALOG__={
           "berlinStatus": "available",
           "images": [
             "assets/wolfgang-grope/06 Mehr Radierungen 1975-1979/WG-Grafik-1975-12.jpg"
-          ]
+          ],
+          "availability": "available"
         },
         {
           "id": "wg-06-014",
           "catalogId": "WG-06-014",
           "title": "Radierung",
-          "year": "1975",
+          "year": "1976",
           "medium": "Radierung",
           "dimensions": "—",
           "body": "",
-          "berlinStatus": "available",
+          "berlinStatus": "unavailable",
           "images": [
             "assets/wolfgang-grope/06 Mehr Radierungen 1975-1979/WG-Grafik-1975-1979-14.jpg"
-          ]
+          ],
+          "availability": "in_use"
         },
         {
           "id": "wg-06-015",
@@ -1286,7 +1365,8 @@ window.__WGA_CATALOG__={
           "berlinStatus": "available",
           "images": [
             "assets/wolfgang-grope/06 Mehr Radierungen 1975-1979/WG-Grafik-1975-1979-15.jpg"
-          ]
+          ],
+          "availability": "available"
         },
         {
           "id": "wg-06-016",
@@ -1299,7 +1379,8 @@ window.__WGA_CATALOG__={
           "berlinStatus": "available",
           "images": [
             "assets/wolfgang-grope/06 Mehr Radierungen 1975-1979/WG-Grafik-1975-1979-16.jpg"
-          ]
+          ],
+          "availability": "available"
         },
         {
           "id": "wg-06-017",
@@ -1312,7 +1393,8 @@ window.__WGA_CATALOG__={
           "berlinStatus": "available",
           "images": [
             "assets/wolfgang-grope/06 Mehr Radierungen 1975-1979/WG-Grafik-1975-1979-17.jpg"
-          ]
+          ],
+          "availability": "available"
         },
         {
           "id": "wg-06-018",
@@ -1325,7 +1407,8 @@ window.__WGA_CATALOG__={
           "berlinStatus": "available",
           "images": [
             "assets/wolfgang-grope/06 Mehr Radierungen 1975-1979/WG-Grafik-1975-1979-18.jpg"
-          ]
+          ],
+          "availability": "available"
         },
         {
           "id": "wg-06-019",
@@ -1338,7 +1421,8 @@ window.__WGA_CATALOG__={
           "berlinStatus": "available",
           "images": [
             "assets/wolfgang-grope/06 Mehr Radierungen 1975-1979/WG-Grafik-1975-1979-19.jpg"
-          ]
+          ],
+          "availability": "available"
         },
         {
           "id": "wg-06-020",
@@ -1351,7 +1435,8 @@ window.__WGA_CATALOG__={
           "berlinStatus": "available",
           "images": [
             "assets/wolfgang-grope/06 Mehr Radierungen 1975-1979/WG-Grafik-1975-1979-20.jpg"
-          ]
+          ],
+          "availability": "available"
         },
         {
           "id": "wg-06-021",
@@ -1364,7 +1449,8 @@ window.__WGA_CATALOG__={
           "berlinStatus": "available",
           "images": [
             "assets/wolfgang-grope/06 Mehr Radierungen 1975-1979/WG-Grafik-1975-1979-21.jpg"
-          ]
+          ],
+          "availability": "available"
         },
         {
           "id": "wg-06-022",
@@ -1377,7 +1463,8 @@ window.__WGA_CATALOG__={
           "berlinStatus": "available",
           "images": [
             "assets/wolfgang-grope/06 Mehr Radierungen 1975-1979/WG-Grafik-1975-1979-22.jpg"
-          ]
+          ],
+          "availability": "available"
         },
         {
           "id": "wg-06-023",
@@ -1390,7 +1477,8 @@ window.__WGA_CATALOG__={
           "berlinStatus": "available",
           "images": [
             "assets/wolfgang-grope/06 Mehr Radierungen 1975-1979/WG-Grafik-1975-1979-23.jpg"
-          ]
+          ],
+          "availability": "available"
         },
         {
           "id": "wg-06-024",
@@ -1403,7 +1491,8 @@ window.__WGA_CATALOG__={
           "berlinStatus": "available",
           "images": [
             "assets/wolfgang-grope/06 Mehr Radierungen 1975-1979/WG-Grafik-1975-1979-24.jpg"
-          ]
+          ],
+          "availability": "available"
         },
         {
           "id": "wg-06-025",
@@ -1416,7 +1505,8 @@ window.__WGA_CATALOG__={
           "berlinStatus": "available",
           "images": [
             "assets/wolfgang-grope/06 Mehr Radierungen 1975-1979/WG-Grafik-1975-1979-25.jpg"
-          ]
+          ],
+          "availability": "available"
         },
         {
           "id": "wg-06-026",
@@ -1429,7 +1519,8 @@ window.__WGA_CATALOG__={
           "berlinStatus": "available",
           "images": [
             "assets/wolfgang-grope/06 Mehr Radierungen 1975-1979/WG-Grafik-1975-1979-26.jpg"
-          ]
+          ],
+          "availability": "available"
         },
         {
           "id": "wg-06-027",
@@ -1442,7 +1533,8 @@ window.__WGA_CATALOG__={
           "berlinStatus": "available",
           "images": [
             "assets/wolfgang-grope/06 Mehr Radierungen 1975-1979/WG-Grafik-1975-1979-27.jpg"
-          ]
+          ],
+          "availability": "available"
         },
         {
           "id": "wg-06-028",
@@ -1455,7 +1547,8 @@ window.__WGA_CATALOG__={
           "berlinStatus": "available",
           "images": [
             "assets/wolfgang-grope/06 Mehr Radierungen 1975-1979/WG-Grafik-1975-1979-28.jpg"
-          ]
+          ],
+          "availability": "available"
         },
         {
           "id": "wg-06-029",
@@ -1468,7 +1561,8 @@ window.__WGA_CATALOG__={
           "berlinStatus": "available",
           "images": [
             "assets/wolfgang-grope/06 Mehr Radierungen 1975-1979/WG-Grafik-1975-1979-33.jpg"
-          ]
+          ],
+          "availability": "available"
         },
         {
           "id": "wg-06-030",
@@ -1481,7 +1575,8 @@ window.__WGA_CATALOG__={
           "berlinStatus": "available",
           "images": [
             "assets/wolfgang-grope/06 Mehr Radierungen 1975-1979/WG-Grafik-1975-1979-34.jpg"
-          ]
+          ],
+          "availability": "available"
         },
         {
           "id": "wg-06-031",
@@ -1494,7 +1589,8 @@ window.__WGA_CATALOG__={
           "berlinStatus": "available",
           "images": [
             "assets/wolfgang-grope/06 Mehr Radierungen 1975-1979/WG-Grafik-1975-1979-35.jpg"
-          ]
+          ],
+          "availability": "available"
         },
         {
           "id": "wg-06-032",
@@ -1507,7 +1603,8 @@ window.__WGA_CATALOG__={
           "berlinStatus": "available",
           "images": [
             "assets/wolfgang-grope/06 Mehr Radierungen 1975-1979/WG-Grafik-1975-1979-36.jpg"
-          ]
+          ],
+          "availability": "available"
         },
         {
           "id": "wg-06-033",
@@ -1520,7 +1617,8 @@ window.__WGA_CATALOG__={
           "berlinStatus": "available",
           "images": [
             "assets/wolfgang-grope/06 Mehr Radierungen 1975-1979/WG-Grafik-1975-1979-37.jpg"
-          ]
+          ],
+          "availability": "available"
         },
         {
           "id": "wg-06-034",
@@ -1533,7 +1631,8 @@ window.__WGA_CATALOG__={
           "berlinStatus": "available",
           "images": [
             "assets/wolfgang-grope/06 Mehr Radierungen 1975-1979/WG-Grafik-1975-1979-38.jpg"
-          ]
+          ],
+          "availability": "available"
         },
         {
           "id": "wg-06-035",
@@ -1546,7 +1645,8 @@ window.__WGA_CATALOG__={
           "berlinStatus": "available",
           "images": [
             "assets/wolfgang-grope/06 Mehr Radierungen 1975-1979/WG-Grafik-1975-1979-39.jpg"
-          ]
+          ],
+          "availability": "available"
         },
         {
           "id": "wg-06-036",
@@ -1559,7 +1659,8 @@ window.__WGA_CATALOG__={
           "berlinStatus": "available",
           "images": [
             "assets/wolfgang-grope/06 Mehr Radierungen 1975-1979/WG-Grafik-1975-1979-40.jpg"
-          ]
+          ],
+          "availability": "available"
         },
         {
           "id": "wg-06-037",
@@ -1572,7 +1673,8 @@ window.__WGA_CATALOG__={
           "berlinStatus": "available",
           "images": [
             "assets/wolfgang-grope/06 Mehr Radierungen 1975-1979/WG-Grafik-1975-1979-41.jpg"
-          ]
+          ],
+          "availability": "available"
         },
         {
           "id": "wg-06-038",
@@ -1598,7 +1700,8 @@ window.__WGA_CATALOG__={
           "berlinStatus": "available",
           "images": [
             "assets/wolfgang-grope/06 Mehr Radierungen 1975-1979/WG-Grafik-1975-1979-43.jpg"
-          ]
+          ],
+          "availability": "available"
         },
         {
           "id": "wg-06-040",
@@ -1611,7 +1714,8 @@ window.__WGA_CATALOG__={
           "berlinStatus": "available",
           "images": [
             "assets/wolfgang-grope/06 Mehr Radierungen 1975-1979/WG-Grafik-1975-1979-44.jpg"
-          ]
+          ],
+          "availability": "available"
         },
         {
           "id": "wg-06-041",
@@ -1624,7 +1728,8 @@ window.__WGA_CATALOG__={
           "berlinStatus": "available",
           "images": [
             "assets/wolfgang-grope/06 Mehr Radierungen 1975-1979/WG-Grafik-1975-1979-45.jpg"
-          ]
+          ],
+          "availability": "available"
         },
         {
           "id": "wg-06-042",
@@ -1637,7 +1742,8 @@ window.__WGA_CATALOG__={
           "berlinStatus": "available",
           "images": [
             "assets/wolfgang-grope/06 Mehr Radierungen 1975-1979/WG-Grafik-1975-1979-46.jpg"
-          ]
+          ],
+          "availability": "available"
         },
         {
           "id": "wg-06-043",
@@ -1650,7 +1756,8 @@ window.__WGA_CATALOG__={
           "berlinStatus": "available",
           "images": [
             "assets/wolfgang-grope/06 Mehr Radierungen 1975-1979/WG-Grafik-1975-1979-47.jpg"
-          ]
+          ],
+          "availability": "available"
         },
         {
           "id": "wg-06-044",
@@ -1663,7 +1770,8 @@ window.__WGA_CATALOG__={
           "berlinStatus": "available",
           "images": [
             "assets/wolfgang-grope/06 Mehr Radierungen 1975-1979/WG-Grafik-1975-1979-48.jpg"
-          ]
+          ],
+          "availability": "available"
         },
         {
           "id": "wg-06-045",
@@ -1676,7 +1784,8 @@ window.__WGA_CATALOG__={
           "berlinStatus": "available",
           "images": [
             "assets/wolfgang-grope/06 Mehr Radierungen 1975-1979/WG-Grafik-1975-1979-49.jpg"
-          ]
+          ],
+          "availability": "available"
         },
         {
           "id": "wg-06-046",
@@ -1689,7 +1798,8 @@ window.__WGA_CATALOG__={
           "berlinStatus": "available",
           "images": [
             "assets/wolfgang-grope/06 Mehr Radierungen 1975-1979/WG-Grafik-1976-13.jpg"
-          ]
+          ],
+          "availability": "available"
         },
         {
           "id": "wg-06-047",
@@ -1702,7 +1812,8 @@ window.__WGA_CATALOG__={
           "berlinStatus": "available",
           "images": [
             "assets/wolfgang-grope/06 Mehr Radierungen 1975-1979/WG-Grafik-1979-31.jpg"
-          ]
+          ],
+          "availability": "available"
         },
         {
           "id": "wg-06-048",
@@ -1715,7 +1826,8 @@ window.__WGA_CATALOG__={
           "berlinStatus": "available",
           "images": [
             "assets/wolfgang-grope/06 Mehr Radierungen 1975-1979/WG-Radierung-1976-29.jpg"
-          ]
+          ],
+          "availability": "available"
         },
         {
           "id": "wg-06-049",
@@ -1728,7 +1840,8 @@ window.__WGA_CATALOG__={
           "berlinStatus": "available",
           "images": [
             "assets/wolfgang-grope/06 Mehr Radierungen 1975-1979/WG-Radierung-1976-30.jpg"
-          ]
+          ],
+          "availability": "available"
         },
         {
           "id": "wg-06-050",
@@ -1741,7 +1854,8 @@ window.__WGA_CATALOG__={
           "berlinStatus": "available",
           "images": [
             "assets/wolfgang-grope/06 Mehr Radierungen 1975-1979/WG-Radierung-1976-32.jpg"
-          ]
+          ],
+          "availability": "available"
         }
       ]
     },
@@ -1763,7 +1877,8 @@ window.__WGA_CATALOG__={
           "berlinStatus": "available",
           "images": [
             "assets/wolfgang-grope/07 1976 (Collagen)/WG-Collage-1976-06.jpg"
-          ]
+          ],
+          "availability": "available"
         },
         {
           "id": "wg-07-002",
@@ -1776,7 +1891,8 @@ window.__WGA_CATALOG__={
           "berlinStatus": "available",
           "images": [
             "assets/wolfgang-grope/07 1976 (Collagen)/WG-Collage-1976-09.jpg"
-          ]
+          ],
+          "availability": "available"
         }
       ]
     },
@@ -1798,7 +1914,8 @@ window.__WGA_CATALOG__={
           "berlinStatus": "available",
           "images": [
             "assets/wolfgang-grope/07 Neue Familie 1976 (Tuschezeichnung)/WG-Tuschezeichnung-1976-01.jpg"
-          ]
+          ],
+          "availability": "available"
         },
         {
           "id": "wg-07-004",
@@ -1811,7 +1928,8 @@ window.__WGA_CATALOG__={
           "berlinStatus": "available",
           "images": [
             "assets/wolfgang-grope/07 Neue Familie 1976 (Tuschezeichnung)/WG-Tuschezeichnung-1976-04.jpg"
-          ]
+          ],
+          "availability": "available"
         },
         {
           "id": "wg-07-005",
@@ -1824,7 +1942,8 @@ window.__WGA_CATALOG__={
           "berlinStatus": "available",
           "images": [
             "assets/wolfgang-grope/07 Neue Familie 1976 (Tuschezeichnung)/WG-Tuschezeichnung-1976-05.jpg"
-          ]
+          ],
+          "availability": "available"
         }
       ]
     },
@@ -1846,7 +1965,8 @@ window.__WGA_CATALOG__={
           "berlinStatus": "available",
           "images": [
             "assets/wolfgang-grope/07 Neue Familie 1976-1979 (Aquarell)/WG-Aquarell-1976-12.jpg"
-          ]
+          ],
+          "availability": "available"
         },
         {
           "id": "wg-07-007",
@@ -1859,7 +1979,8 @@ window.__WGA_CATALOG__={
           "berlinStatus": "available",
           "images": [
             "assets/wolfgang-grope/07 Neue Familie 1976-1979 (Aquarell)/WG-Aquarell-1976-14.jpg"
-          ]
+          ],
+          "availability": "available"
         },
         {
           "id": "wg-07-008",
@@ -1872,7 +1993,8 @@ window.__WGA_CATALOG__={
           "berlinStatus": "available",
           "images": [
             "assets/wolfgang-grope/07 Neue Familie 1976-1979 (Aquarell)/WG-Aquarell-1977-15.jpg"
-          ]
+          ],
+          "availability": "available"
         },
         {
           "id": "wg-07-009",
@@ -1885,7 +2007,8 @@ window.__WGA_CATALOG__={
           "berlinStatus": "available",
           "images": [
             "assets/wolfgang-grope/07 Neue Familie 1976-1979 (Aquarell)/WG-Aquarell-1977-16.jpg"
-          ]
+          ],
+          "availability": "available"
         },
         {
           "id": "wg-07-010",
@@ -1898,7 +2021,8 @@ window.__WGA_CATALOG__={
           "berlinStatus": "available",
           "images": [
             "assets/wolfgang-grope/07 Neue Familie 1976-1979 (Aquarell)/WG-Aquarell-1979-19.jpg"
-          ]
+          ],
+          "availability": "available"
         },
         {
           "id": "wg-07-011",
@@ -1911,7 +2035,8 @@ window.__WGA_CATALOG__={
           "berlinStatus": "available",
           "images": [
             "assets/wolfgang-grope/07 Neue Familie 1976-1979 (Aquarell)/WG-Aquarell-1979-20.jpg"
-          ]
+          ],
+          "availability": "available"
         }
       ]
     },
@@ -1933,7 +2058,8 @@ window.__WGA_CATALOG__={
           "berlinStatus": "available",
           "images": [
             "assets/wolfgang-grope/07 Neue Familie 1976-1979 (Skizzen)/WG-Buntstiftskizze-1976-07.jpg"
-          ]
+          ],
+          "availability": "available"
         },
         {
           "id": "wg-07-013",
@@ -1946,7 +2072,8 @@ window.__WGA_CATALOG__={
           "berlinStatus": "available",
           "images": [
             "assets/wolfgang-grope/07 Neue Familie 1976-1979 (Skizzen)/WG-Buntstiftskizze-1977-10.jpg"
-          ]
+          ],
+          "availability": "available"
         },
         {
           "id": "wg-07-014",
@@ -1959,7 +2086,8 @@ window.__WGA_CATALOG__={
           "berlinStatus": "available",
           "images": [
             "assets/wolfgang-grope/07 Neue Familie 1976-1979 (Skizzen)/WG-Buntstiftskizze-1979-08.jpg"
-          ]
+          ],
+          "availability": "available"
         },
         {
           "id": "wg-07-015",
@@ -1972,7 +2100,8 @@ window.__WGA_CATALOG__={
           "berlinStatus": "available",
           "images": [
             "assets/wolfgang-grope/07 Neue Familie 1976-1979 (Skizzen)/WG-Tuscheskizze-1979-18.jpg"
-          ]
+          ],
+          "availability": "available"
         }
       ]
     },
@@ -1994,7 +2123,8 @@ window.__WGA_CATALOG__={
           "berlinStatus": "available",
           "images": [
             "assets/wolfgang-grope/08 80'er Jahre 1980-1985 (Buntstiftzeichnungen)/WG-Bleistiftskizze-1985-41.jpg"
-          ]
+          ],
+          "availability": "available"
         },
         {
           "id": "wg-08-002",
@@ -2007,7 +2137,8 @@ window.__WGA_CATALOG__={
           "berlinStatus": "available",
           "images": [
             "assets/wolfgang-grope/08 80'er Jahre 1980-1985 (Buntstiftzeichnungen)/WG-Buntstiftskizze-1980-11.jpg"
-          ]
+          ],
+          "availability": "available"
         },
         {
           "id": "wg-08-003",
@@ -2020,7 +2151,8 @@ window.__WGA_CATALOG__={
           "berlinStatus": "available",
           "images": [
             "assets/wolfgang-grope/08 80'er Jahre 1980-1985 (Buntstiftzeichnungen)/WG-Buntstiftskizze-1980-22.jpg"
-          ]
+          ],
+          "availability": "available"
         },
         {
           "id": "wg-08-004",
@@ -2033,7 +2165,8 @@ window.__WGA_CATALOG__={
           "berlinStatus": "available",
           "images": [
             "assets/wolfgang-grope/08 80'er Jahre 1980-1985 (Buntstiftzeichnungen)/WG-Gemaelde-1985-39.jpg"
-          ]
+          ],
+          "availability": "available"
         }
       ]
     },
@@ -2055,7 +2188,8 @@ window.__WGA_CATALOG__={
           "berlinStatus": "available",
           "images": [
             "assets/wolfgang-grope/08 80'er Jahre 1980-1989 (Aquarell)/WG-Aquarell-1980-17.jpg"
-          ]
+          ],
+          "availability": "available"
         },
         {
           "id": "wg-08-006",
@@ -2068,7 +2202,8 @@ window.__WGA_CATALOG__={
           "berlinStatus": "available",
           "images": [
             "assets/wolfgang-grope/08 80'er Jahre 1980-1989 (Aquarell)/WG-Aquarell-1980-21.jpg"
-          ]
+          ],
+          "availability": "available"
         },
         {
           "id": "wg-08-007",
@@ -2081,7 +2216,8 @@ window.__WGA_CATALOG__={
           "berlinStatus": "available",
           "images": [
             "assets/wolfgang-grope/08 80'er Jahre 1980-1989 (Aquarell)/WG-Aquarell-1983-23.jpg"
-          ]
+          ],
+          "availability": "available"
         },
         {
           "id": "wg-08-008",
@@ -2094,7 +2230,8 @@ window.__WGA_CATALOG__={
           "berlinStatus": "available",
           "images": [
             "assets/wolfgang-grope/08 80'er Jahre 1980-1989 (Aquarell)/WG-Aquarell-1984-24.jpg"
-          ]
+          ],
+          "availability": "available"
         },
         {
           "id": "wg-08-009",
@@ -2107,7 +2244,8 @@ window.__WGA_CATALOG__={
           "berlinStatus": "available",
           "images": [
             "assets/wolfgang-grope/08 80'er Jahre 1980-1989 (Aquarell)/WG-Aquarell-1984-25.jpg"
-          ]
+          ],
+          "availability": "available"
         },
         {
           "id": "wg-08-010",
@@ -2120,7 +2258,8 @@ window.__WGA_CATALOG__={
           "berlinStatus": "available",
           "images": [
             "assets/wolfgang-grope/08 80'er Jahre 1980-1989 (Aquarell)/WG-Aquarell-1984-26.jpg"
-          ]
+          ],
+          "availability": "available"
         },
         {
           "id": "wg-08-011",
@@ -2133,7 +2272,8 @@ window.__WGA_CATALOG__={
           "berlinStatus": "available",
           "images": [
             "assets/wolfgang-grope/08 80'er Jahre 1980-1989 (Aquarell)/WG-Aquarell-1984-27.jpg"
-          ]
+          ],
+          "availability": "available"
         },
         {
           "id": "wg-08-012",
@@ -2146,7 +2286,8 @@ window.__WGA_CATALOG__={
           "berlinStatus": "available",
           "images": [
             "assets/wolfgang-grope/08 80'er Jahre 1980-1989 (Aquarell)/WG-Aquarell-1984-28.jpg"
-          ]
+          ],
+          "availability": "available"
         },
         {
           "id": "wg-08-013",
@@ -2159,7 +2300,8 @@ window.__WGA_CATALOG__={
           "berlinStatus": "available",
           "images": [
             "assets/wolfgang-grope/08 80'er Jahre 1980-1989 (Aquarell)/WG-Aquarell-1984-29.jpg"
-          ]
+          ],
+          "availability": "available"
         },
         {
           "id": "wg-08-014",
@@ -2172,7 +2314,8 @@ window.__WGA_CATALOG__={
           "berlinStatus": "available",
           "images": [
             "assets/wolfgang-grope/08 80'er Jahre 1980-1989 (Aquarell)/WG-Aquarell-1984-30.jpg"
-          ]
+          ],
+          "availability": "available"
         },
         {
           "id": "wg-08-015",
@@ -2185,7 +2328,8 @@ window.__WGA_CATALOG__={
           "berlinStatus": "available",
           "images": [
             "assets/wolfgang-grope/08 80'er Jahre 1980-1989 (Aquarell)/WG-Aquarell-1987-49.jpg"
-          ]
+          ],
+          "availability": "available"
         }
       ]
     },
@@ -2207,7 +2351,8 @@ window.__WGA_CATALOG__={
           "berlinStatus": "available",
           "images": [
             "assets/wolfgang-grope/08 80'er Jahre 1984-1987 (Ölkreide)/WG-Kreidezeichnung-1984-31.jpg"
-          ]
+          ],
+          "availability": "available"
         },
         {
           "id": "wg-08-017",
@@ -2220,7 +2365,8 @@ window.__WGA_CATALOG__={
           "berlinStatus": "available",
           "images": [
             "assets/wolfgang-grope/08 80'er Jahre 1984-1987 (Ölkreide)/WG-Kreidezeichnung-1989-53.jpg"
-          ]
+          ],
+          "availability": "available"
         },
         {
           "id": "wg-08-018",
@@ -2233,7 +2379,8 @@ window.__WGA_CATALOG__={
           "berlinStatus": "available",
           "images": [
             "assets/wolfgang-grope/08 80'er Jahre 1984-1987 (Ölkreide)/WG-Kreidezeichnung-1991-35.jpg"
-          ]
+          ],
+          "availability": "available"
         },
         {
           "id": "wg-08-019",
@@ -2246,7 +2393,8 @@ window.__WGA_CATALOG__={
           "berlinStatus": "available",
           "images": [
             "assets/wolfgang-grope/08 80'er Jahre 1984-1987 (Ölkreide)/WG-Mischtechnik-1987-48.jpg"
-          ]
+          ],
+          "availability": "available"
         },
         {
           "id": "wg-08-020",
@@ -2272,7 +2420,8 @@ window.__WGA_CATALOG__={
           "berlinStatus": "available",
           "images": [
             "assets/wolfgang-grope/08 80'er Jahre 1984-1987 (Ölkreide)/WG-Ölkreide-1986-42.jpg"
-          ]
+          ],
+          "availability": "available"
         },
         {
           "id": "wg-08-022",
@@ -2285,7 +2434,8 @@ window.__WGA_CATALOG__={
           "berlinStatus": "available",
           "images": [
             "assets/wolfgang-grope/08 80'er Jahre 1984-1987 (Ölkreide)/WG-Ölkreide-1986-44.jpg"
-          ]
+          ],
+          "availability": "available"
         },
         {
           "id": "wg-08-023",
@@ -2298,7 +2448,8 @@ window.__WGA_CATALOG__={
           "berlinStatus": "available",
           "images": [
             "assets/wolfgang-grope/08 80'er Jahre 1984-1987 (Ölkreide)/WG-Ölkreide-1986-45.jpg"
-          ]
+          ],
+          "availability": "available"
         },
         {
           "id": "wg-08-024",
@@ -2311,7 +2462,8 @@ window.__WGA_CATALOG__={
           "berlinStatus": "available",
           "images": [
             "assets/wolfgang-grope/08 80'er Jahre 1984-1987 (Ölkreide)/WG-Ölkreide-1986-46.jpg"
-          ]
+          ],
+          "availability": "available"
         },
         {
           "id": "wg-08-025",
@@ -2324,7 +2476,8 @@ window.__WGA_CATALOG__={
           "berlinStatus": "available",
           "images": [
             "assets/wolfgang-grope/08 80'er Jahre 1984-1987 (Ölkreide)/WG-Ölkreide-1987-47.jpg"
-          ]
+          ],
+          "availability": "available"
         },
         {
           "id": "wg-08-026",
@@ -2337,7 +2490,8 @@ window.__WGA_CATALOG__={
           "berlinStatus": "available",
           "images": [
             "assets/wolfgang-grope/08 80'er Jahre 1984-1987 (Ölkreide)/WG-Ölkreide-1995-89.jpg"
-          ]
+          ],
+          "availability": "available"
         }
       ]
     },
@@ -2359,7 +2513,8 @@ window.__WGA_CATALOG__={
           "berlinStatus": "available",
           "images": [
             "assets/wolfgang-grope/08 80'er Jahre 1988-1995 (Radierungen)/WG-Grafik-1984-1993-01.jpg"
-          ]
+          ],
+          "availability": "available"
         },
         {
           "id": "wg-08-028",
@@ -2372,7 +2527,8 @@ window.__WGA_CATALOG__={
           "berlinStatus": "available",
           "images": [
             "assets/wolfgang-grope/08 80'er Jahre 1988-1995 (Radierungen)/WG-Grafik-1984-1993-02.jpg"
-          ]
+          ],
+          "availability": "available"
         },
         {
           "id": "wg-08-029",
@@ -2385,7 +2541,8 @@ window.__WGA_CATALOG__={
           "berlinStatus": "available",
           "images": [
             "assets/wolfgang-grope/08 80'er Jahre 1988-1995 (Radierungen)/WG-Grafik-1984-1993-03.jpg"
-          ]
+          ],
+          "availability": "available"
         },
         {
           "id": "wg-08-030",
@@ -2398,7 +2555,8 @@ window.__WGA_CATALOG__={
           "berlinStatus": "available",
           "images": [
             "assets/wolfgang-grope/08 80'er Jahre 1988-1995 (Radierungen)/WG-Grafik-1984-1993-04.jpg"
-          ]
+          ],
+          "availability": "available"
         },
         {
           "id": "wg-08-031",
@@ -2411,7 +2569,8 @@ window.__WGA_CATALOG__={
           "berlinStatus": "available",
           "images": [
             "assets/wolfgang-grope/08 80'er Jahre 1988-1995 (Radierungen)/WG-Grafik-1991-1995-100.jpg"
-          ]
+          ],
+          "availability": "available"
         },
         {
           "id": "wg-08-032",
@@ -2424,7 +2583,8 @@ window.__WGA_CATALOG__={
           "berlinStatus": "available",
           "images": [
             "assets/wolfgang-grope/08 80'er Jahre 1988-1995 (Radierungen)/WG-Grafik-1991-1995-101.jpg"
-          ]
+          ],
+          "availability": "available"
         },
         {
           "id": "wg-08-033",
@@ -2437,7 +2597,8 @@ window.__WGA_CATALOG__={
           "berlinStatus": "available",
           "images": [
             "assets/wolfgang-grope/08 80'er Jahre 1988-1995 (Radierungen)/WG-Radierung-1984-1993-09.jpg"
-          ]
+          ],
+          "availability": "available"
         },
         {
           "id": "wg-08-034",
@@ -2450,7 +2611,8 @@ window.__WGA_CATALOG__={
           "berlinStatus": "available",
           "images": [
             "assets/wolfgang-grope/08 80'er Jahre 1988-1995 (Radierungen)/WG-Radierung-1988-05.jpg"
-          ]
+          ],
+          "availability": "available"
         },
         {
           "id": "wg-08-035",
@@ -2463,7 +2625,8 @@ window.__WGA_CATALOG__={
           "berlinStatus": "available",
           "images": [
             "assets/wolfgang-grope/08 80'er Jahre 1988-1995 (Radierungen)/WG-Radierung-1989-06.jpg"
-          ]
+          ],
+          "availability": "available"
         },
         {
           "id": "wg-08-036",
@@ -2476,7 +2639,8 @@ window.__WGA_CATALOG__={
           "berlinStatus": "available",
           "images": [
             "assets/wolfgang-grope/08 80'er Jahre 1988-1995 (Radierungen)/WG-Radierung-1990-07.jpg"
-          ]
+          ],
+          "availability": "available"
         },
         {
           "id": "wg-08-037",
@@ -2489,7 +2653,8 @@ window.__WGA_CATALOG__={
           "berlinStatus": "available",
           "images": [
             "assets/wolfgang-grope/08 80'er Jahre 1988-1995 (Radierungen)/WG-Radierung-1990-08.jpg"
-          ]
+          ],
+          "availability": "available"
         },
         {
           "id": "wg-08-038",
@@ -2502,7 +2667,8 @@ window.__WGA_CATALOG__={
           "berlinStatus": "available",
           "images": [
             "assets/wolfgang-grope/08 80'er Jahre 1988-1995 (Radierungen)/WG-Radierung-1990-10.jpg"
-          ]
+          ],
+          "availability": "available"
         },
         {
           "id": "wg-08-039",
@@ -2515,7 +2681,8 @@ window.__WGA_CATALOG__={
           "berlinStatus": "available",
           "images": [
             "assets/wolfgang-grope/08 80'er Jahre 1988-1995 (Radierungen)/WG-Radierung-1993-11.jpg"
-          ]
+          ],
+          "availability": "available"
         },
         {
           "id": "wg-08-040",
@@ -2528,7 +2695,8 @@ window.__WGA_CATALOG__={
           "berlinStatus": "available",
           "images": [
             "assets/wolfgang-grope/08 80'er Jahre 1988-1995 (Radierungen)/WG-Radierung-1995-102.jpg"
-          ]
+          ],
+          "availability": "available"
         },
         {
           "id": "wg-08-041",
@@ -2541,7 +2709,8 @@ window.__WGA_CATALOG__={
           "berlinStatus": "available",
           "images": [
             "assets/wolfgang-grope/08 80'er Jahre 1988-1995 (Radierungen)/WG-Radierung-1995-103.jpg"
-          ]
+          ],
+          "availability": "available"
         },
         {
           "id": "wg-08-042",
@@ -2554,7 +2723,8 @@ window.__WGA_CATALOG__={
           "berlinStatus": "available",
           "images": [
             "assets/wolfgang-grope/08 80'er Jahre 1988-1995 (Radierungen)/WG-Radierung-1995-99.jpg"
-          ]
+          ],
+          "availability": "available"
         }
       ]
     },
@@ -2576,7 +2746,8 @@ window.__WGA_CATALOG__={
           "berlinStatus": "available",
           "images": [
             "assets/wolfgang-grope/08 80'er Jahre 1989 (Druck-Experimente)/WG-Grafik-1976-1991-57.jpg"
-          ]
+          ],
+          "availability": "available"
         },
         {
           "id": "wg-08-044",
@@ -2589,7 +2760,8 @@ window.__WGA_CATALOG__={
           "berlinStatus": "available",
           "images": [
             "assets/wolfgang-grope/08 80'er Jahre 1989 (Druck-Experimente)/WG-Holzschnitt-1989-12.jpg"
-          ]
+          ],
+          "availability": "available"
         },
         {
           "id": "wg-08-045",
@@ -2602,7 +2774,8 @@ window.__WGA_CATALOG__={
           "berlinStatus": "available",
           "images": [
             "assets/wolfgang-grope/08 80'er Jahre 1989 (Druck-Experimente)/WG-Holzschnitt-1989-13.jpg"
-          ]
+          ],
+          "availability": "available"
         },
         {
           "id": "wg-08-046",
@@ -2615,7 +2788,8 @@ window.__WGA_CATALOG__={
           "berlinStatus": "available",
           "images": [
             "assets/wolfgang-grope/08 80'er Jahre 1989 (Druck-Experimente)/WG-Holzschnitt-1989-14.jpg"
-          ]
+          ],
+          "availability": "available"
         },
         {
           "id": "wg-08-047",
@@ -2628,7 +2802,8 @@ window.__WGA_CATALOG__={
           "berlinStatus": "available",
           "images": [
             "assets/wolfgang-grope/08 80'er Jahre 1989 (Druck-Experimente)/WG-Holzschnitt-1989-15.jpg"
-          ]
+          ],
+          "availability": "available"
         },
         {
           "id": "wg-08-048",
@@ -2641,7 +2816,8 @@ window.__WGA_CATALOG__={
           "berlinStatus": "available",
           "images": [
             "assets/wolfgang-grope/08 80'er Jahre 1989 (Druck-Experimente)/WG-Holzschnitt-1989-16.jpg"
-          ]
+          ],
+          "availability": "available"
         },
         {
           "id": "wg-08-049",
@@ -2654,7 +2830,8 @@ window.__WGA_CATALOG__={
           "berlinStatus": "available",
           "images": [
             "assets/wolfgang-grope/08 80'er Jahre 1989 (Druck-Experimente)/WG-Holzschnitt-1989-17.jpg"
-          ]
+          ],
+          "availability": "available"
         },
         {
           "id": "wg-08-050",
@@ -2667,7 +2844,8 @@ window.__WGA_CATALOG__={
           "berlinStatus": "available",
           "images": [
             "assets/wolfgang-grope/08 80'er Jahre 1989 (Druck-Experimente)/WG-Holzschnitt-1989-18.jpg"
-          ]
+          ],
+          "availability": "available"
         },
         {
           "id": "wg-08-051",
@@ -2680,7 +2858,8 @@ window.__WGA_CATALOG__={
           "berlinStatus": "available",
           "images": [
             "assets/wolfgang-grope/08 80'er Jahre 1989 (Druck-Experimente)/WG-Holzschnitt-1989-19.jpg"
-          ]
+          ],
+          "availability": "available"
         },
         {
           "id": "wg-08-052",
@@ -2693,7 +2872,8 @@ window.__WGA_CATALOG__={
           "berlinStatus": "available",
           "images": [
             "assets/wolfgang-grope/08 80'er Jahre 1989 (Druck-Experimente)/WG-Holzschnitt-1989-20.jpg"
-          ]
+          ],
+          "availability": "available"
         },
         {
           "id": "wg-08-053",
@@ -2706,7 +2886,8 @@ window.__WGA_CATALOG__={
           "berlinStatus": "available",
           "images": [
             "assets/wolfgang-grope/08 80'er Jahre 1989 (Druck-Experimente)/WG-Holzschnitt-1989-21.jpg"
-          ]
+          ],
+          "availability": "available"
         },
         {
           "id": "wg-08-054",
@@ -2719,7 +2900,8 @@ window.__WGA_CATALOG__={
           "berlinStatus": "available",
           "images": [
             "assets/wolfgang-grope/08 80'er Jahre 1989 (Druck-Experimente)/WG-Holzschnitt-1989-22.jpg"
-          ]
+          ],
+          "availability": "available"
         },
         {
           "id": "wg-08-055",
@@ -2732,7 +2914,8 @@ window.__WGA_CATALOG__={
           "berlinStatus": "available",
           "images": [
             "assets/wolfgang-grope/08 80'er Jahre 1989 (Druck-Experimente)/WG-Holzschnitt-1989-23.jpg"
-          ]
+          ],
+          "availability": "available"
         },
         {
           "id": "wg-08-056",
@@ -2745,7 +2928,8 @@ window.__WGA_CATALOG__={
           "berlinStatus": "available",
           "images": [
             "assets/wolfgang-grope/08 80'er Jahre 1989 (Druck-Experimente)/WG-Holzschnitt-1989-24.jpg"
-          ]
+          ],
+          "availability": "available"
         },
         {
           "id": "wg-08-057",
@@ -2758,7 +2942,8 @@ window.__WGA_CATALOG__={
           "berlinStatus": "available",
           "images": [
             "assets/wolfgang-grope/08 80'er Jahre 1989 (Druck-Experimente)/WG-Holzschnitt-1989-25.jpg"
-          ]
+          ],
+          "availability": "available"
         },
         {
           "id": "wg-08-058",
@@ -2771,7 +2956,8 @@ window.__WGA_CATALOG__={
           "berlinStatus": "available",
           "images": [
             "assets/wolfgang-grope/08 80'er Jahre 1989 (Druck-Experimente)/WG-Holzschnitt-1989-26.jpg"
-          ]
+          ],
+          "availability": "available"
         },
         {
           "id": "wg-08-059",
@@ -2784,7 +2970,8 @@ window.__WGA_CATALOG__={
           "berlinStatus": "available",
           "images": [
             "assets/wolfgang-grope/08 80'er Jahre 1989 (Druck-Experimente)/WG-Holzschnitt-1989-27.jpg"
-          ]
+          ],
+          "availability": "available"
         },
         {
           "id": "wg-08-060",
@@ -2797,7 +2984,8 @@ window.__WGA_CATALOG__={
           "berlinStatus": "available",
           "images": [
             "assets/wolfgang-grope/08 80'er Jahre 1989 (Druck-Experimente)/WG-Holzschnitt-1989-28.jpg"
-          ]
+          ],
+          "availability": "available"
         }
       ]
     },
@@ -2819,7 +3007,8 @@ window.__WGA_CATALOG__={
           "berlinStatus": "available",
           "images": [
             "assets/wolfgang-grope/09 90'er Jahre 1990 (Krypta Würzburger Dom)/WG-SKizze-1990-92.jpg"
-          ]
+          ],
+          "availability": "available"
         },
         {
           "id": "wg-09-002",
@@ -2832,7 +3021,8 @@ window.__WGA_CATALOG__={
           "berlinStatus": "available",
           "images": [
             "assets/wolfgang-grope/09 90'er Jahre 1990 (Krypta Würzburger Dom)/WG-Skizze-1990-93.jpg"
-          ]
+          ],
+          "availability": "available"
         },
         {
           "id": "wg-09-003",
@@ -2845,7 +3035,8 @@ window.__WGA_CATALOG__={
           "berlinStatus": "available",
           "images": [
             "assets/wolfgang-grope/09 90'er Jahre 1990 (Krypta Würzburger Dom)/WG-Skizze-1990-94.jpg"
-          ]
+          ],
+          "availability": "available"
         },
         {
           "id": "wg-09-004",
@@ -2858,7 +3049,8 @@ window.__WGA_CATALOG__={
           "berlinStatus": "available",
           "images": [
             "assets/wolfgang-grope/09 90'er Jahre 1990 (Krypta Würzburger Dom)/WG-Skizze-1990-95.jpg"
-          ]
+          ],
+          "availability": "available"
         }
       ]
     },
@@ -2880,7 +3072,8 @@ window.__WGA_CATALOG__={
           "berlinStatus": "available",
           "images": [
             "assets/wolfgang-grope/09 90'er Jahre 1991 (Skizzen Griechenland)/WG-Aquarell-1991-01.jpg"
-          ]
+          ],
+          "availability": "available"
         },
         {
           "id": "wg-09-015",
@@ -2893,7 +3086,8 @@ window.__WGA_CATALOG__={
           "berlinStatus": "available",
           "images": [
             "assets/wolfgang-grope/09 90'er Jahre 1991 (Skizzen Griechenland)/WG-Aquarell-1991-05.jpg"
-          ]
+          ],
+          "availability": "available"
         },
         {
           "id": "wg-09-016",
@@ -2906,7 +3100,8 @@ window.__WGA_CATALOG__={
           "berlinStatus": "available",
           "images": [
             "assets/wolfgang-grope/09 90'er Jahre 1991 (Skizzen Griechenland)/WG-Mischtechnik-1991-54.jpg"
-          ]
+          ],
+          "availability": "available"
         },
         {
           "id": "wg-09-017",
@@ -2919,7 +3114,8 @@ window.__WGA_CATALOG__={
           "berlinStatus": "available",
           "images": [
             "assets/wolfgang-grope/09 90'er Jahre 1991 (Skizzen Griechenland)/WG-Ölkreidezeichnung-1990-32.jpg"
-          ]
+          ],
+          "availability": "available"
         },
         {
           "id": "wg-09-018",
@@ -2932,7 +3128,8 @@ window.__WGA_CATALOG__={
           "berlinStatus": "available",
           "images": [
             "assets/wolfgang-grope/09 90'er Jahre 1991 (Skizzen Griechenland)/WG-Tintenskizze-1991-11.jpg"
-          ]
+          ],
+          "availability": "available"
         },
         {
           "id": "wg-09-019",
@@ -2945,7 +3142,8 @@ window.__WGA_CATALOG__={
           "berlinStatus": "available",
           "images": [
             "assets/wolfgang-grope/09 90'er Jahre 1991 (Skizzen Griechenland)/WG-Tuscheskizze-1976-03.jpg"
-          ]
+          ],
+          "availability": "available"
         },
         {
           "id": "wg-09-020",
@@ -2958,7 +3156,8 @@ window.__WGA_CATALOG__={
           "berlinStatus": "available",
           "images": [
             "assets/wolfgang-grope/09 90'er Jahre 1991 (Skizzen Griechenland)/WG-Tuscheskizze-1991-03.jpg"
-          ]
+          ],
+          "availability": "available"
         },
         {
           "id": "wg-09-021",
@@ -2971,7 +3170,8 @@ window.__WGA_CATALOG__={
           "berlinStatus": "available",
           "images": [
             "assets/wolfgang-grope/09 90'er Jahre 1991 (Skizzen Griechenland)/WG-Tuschezeichnung-1991-06.jpg"
-          ]
+          ],
+          "availability": "available"
         }
       ]
     },
@@ -2993,7 +3193,8 @@ window.__WGA_CATALOG__={
           "berlinStatus": "available",
           "images": [
             "assets/wolfgang-grope/09 90'er Jahre 1990-1995 (Aquarellbilder)/WG-Aquarell-1990-58.jpg"
-          ]
+          ],
+          "availability": "available"
         },
         {
           "id": "wg-09-006",
@@ -3006,7 +3207,8 @@ window.__WGA_CATALOG__={
           "berlinStatus": "available",
           "images": [
             "assets/wolfgang-grope/09 90'er Jahre 1990-1995 (Aquarellbilder)/WG-Aquarell-1990-60.jpg"
-          ]
+          ],
+          "availability": "available"
         },
         {
           "id": "wg-09-007",
@@ -3019,7 +3221,8 @@ window.__WGA_CATALOG__={
           "berlinStatus": "available",
           "images": [
             "assets/wolfgang-grope/09 90'er Jahre 1990-1995 (Aquarellbilder)/WG-Aquarell-1990-62.jpg"
-          ]
+          ],
+          "availability": "available"
         },
         {
           "id": "wg-09-008",
@@ -3032,7 +3235,8 @@ window.__WGA_CATALOG__={
           "berlinStatus": "available",
           "images": [
             "assets/wolfgang-grope/09 90'er Jahre 1990-1995 (Aquarellbilder)/WG-Aquarell-1991-63.jpg"
-          ]
+          ],
+          "availability": "available"
         },
         {
           "id": "wg-09-009",
@@ -3045,7 +3249,8 @@ window.__WGA_CATALOG__={
           "berlinStatus": "available",
           "images": [
             "assets/wolfgang-grope/09 90'er Jahre 1990-1995 (Aquarellbilder)/WG-Aquarell-1992-43.jpg"
-          ]
+          ],
+          "availability": "available"
         },
         {
           "id": "wg-09-010",
@@ -3058,7 +3263,8 @@ window.__WGA_CATALOG__={
           "berlinStatus": "available",
           "images": [
             "assets/wolfgang-grope/09 90'er Jahre 1990-1995 (Aquarellbilder)/WG-Aquarell-1995-86.jpg"
-          ]
+          ],
+          "availability": "available"
         },
         {
           "id": "wg-09-011",
@@ -3071,7 +3277,8 @@ window.__WGA_CATALOG__={
           "berlinStatus": "available",
           "images": [
             "assets/wolfgang-grope/09 90'er Jahre 1990-1995 (Aquarellbilder)/WG-Gemaelde-1991-1995-02.jpg"
-          ]
+          ],
+          "availability": "available"
         },
         {
           "id": "wg-09-012",
@@ -3084,7 +3291,8 @@ window.__WGA_CATALOG__={
           "berlinStatus": "available",
           "images": [
             "assets/wolfgang-grope/09 90'er Jahre 1990-1995 (Aquarellbilder)/WG-Gemaelde-1991-1995-55.jpg"
-          ]
+          ],
+          "availability": "available"
         },
         {
           "id": "wg-09-013",
@@ -3097,7 +3305,8 @@ window.__WGA_CATALOG__={
           "berlinStatus": "available",
           "images": [
             "assets/wolfgang-grope/09 90'er Jahre 1990-1995 (Aquarellbilder)/WG-Tuschezeichnung-1991-56.jpg"
-          ]
+          ],
+          "availability": "available"
         }
       ]
     },
@@ -3119,7 +3328,8 @@ window.__WGA_CATALOG__={
           "berlinStatus": "available",
           "images": [
             "assets/wolfgang-grope/09 90'er Jahre 1991-1995 (Skribbel)/WG-Bleistiftskizze-1991-15.jpg"
-          ]
+          ],
+          "availability": "available"
         },
         {
           "id": "wg-09-023",
@@ -3132,7 +3342,8 @@ window.__WGA_CATALOG__={
           "berlinStatus": "available",
           "images": [
             "assets/wolfgang-grope/09 90'er Jahre 1991-1995 (Skribbel)/WG-Bleistiftskizze-1992-13.jpg"
-          ]
+          ],
+          "availability": "available"
         },
         {
           "id": "wg-09-024",
@@ -3145,7 +3356,8 @@ window.__WGA_CATALOG__={
           "berlinStatus": "available",
           "images": [
             "assets/wolfgang-grope/09 90'er Jahre 1991-1995 (Skribbel)/WG-Bleistiftskizze-1992-18.jpg"
-          ]
+          ],
+          "availability": "available"
         },
         {
           "id": "wg-09-025",
@@ -3158,7 +3370,8 @@ window.__WGA_CATALOG__={
           "berlinStatus": "available",
           "images": [
             "assets/wolfgang-grope/09 90'er Jahre 1991-1995 (Skribbel)/WG-Buntstiftskizze-1990-61.jpg"
-          ]
+          ],
+          "availability": "available"
         },
         {
           "id": "wg-09-026",
@@ -3171,7 +3384,8 @@ window.__WGA_CATALOG__={
           "berlinStatus": "available",
           "images": [
             "assets/wolfgang-grope/09 90'er Jahre 1991-1995 (Skribbel)/WG-Buntstiftskizze-1991-07.jpg"
-          ]
+          ],
+          "availability": "available"
         },
         {
           "id": "wg-09-027",
@@ -3184,7 +3398,8 @@ window.__WGA_CATALOG__={
           "berlinStatus": "available",
           "images": [
             "assets/wolfgang-grope/09 90'er Jahre 1991-1995 (Skribbel)/WG-Mischtechnik-1992-23.jpg"
-          ]
+          ],
+          "availability": "available"
         },
         {
           "id": "wg-09-028",
@@ -3197,7 +3412,8 @@ window.__WGA_CATALOG__={
           "berlinStatus": "available",
           "images": [
             "assets/wolfgang-grope/09 90'er Jahre 1991-1995 (Skribbel)/WG-Mischtechnik-x-29.jpg"
-          ]
+          ],
+          "availability": "available"
         },
         {
           "id": "wg-09-029",
@@ -3210,7 +3426,8 @@ window.__WGA_CATALOG__={
           "berlinStatus": "available",
           "images": [
             "assets/wolfgang-grope/09 90'er Jahre 1991-1995 (Skribbel)/WG-Ölkreide-1991-04.jpg"
-          ]
+          ],
+          "availability": "available"
         }
       ]
     },
@@ -3280,7 +3497,8 @@ window.__WGA_CATALOG__={
           "berlinStatus": "available",
           "images": [
             "assets/wolfgang-grope/09 90'er Jahre 1992 (Skizzen Bornholm)/WG-Gemaelde-1991-1995-83.jpg"
-          ]
+          ],
+          "availability": "available"
         },
         {
           "id": "wg-09-031",
@@ -3293,7 +3511,8 @@ window.__WGA_CATALOG__={
           "berlinStatus": "available",
           "images": [
             "assets/wolfgang-grope/09 90'er Jahre 1992 (Skizzen Bornholm)/WG-Gemaelde-1991-1995-84.jpg"
-          ]
+          ],
+          "availability": "available"
         },
         {
           "id": "wg-09-032",
@@ -3306,7 +3525,8 @@ window.__WGA_CATALOG__={
           "berlinStatus": "available",
           "images": [
             "assets/wolfgang-grope/09 90'er Jahre 1992 (Skizzen Bornholm)/WG-Gemaelde-1991-1995-85.jpg"
-          ]
+          ],
+          "availability": "available"
         },
         {
           "id": "wg-09-033",
@@ -3319,7 +3539,8 @@ window.__WGA_CATALOG__={
           "berlinStatus": "available",
           "images": [
             "assets/wolfgang-grope/09 90'er Jahre 1992 (Skizzen Bornholm)/WG-Mischtechnik-1992-59.jpg"
-          ]
+          ],
+          "availability": "available"
         },
         {
           "id": "wg-09-034",
@@ -3332,7 +3553,8 @@ window.__WGA_CATALOG__={
           "berlinStatus": "available",
           "images": [
             "assets/wolfgang-grope/09 90'er Jahre 1992 (Skizzen Bornholm)/WG-Tuschezeichnung-1992-12.jpg"
-          ]
+          ],
+          "availability": "available"
         },
         {
           "id": "wg-09-035",
@@ -3345,7 +3567,8 @@ window.__WGA_CATALOG__={
           "berlinStatus": "available",
           "images": [
             "assets/wolfgang-grope/09 90'er Jahre 1992 (Skizzen Bornholm)/WG-Tuschezeichnung-1992-17.jpg"
-          ]
+          ],
+          "availability": "available"
         },
         {
           "id": "wg-09-036",
@@ -3358,7 +3581,8 @@ window.__WGA_CATALOG__={
           "berlinStatus": "available",
           "images": [
             "assets/wolfgang-grope/09 90'er Jahre 1992 (Skizzen Bornholm)/WG-Tuschezeichnung-1992-19.jpg"
-          ]
+          ],
+          "availability": "available"
         },
         {
           "id": "wg-09-037",
@@ -3371,7 +3595,8 @@ window.__WGA_CATALOG__={
           "berlinStatus": "available",
           "images": [
             "assets/wolfgang-grope/09 90'er Jahre 1992 (Skizzen Bornholm)/WG-Tuschezeichnung-1992-21.jpg"
-          ]
+          ],
+          "availability": "available"
         },
         {
           "id": "wg-09-038",
@@ -3384,7 +3609,8 @@ window.__WGA_CATALOG__={
           "berlinStatus": "available",
           "images": [
             "assets/wolfgang-grope/09 90'er Jahre 1992 (Skizzen Bornholm)/WG-Tuschezeichnung-1992-22.jpg"
-          ]
+          ],
+          "availability": "available"
         },
         {
           "id": "wg-09-039",
@@ -3397,7 +3623,8 @@ window.__WGA_CATALOG__={
           "berlinStatus": "available",
           "images": [
             "assets/wolfgang-grope/09 90'er Jahre 1992 (Skizzen Bornholm)/WG-Tuschezeichnung-1993-30.jpg"
-          ]
+          ],
+          "availability": "available"
         }
       ]
     },
@@ -3419,7 +3646,8 @@ window.__WGA_CATALOG__={
           "berlinStatus": "available",
           "images": [
             "assets/wolfgang-grope/09 90'er Jahre 1992 (Tuschestrichzeichnungen)/WG-Skizze-1991-1995-09.jpg"
-          ]
+          ],
+          "availability": "available"
         },
         {
           "id": "wg-09-041",
@@ -3432,7 +3660,8 @@ window.__WGA_CATALOG__={
           "berlinStatus": "available",
           "images": [
             "assets/wolfgang-grope/09 90'er Jahre 1992 (Tuschestrichzeichnungen)/WG-Tuscheskizze-1991-1995-10.jpg"
-          ]
+          ],
+          "availability": "available"
         },
         {
           "id": "wg-09-042",
@@ -3445,7 +3674,8 @@ window.__WGA_CATALOG__={
           "berlinStatus": "available",
           "images": [
             "assets/wolfgang-grope/09 90'er Jahre 1992 (Tuschestrichzeichnungen)/WG-Tuscheskizze-1992-16.jpg"
-          ]
+          ],
+          "availability": "available"
         },
         {
           "id": "wg-09-043",
@@ -3458,7 +3688,8 @@ window.__WGA_CATALOG__={
           "berlinStatus": "available",
           "images": [
             "assets/wolfgang-grope/09 90'er Jahre 1992 (Tuschestrichzeichnungen)/WG-Tuscheskizze-2003-04.jpg"
-          ]
+          ],
+          "availability": "available"
         }
       ]
     },
@@ -3480,7 +3711,8 @@ window.__WGA_CATALOG__={
           "berlinStatus": "available",
           "images": [
             "assets/wolfgang-grope/09 90'er Jahre 1992-1994 (Skizzenbuch)/WG-Aquarell-1992-20.jpg"
-          ]
+          ],
+          "availability": "available"
         },
         {
           "id": "wg-09-045",
@@ -3493,7 +3725,8 @@ window.__WGA_CATALOG__={
           "berlinStatus": "available",
           "images": [
             "assets/wolfgang-grope/09 90'er Jahre 1992-1994 (Skizzenbuch)/WG-Skizze-1991-1995-24.jpg"
-          ]
+          ],
+          "availability": "available"
         },
         {
           "id": "wg-09-046",
@@ -3506,7 +3739,8 @@ window.__WGA_CATALOG__={
           "berlinStatus": "available",
           "images": [
             "assets/wolfgang-grope/09 90'er Jahre 1992-1994 (Skizzenbuch)/WG-Skizze-1991-1995-25.jpg"
-          ]
+          ],
+          "availability": "available"
         },
         {
           "id": "wg-09-047",
@@ -3519,7 +3753,8 @@ window.__WGA_CATALOG__={
           "berlinStatus": "available",
           "images": [
             "assets/wolfgang-grope/09 90'er Jahre 1992-1994 (Skizzenbuch)/WG-Skizze-1991-1995-26.jpg"
-          ]
+          ],
+          "availability": "available"
         },
         {
           "id": "wg-09-048",
@@ -3532,7 +3767,8 @@ window.__WGA_CATALOG__={
           "berlinStatus": "available",
           "images": [
             "assets/wolfgang-grope/09 90'er Jahre 1992-1994 (Skizzenbuch)/WG-Skizze-1991-1995-27.jpg"
-          ]
+          ],
+          "availability": "available"
         },
         {
           "id": "wg-09-049",
@@ -3545,7 +3781,8 @@ window.__WGA_CATALOG__={
           "berlinStatus": "available",
           "images": [
             "assets/wolfgang-grope/09 90'er Jahre 1992-1994 (Skizzenbuch)/WG-Skizze-1991-1995-28.jpg"
-          ]
+          ],
+          "availability": "available"
         },
         {
           "id": "wg-09-050",
@@ -3558,7 +3795,8 @@ window.__WGA_CATALOG__={
           "berlinStatus": "available",
           "images": [
             "assets/wolfgang-grope/09 90'er Jahre 1992-1994 (Skizzenbuch)/WG-Skizze-1991-1995-33.jpg"
-          ]
+          ],
+          "availability": "available"
         },
         {
           "id": "wg-09-051",
@@ -3571,7 +3809,8 @@ window.__WGA_CATALOG__={
           "berlinStatus": "available",
           "images": [
             "assets/wolfgang-grope/09 90'er Jahre 1992-1994 (Skizzenbuch)/WG-Skizze-1991-1995-34.jpg"
-          ]
+          ],
+          "availability": "available"
         },
         {
           "id": "wg-09-052",
@@ -3584,7 +3823,8 @@ window.__WGA_CATALOG__={
           "berlinStatus": "available",
           "images": [
             "assets/wolfgang-grope/09 90'er Jahre 1992-1994 (Skizzenbuch)/WG-Skizze-1991-1995-35.jpg"
-          ]
+          ],
+          "availability": "available"
         },
         {
           "id": "wg-09-053",
@@ -3597,7 +3837,8 @@ window.__WGA_CATALOG__={
           "berlinStatus": "available",
           "images": [
             "assets/wolfgang-grope/09 90'er Jahre 1992-1994 (Skizzenbuch)/WG-Skizze-1991-1995-36.jpg"
-          ]
+          ],
+          "availability": "available"
         },
         {
           "id": "wg-09-054",
@@ -3610,7 +3851,8 @@ window.__WGA_CATALOG__={
           "berlinStatus": "available",
           "images": [
             "assets/wolfgang-grope/09 90'er Jahre 1992-1994 (Skizzenbuch)/WG-Skizze-1991-1995-37.jpg"
-          ]
+          ],
+          "availability": "available"
         },
         {
           "id": "wg-09-055",
@@ -3623,7 +3865,8 @@ window.__WGA_CATALOG__={
           "berlinStatus": "available",
           "images": [
             "assets/wolfgang-grope/09 90'er Jahre 1992-1994 (Skizzenbuch)/WG-Skizze-1991-1995-38.jpg"
-          ]
+          ],
+          "availability": "available"
         },
         {
           "id": "wg-09-056",
@@ -3636,7 +3879,8 @@ window.__WGA_CATALOG__={
           "berlinStatus": "available",
           "images": [
             "assets/wolfgang-grope/09 90'er Jahre 1992-1994 (Skizzenbuch)/WG-Skizze-1991-1995-39.jpg"
-          ]
+          ],
+          "availability": "available"
         },
         {
           "id": "wg-09-057",
@@ -3649,7 +3893,8 @@ window.__WGA_CATALOG__={
           "berlinStatus": "available",
           "images": [
             "assets/wolfgang-grope/09 90'er Jahre 1992-1994 (Skizzenbuch)/WG-Skizze-1991-1995-40.jpg"
-          ]
+          ],
+          "availability": "available"
         },
         {
           "id": "wg-09-058",
@@ -3662,7 +3907,8 @@ window.__WGA_CATALOG__={
           "berlinStatus": "available",
           "images": [
             "assets/wolfgang-grope/09 90'er Jahre 1992-1994 (Skizzenbuch)/WG-Skizze-1991-1995-41.jpg"
-          ]
+          ],
+          "availability": "available"
         },
         {
           "id": "wg-09-059",
@@ -3675,7 +3921,8 @@ window.__WGA_CATALOG__={
           "berlinStatus": "available",
           "images": [
             "assets/wolfgang-grope/09 90'er Jahre 1992-1994 (Skizzenbuch)/WG-Skizze-1991-1995-47.jpg"
-          ]
+          ],
+          "availability": "available"
         },
         {
           "id": "wg-09-060",
@@ -3688,7 +3935,8 @@ window.__WGA_CATALOG__={
           "berlinStatus": "available",
           "images": [
             "assets/wolfgang-grope/09 90'er Jahre 1992-1994 (Skizzenbuch)/WG-Skizze-1991-1995-48.jpg"
-          ]
+          ],
+          "availability": "available"
         },
         {
           "id": "wg-09-061",
@@ -3701,7 +3949,8 @@ window.__WGA_CATALOG__={
           "berlinStatus": "available",
           "images": [
             "assets/wolfgang-grope/09 90'er Jahre 1992-1994 (Skizzenbuch)/WG-Skizze-1991-1995-49.jpg"
-          ]
+          ],
+          "availability": "available"
         },
         {
           "id": "wg-09-062",
@@ -3714,7 +3963,8 @@ window.__WGA_CATALOG__={
           "berlinStatus": "available",
           "images": [
             "assets/wolfgang-grope/09 90'er Jahre 1992-1994 (Skizzenbuch)/WG-Skizze-1991-1995-96.jpg"
-          ]
+          ],
+          "availability": "available"
         },
         {
           "id": "wg-09-063",
@@ -3727,7 +3977,8 @@ window.__WGA_CATALOG__={
           "berlinStatus": "available",
           "images": [
             "assets/wolfgang-grope/09 90'er Jahre 1992-1994 (Skizzenbuch)/WG-Skizze-1991-1995-97.jpg"
-          ]
+          ],
+          "availability": "available"
         },
         {
           "id": "wg-09-064",
@@ -3740,7 +3991,8 @@ window.__WGA_CATALOG__={
           "berlinStatus": "available",
           "images": [
             "assets/wolfgang-grope/09 90'er Jahre 1992-1994 (Skizzenbuch)/WG-Tuscheskizze-2001-03.jpg"
-          ]
+          ],
+          "availability": "available"
         },
         {
           "id": "wg-09-065",
@@ -3753,7 +4005,8 @@ window.__WGA_CATALOG__={
           "berlinStatus": "available",
           "images": [
             "assets/wolfgang-grope/09 90'er Jahre 1992-1994 (Skizzenbuch)/WG-Tuschezeichnung-1993-31.jpg"
-          ]
+          ],
+          "availability": "available"
         },
         {
           "id": "wg-09-066",
@@ -3766,7 +4019,8 @@ window.__WGA_CATALOG__={
           "berlinStatus": "available",
           "images": [
             "assets/wolfgang-grope/09 90'er Jahre 1992-1994 (Skizzenbuch)/WG-Tuschezeichnung-1993-32.jpg"
-          ]
+          ],
+          "availability": "available"
         },
         {
           "id": "wg-09-067",
@@ -3779,7 +4033,8 @@ window.__WGA_CATALOG__={
           "berlinStatus": "available",
           "images": [
             "assets/wolfgang-grope/09 90'er Jahre 1992-1994 (Skizzenbuch)/WG-Tuschezeichnung-1994-50.jpg"
-          ]
+          ],
+          "availability": "available"
         },
         {
           "id": "wg-09-068",
@@ -3792,7 +4047,8 @@ window.__WGA_CATALOG__={
           "berlinStatus": "available",
           "images": [
             "assets/wolfgang-grope/09 90'er Jahre 1992-1994 (Skizzenbuch)/WG-Tuschezeichnung-1994-51.jpg"
-          ]
+          ],
+          "availability": "available"
         },
         {
           "id": "wg-09-069",
@@ -3805,7 +4061,8 @@ window.__WGA_CATALOG__={
           "berlinStatus": "available",
           "images": [
             "assets/wolfgang-grope/09 90'er Jahre 1992-1994 (Skizzenbuch)/WG-Tuschezeichnung-1994-52.jpg"
-          ]
+          ],
+          "availability": "available"
         },
         {
           "id": "wg-09-070",
@@ -3818,7 +4075,8 @@ window.__WGA_CATALOG__={
           "berlinStatus": "available",
           "images": [
             "assets/wolfgang-grope/09 90'er Jahre 1992-1994 (Skizzenbuch)/WG-Tuschezeichnung-1994-53.jpg"
-          ]
+          ],
+          "availability": "available"
         },
         {
           "id": "wg-09-071",
@@ -3831,7 +4089,8 @@ window.__WGA_CATALOG__={
           "berlinStatus": "available",
           "images": [
             "assets/wolfgang-grope/09 90'er Jahre 1992-1994 (Skizzenbuch)/WG-Tuschezeichnung-1994-57.jpg"
-          ]
+          ],
+          "availability": "available"
         }
       ]
     },
@@ -3875,7 +4134,8 @@ window.__WGA_CATALOG__={
           "berlinStatus": "available",
           "images": [
             "assets/wolfgang-grope/09 90'er Jahre 1995 (Obst in Aquarell)/WG-Gemaelde-1991-1995-104.jpg"
-          ]
+          ],
+          "availability": "available"
         },
         {
           "id": "wg-09-074",
@@ -3888,7 +4148,8 @@ window.__WGA_CATALOG__={
           "berlinStatus": "available",
           "images": [
             "assets/wolfgang-grope/09 90'er Jahre 1995 (Obst in Aquarell)/WG-Gemaelde-1991-1995-105.jpg"
-          ]
+          ],
+          "availability": "available"
         },
         {
           "id": "wg-09-075",
@@ -3901,7 +4162,8 @@ window.__WGA_CATALOG__={
           "berlinStatus": "available",
           "images": [
             "assets/wolfgang-grope/09 90'er Jahre 1995 (Obst in Aquarell)/WG-Gemaelde-1991-1995-106.jpg"
-          ]
+          ],
+          "availability": "available"
         },
         {
           "id": "wg-09-076",
@@ -3914,7 +4176,8 @@ window.__WGA_CATALOG__={
           "berlinStatus": "available",
           "images": [
             "assets/wolfgang-grope/09 90'er Jahre 1995 (Obst in Aquarell)/WG-Gemaelde-1991-1995-107.jpg"
-          ]
+          ],
+          "availability": "available"
         },
         {
           "id": "wg-09-077",
@@ -3927,7 +4190,8 @@ window.__WGA_CATALOG__={
           "berlinStatus": "available",
           "images": [
             "assets/wolfgang-grope/09 90'er Jahre 1995 (Obst in Aquarell)/WG-Gemaelde-1991-1995-108.jpg"
-          ]
+          ],
+          "availability": "available"
         },
         {
           "id": "wg-09-078",
@@ -3940,7 +4204,8 @@ window.__WGA_CATALOG__={
           "berlinStatus": "available",
           "images": [
             "assets/wolfgang-grope/09 90'er Jahre 1995 (Obst in Aquarell)/WG-Gemaelde-1991-1995-109.jpg"
-          ]
+          ],
+          "availability": "available"
         },
         {
           "id": "wg-09-079",
@@ -3953,7 +4218,8 @@ window.__WGA_CATALOG__={
           "berlinStatus": "available",
           "images": [
             "assets/wolfgang-grope/09 90'er Jahre 1995 (Obst in Aquarell)/WG-Gemaelde-1991-1995-110.jpg"
-          ]
+          ],
+          "availability": "available"
         },
         {
           "id": "wg-09-080",
@@ -3966,7 +4232,8 @@ window.__WGA_CATALOG__={
           "berlinStatus": "available",
           "images": [
             "assets/wolfgang-grope/09 90'er Jahre 1995 (Obst in Aquarell)/WG-Gemaelde-1991-1995-111.jpg"
-          ]
+          ],
+          "availability": "available"
         },
         {
           "id": "wg-09-081",
@@ -3979,7 +4246,8 @@ window.__WGA_CATALOG__={
           "berlinStatus": "available",
           "images": [
             "assets/wolfgang-grope/09 90'er Jahre 1995 (Obst in Aquarell)/WG-Tuschezeichnung-1995-08.jpg"
-          ]
+          ],
+          "availability": "available"
         }
       ]
     },
@@ -4014,7 +4282,8 @@ window.__WGA_CATALOG__={
           "berlinStatus": "available",
           "images": [
             "assets/wolfgang-grope/09 90'er Jahre 1995 (Ölkreide)/WG-Ölkreide-1995-87.jpg"
-          ]
+          ],
+          "availability": "available"
         },
         {
           "id": "wg-09-084",
@@ -4027,7 +4296,8 @@ window.__WGA_CATALOG__={
           "berlinStatus": "available",
           "images": [
             "assets/wolfgang-grope/09 90'er Jahre 1995 (Ölkreide)/WG-Ölkreide-1995-88.jpg"
-          ]
+          ],
+          "availability": "available"
         },
         {
           "id": "wg-09-085",
@@ -4040,7 +4310,8 @@ window.__WGA_CATALOG__={
           "berlinStatus": "available",
           "images": [
             "assets/wolfgang-grope/09 90'er Jahre 1995 (Ölkreide)/WG-Ölkreide-1995-90.jpg"
-          ]
+          ],
+          "availability": "available"
         }
       ]
     },
@@ -4062,7 +4333,8 @@ window.__WGA_CATALOG__={
           "berlinStatus": "available",
           "images": [
             "assets/wolfgang-grope/09 90'er Jahre 1995 (Skizzen Lofoten)/WG-Aquarell-Lofoten-1995-03.jpg"
-          ]
+          ],
+          "availability": "available"
         },
         {
           "id": "wg-09-087",
@@ -4075,7 +4347,8 @@ window.__WGA_CATALOG__={
           "berlinStatus": "available",
           "images": [
             "assets/wolfgang-grope/09 90'er Jahre 1995 (Skizzen Lofoten)/WG-Aquarell-Lofoten-1995-58.jpg"
-          ]
+          ],
+          "availability": "available"
         },
         {
           "id": "wg-09-088",
@@ -4088,7 +4361,8 @@ window.__WGA_CATALOG__={
           "berlinStatus": "available",
           "images": [
             "assets/wolfgang-grope/09 90'er Jahre 1995 (Skizzen Lofoten)/WG-Aquarell-Lofoten-1995-59.jpg"
-          ]
+          ],
+          "availability": "available"
         },
         {
           "id": "wg-09-089",
@@ -4101,7 +4375,8 @@ window.__WGA_CATALOG__={
           "berlinStatus": "available",
           "images": [
             "assets/wolfgang-grope/09 90'er Jahre 1995 (Skizzen Lofoten)/WG-Aquarell-Lofoten-1995-60.jpg"
-          ]
+          ],
+          "availability": "available"
         },
         {
           "id": "wg-09-090",
@@ -4114,7 +4389,8 @@ window.__WGA_CATALOG__={
           "berlinStatus": "available",
           "images": [
             "assets/wolfgang-grope/09 90'er Jahre 1995 (Skizzen Lofoten)/WG-Aquarell-Lofoten-1995-61.jpg"
-          ]
+          ],
+          "availability": "available"
         },
         {
           "id": "wg-09-091",
@@ -4127,7 +4403,8 @@ window.__WGA_CATALOG__={
           "berlinStatus": "available",
           "images": [
             "assets/wolfgang-grope/09 90'er Jahre 1995 (Skizzen Lofoten)/WG-Aquarell-Lofoten-1995-62.jpg"
-          ]
+          ],
+          "availability": "available"
         },
         {
           "id": "wg-09-092",
@@ -4140,7 +4417,8 @@ window.__WGA_CATALOG__={
           "berlinStatus": "available",
           "images": [
             "assets/wolfgang-grope/09 90'er Jahre 1995 (Skizzen Lofoten)/WG-Aquarell-Lofoten-1995-63.jpg"
-          ]
+          ],
+          "availability": "available"
         },
         {
           "id": "wg-09-093",
@@ -4153,7 +4431,8 @@ window.__WGA_CATALOG__={
           "berlinStatus": "available",
           "images": [
             "assets/wolfgang-grope/09 90'er Jahre 1995 (Skizzen Lofoten)/WG-Aquarell-Lofoten-1995-64.jpg"
-          ]
+          ],
+          "availability": "available"
         },
         {
           "id": "wg-09-094",
@@ -4166,7 +4445,8 @@ window.__WGA_CATALOG__={
           "berlinStatus": "available",
           "images": [
             "assets/wolfgang-grope/09 90'er Jahre 1995 (Skizzen Lofoten)/WG-Aquarell-Lofoten-1995-65.jpg"
-          ]
+          ],
+          "availability": "available"
         },
         {
           "id": "wg-09-095",
@@ -4179,7 +4459,8 @@ window.__WGA_CATALOG__={
           "berlinStatus": "available",
           "images": [
             "assets/wolfgang-grope/09 90'er Jahre 1995 (Skizzen Lofoten)/WG-Aquarell-Lofoten-1995-66.jpg"
-          ]
+          ],
+          "availability": "available"
         },
         {
           "id": "wg-09-096",
@@ -4192,7 +4473,8 @@ window.__WGA_CATALOG__={
           "berlinStatus": "available",
           "images": [
             "assets/wolfgang-grope/09 90'er Jahre 1995 (Skizzen Lofoten)/WG-Aquarell-Lofoten-1995-68.jpg"
-          ]
+          ],
+          "availability": "available"
         },
         {
           "id": "wg-09-097",
@@ -4205,7 +4487,8 @@ window.__WGA_CATALOG__={
           "berlinStatus": "available",
           "images": [
             "assets/wolfgang-grope/09 90'er Jahre 1995 (Skizzen Lofoten)/WG-Aquarell-Lofoten-1995-71.jpg"
-          ]
+          ],
+          "availability": "available"
         },
         {
           "id": "wg-09-098",
@@ -4218,7 +4501,8 @@ window.__WGA_CATALOG__={
           "berlinStatus": "available",
           "images": [
             "assets/wolfgang-grope/09 90'er Jahre 1995 (Skizzen Lofoten)/WG-Aquarell-Lofoten-1995-72.jpg"
-          ]
+          ],
+          "availability": "available"
         },
         {
           "id": "wg-09-099",
@@ -4231,7 +4515,8 @@ window.__WGA_CATALOG__={
           "berlinStatus": "available",
           "images": [
             "assets/wolfgang-grope/09 90'er Jahre 1995 (Skizzen Lofoten)/WG-Aquarell-Lofoten-1995-73.jpg"
-          ]
+          ],
+          "availability": "available"
         },
         {
           "id": "wg-09-100",
@@ -4244,7 +4529,8 @@ window.__WGA_CATALOG__={
           "berlinStatus": "available",
           "images": [
             "assets/wolfgang-grope/09 90'er Jahre 1995 (Skizzen Lofoten)/WG-Aquarell-Lofoten-1995-74.jpg"
-          ]
+          ],
+          "availability": "available"
         },
         {
           "id": "wg-09-101",
@@ -4257,7 +4543,8 @@ window.__WGA_CATALOG__={
           "berlinStatus": "available",
           "images": [
             "assets/wolfgang-grope/09 90'er Jahre 1995 (Skizzen Lofoten)/WG-Aquarell-Lofoten-1995-75.jpg"
-          ]
+          ],
+          "availability": "available"
         },
         {
           "id": "wg-09-102",
@@ -4270,7 +4557,8 @@ window.__WGA_CATALOG__={
           "berlinStatus": "available",
           "images": [
             "assets/wolfgang-grope/09 90'er Jahre 1995 (Skizzen Lofoten)/WG-Bleistiftskizze-1995-67.jpg"
-          ]
+          ],
+          "availability": "available"
         },
         {
           "id": "wg-09-103",
@@ -4283,7 +4571,8 @@ window.__WGA_CATALOG__={
           "berlinStatus": "available",
           "images": [
             "assets/wolfgang-grope/09 90'er Jahre 1995 (Skizzen Lofoten)/WG-Bleistiftskizze-1995-69.jpg"
-          ]
+          ],
+          "availability": "available"
         },
         {
           "id": "wg-09-104",
@@ -4296,7 +4585,8 @@ window.__WGA_CATALOG__={
           "berlinStatus": "available",
           "images": [
             "assets/wolfgang-grope/09 90'er Jahre 1995 (Skizzen Lofoten)/WG-Gemaelde-1991-1995-76.jpg"
-          ]
+          ],
+          "availability": "available"
         },
         {
           "id": "wg-09-105",
@@ -4309,7 +4599,8 @@ window.__WGA_CATALOG__={
           "berlinStatus": "available",
           "images": [
             "assets/wolfgang-grope/09 90'er Jahre 1995 (Skizzen Lofoten)/WG-Gemaelde-1991-1995-77.jpg"
-          ]
+          ],
+          "availability": "available"
         },
         {
           "id": "wg-09-106",
@@ -4322,7 +4613,8 @@ window.__WGA_CATALOG__={
           "berlinStatus": "available",
           "images": [
             "assets/wolfgang-grope/09 90'er Jahre 1995 (Skizzen Lofoten)/WG-Gemaelde-1991-1995-78.jpg"
-          ]
+          ],
+          "availability": "available"
         },
         {
           "id": "wg-09-107",
@@ -4335,7 +4627,8 @@ window.__WGA_CATALOG__={
           "berlinStatus": "available",
           "images": [
             "assets/wolfgang-grope/09 90'er Jahre 1995 (Skizzen Lofoten)/WG-Gemaelde-1991-1995-80.jpg"
-          ]
+          ],
+          "availability": "available"
         },
         {
           "id": "wg-09-108",
@@ -4348,7 +4641,8 @@ window.__WGA_CATALOG__={
           "berlinStatus": "available",
           "images": [
             "assets/wolfgang-grope/09 90'er Jahre 1995 (Skizzen Lofoten)/WG-Gemaelde-1991-1995-81.jpg"
-          ]
+          ],
+          "availability": "available"
         },
         {
           "id": "wg-09-109",
@@ -4361,7 +4655,8 @@ window.__WGA_CATALOG__={
           "berlinStatus": "available",
           "images": [
             "assets/wolfgang-grope/09 90'er Jahre 1995 (Skizzen Lofoten)/WG-Gemaelde-1991-1995-82.jpg"
-          ]
+          ],
+          "availability": "available"
         },
         {
           "id": "wg-09-110",
@@ -4374,7 +4669,8 @@ window.__WGA_CATALOG__={
           "berlinStatus": "available",
           "images": [
             "assets/wolfgang-grope/09 90'er Jahre 1995 (Skizzen Lofoten)/WG-Gemaelde-1998-2001-02.jpg"
-          ]
+          ],
+          "availability": "available"
         },
         {
           "id": "wg-09-111",
@@ -4387,7 +4683,8 @@ window.__WGA_CATALOG__={
           "berlinStatus": "available",
           "images": [
             "assets/wolfgang-grope/09 90'er Jahre 1995 (Skizzen Lofoten)/WG-Ölkreide-1995-34.jpg"
-          ]
+          ],
+          "availability": "available"
         },
         {
           "id": "wg-09-112",
@@ -4400,7 +4697,8 @@ window.__WGA_CATALOG__={
           "berlinStatus": "available",
           "images": [
             "assets/wolfgang-grope/09 90'er Jahre 1995 (Skizzen Lofoten)/WG-Ölkreide-1995-70.jpg"
-          ]
+          ],
+          "availability": "available"
         },
         {
           "id": "wg-09-113",
@@ -4413,7 +4711,8 @@ window.__WGA_CATALOG__={
           "berlinStatus": "available",
           "images": [
             "assets/wolfgang-grope/09 90'er Jahre 1995 (Skizzen Lofoten)/WG-Skizze-1991-1995-42.jpg"
-          ]
+          ],
+          "availability": "available"
         },
         {
           "id": "wg-09-114",
@@ -4426,7 +4725,8 @@ window.__WGA_CATALOG__={
           "berlinStatus": "available",
           "images": [
             "assets/wolfgang-grope/09 90'er Jahre 1995 (Skizzen Lofoten)/WG-Skizze-1991-1995-43.jpg"
-          ]
+          ],
+          "availability": "available"
         },
         {
           "id": "wg-09-115",
@@ -4439,7 +4739,8 @@ window.__WGA_CATALOG__={
           "berlinStatus": "available",
           "images": [
             "assets/wolfgang-grope/09 90'er Jahre 1995 (Skizzen Lofoten)/WG-Skizze-1991-1995-44.jpg"
-          ]
+          ],
+          "availability": "available"
         },
         {
           "id": "wg-09-116",
@@ -4452,7 +4753,8 @@ window.__WGA_CATALOG__={
           "berlinStatus": "available",
           "images": [
             "assets/wolfgang-grope/09 90'er Jahre 1995 (Skizzen Lofoten)/WG-Skizze-1991-1995-45.jpg"
-          ]
+          ],
+          "availability": "available"
         },
         {
           "id": "wg-09-117",
@@ -4465,7 +4767,8 @@ window.__WGA_CATALOG__={
           "berlinStatus": "available",
           "images": [
             "assets/wolfgang-grope/09 90'er Jahre 1995 (Skizzen Lofoten)/WG-Skizze-1991-1995-46.jpg"
-          ]
+          ],
+          "availability": "available"
         },
         {
           "id": "wg-09-118",
@@ -4478,7 +4781,8 @@ window.__WGA_CATALOG__={
           "berlinStatus": "available",
           "images": [
             "assets/wolfgang-grope/09 90'er Jahre 1995 (Skizzen Lofoten)/WG-Skizze-1991-36.jpg"
-          ]
+          ],
+          "availability": "available"
         },
         {
           "id": "wg-09-119",
@@ -4491,7 +4795,8 @@ window.__WGA_CATALOG__={
           "berlinStatus": "available",
           "images": [
             "assets/wolfgang-grope/09 90'er Jahre 1995 (Skizzen Lofoten)/WG-Skizze-1991-38.jpg"
-          ]
+          ],
+          "availability": "available"
         },
         {
           "id": "wg-09-120",
@@ -4504,7 +4809,8 @@ window.__WGA_CATALOG__={
           "berlinStatus": "available",
           "images": [
             "assets/wolfgang-grope/09 90'er Jahre 1995 (Skizzen Lofoten)/WG-Skizze-1999-07.jpg"
-          ]
+          ],
+          "availability": "available"
         },
         {
           "id": "wg-09-121",
@@ -4517,7 +4823,8 @@ window.__WGA_CATALOG__={
           "berlinStatus": "available",
           "images": [
             "assets/wolfgang-grope/09 90'er Jahre 1995 (Skizzen Lofoten)/WG-Skizze-2001-2003-11.jpg"
-          ]
+          ],
+          "availability": "available"
         },
         {
           "id": "wg-09-122",
@@ -4530,7 +4837,8 @@ window.__WGA_CATALOG__={
           "berlinStatus": "available",
           "images": [
             "assets/wolfgang-grope/09 90'er Jahre 1995 (Skizzen Lofoten)/WG-Tuschezeichnung-1991-33.jpg"
-          ]
+          ],
+          "availability": "available"
         },
         {
           "id": "wg-09-123",
@@ -4543,7 +4851,8 @@ window.__WGA_CATALOG__={
           "berlinStatus": "available",
           "images": [
             "assets/wolfgang-grope/09 90'er Jahre 1995 (Skizzen Lofoten)/WG-Tuschezeichnung-1991-37.jpg"
-          ]
+          ],
+          "availability": "available"
         },
         {
           "id": "wg-09-124",
@@ -4556,7 +4865,8 @@ window.__WGA_CATALOG__={
           "berlinStatus": "available",
           "images": [
             "assets/wolfgang-grope/09 90'er Jahre 1995 (Skizzen Lofoten)/WG-Tuschezeichnung-1995-54.jpg"
-          ]
+          ],
+          "availability": "available"
         },
         {
           "id": "wg-09-125",
@@ -4569,7 +4879,8 @@ window.__WGA_CATALOG__={
           "berlinStatus": "available",
           "images": [
             "assets/wolfgang-grope/09 90'er Jahre 1995 (Skizzen Lofoten)/WG-Tuschezeichnung-1995-79.jpg"
-          ]
+          ],
+          "availability": "available"
         }
       ]
     },
@@ -4591,7 +4902,8 @@ window.__WGA_CATALOG__={
           "berlinStatus": "available",
           "images": [
             "assets/wolfgang-grope/10 2000'er Jahre (Grafikdruck)/WG-Acryldruck-2002-16.jpg"
-          ]
+          ],
+          "availability": "available"
         }
       ]
     },
@@ -4639,7 +4951,8 @@ window.__WGA_CATALOG__={
           "berlinStatus": "available",
           "images": [
             "assets/wolfgang-grope/10 2000'er Jahre 1999-2002 (Ölmalerei)/WG-Ölmalerei-1998-01.jpg"
-          ]
+          ],
+          "availability": "available"
         },
         {
           "id": "wg-10-005",
@@ -4652,7 +4965,8 @@ window.__WGA_CATALOG__={
           "berlinStatus": "available",
           "images": [
             "assets/wolfgang-grope/10 2000'er Jahre 1999-2002 (Ölmalerei)/WG-Ölmalerei-1999-03.jpg"
-          ]
+          ],
+          "availability": "available"
         },
         {
           "id": "wg-10-006",
@@ -4665,7 +4979,8 @@ window.__WGA_CATALOG__={
           "berlinStatus": "available",
           "images": [
             "assets/wolfgang-grope/10 2000'er Jahre 1999-2002 (Ölmalerei)/WG-Ölmalerei-1999-04.jpg"
-          ]
+          ],
+          "availability": "available"
         },
         {
           "id": "wg-10-007",
@@ -4678,7 +4993,8 @@ window.__WGA_CATALOG__={
           "berlinStatus": "available",
           "images": [
             "assets/wolfgang-grope/10 2000'er Jahre 1999-2002 (Ölmalerei)/WG-Ölmalerei-1999-05.jpg"
-          ]
+          ],
+          "availability": "available"
         },
         {
           "id": "wg-10-008",
@@ -4713,7 +5029,8 @@ window.__WGA_CATALOG__={
           "berlinStatus": "available",
           "images": [
             "assets/wolfgang-grope/10 2000'er Jahre 2000-2002 (Kreide Acryl Radierung)/WG-Gemaelde-2002-01.jpg"
-          ]
+          ],
+          "availability": "available"
         },
         {
           "id": "wg-10-010",
@@ -4726,7 +5043,8 @@ window.__WGA_CATALOG__={
           "berlinStatus": "available",
           "images": [
             "assets/wolfgang-grope/10 2000'er Jahre 2000-2002 (Kreide Acryl Radierung)/WG-Gemaelde-2002-02.jpg"
-          ]
+          ],
+          "availability": "available"
         },
         {
           "id": "wg-10-011",
@@ -4739,7 +5057,8 @@ window.__WGA_CATALOG__={
           "berlinStatus": "available",
           "images": [
             "assets/wolfgang-grope/10 2000'er Jahre 2000-2002 (Kreide Acryl Radierung)/WG-Gemaelde-2002-03 Kopie.jpg"
-          ]
+          ],
+          "availability": "available"
         },
         {
           "id": "wg-10-012",
@@ -4752,7 +5071,8 @@ window.__WGA_CATALOG__={
           "berlinStatus": "available",
           "images": [
             "assets/wolfgang-grope/10 2000'er Jahre 2000-2002 (Kreide Acryl Radierung)/WG-Gemaelde-2002-03.jpg"
-          ]
+          ],
+          "availability": "available"
         },
         {
           "id": "wg-10-013",
@@ -4765,7 +5085,8 @@ window.__WGA_CATALOG__={
           "berlinStatus": "available",
           "images": [
             "assets/wolfgang-grope/10 2000'er Jahre 2000-2002 (Kreide Acryl Radierung)/WG-Gemaelde-2002-06 Kopie.jpg"
-          ]
+          ],
+          "availability": "available"
         },
         {
           "id": "wg-10-014",
@@ -4778,7 +5099,8 @@ window.__WGA_CATALOG__={
           "berlinStatus": "available",
           "images": [
             "assets/wolfgang-grope/10 2000'er Jahre 2000-2002 (Kreide Acryl Radierung)/WG-Gemaelde-2002-06.jpg"
-          ]
+          ],
+          "availability": "available"
         },
         {
           "id": "wg-10-015",
@@ -4791,7 +5113,8 @@ window.__WGA_CATALOG__={
           "berlinStatus": "available",
           "images": [
             "assets/wolfgang-grope/10 2000'er Jahre 2000-2002 (Kreide Acryl Radierung)/WG-Gemaelde-2002-07.jpg"
-          ]
+          ],
+          "availability": "available"
         },
         {
           "id": "wg-10-016",
@@ -4804,7 +5127,8 @@ window.__WGA_CATALOG__={
           "berlinStatus": "available",
           "images": [
             "assets/wolfgang-grope/10 2000'er Jahre 2000-2002 (Kreide Acryl Radierung)/WG-Gemaelde-2002-08.jpg"
-          ]
+          ],
+          "availability": "available"
         },
         {
           "id": "wg-10-017",
@@ -4817,7 +5141,8 @@ window.__WGA_CATALOG__={
           "berlinStatus": "available",
           "images": [
             "assets/wolfgang-grope/10 2000'er Jahre 2000-2002 (Kreide Acryl Radierung)/WG-Gemaelde-2002-09.jpg"
-          ]
+          ],
+          "availability": "available"
         },
         {
           "id": "wg-10-018",
@@ -4830,7 +5155,8 @@ window.__WGA_CATALOG__={
           "berlinStatus": "available",
           "images": [
             "assets/wolfgang-grope/10 2000'er Jahre 2000-2002 (Kreide Acryl Radierung)/WG-Gemaelde-2002-10.jpg"
-          ]
+          ],
+          "availability": "available"
         },
         {
           "id": "wg-10-019",
@@ -4843,7 +5169,8 @@ window.__WGA_CATALOG__={
           "berlinStatus": "available",
           "images": [
             "assets/wolfgang-grope/10 2000'er Jahre 2000-2002 (Kreide Acryl Radierung)/WG-Gemaelde-2002-11.jpg"
-          ]
+          ],
+          "availability": "available"
         },
         {
           "id": "wg-10-020",
@@ -4856,7 +5183,8 @@ window.__WGA_CATALOG__={
           "berlinStatus": "available",
           "images": [
             "assets/wolfgang-grope/10 2000'er Jahre 2000-2002 (Kreide Acryl Radierung)/WG-Gemaelde-2002-12.jpg"
-          ]
+          ],
+          "availability": "available"
         },
         {
           "id": "wg-10-021",
@@ -4869,7 +5197,8 @@ window.__WGA_CATALOG__={
           "berlinStatus": "available",
           "images": [
             "assets/wolfgang-grope/10 2000'er Jahre 2000-2002 (Kreide Acryl Radierung)/WG-Gemaelde-2002-14.jpg"
-          ]
+          ],
+          "availability": "available"
         },
         {
           "id": "wg-10-022",
@@ -4882,7 +5211,8 @@ window.__WGA_CATALOG__={
           "berlinStatus": "available",
           "images": [
             "assets/wolfgang-grope/10 2000'er Jahre 2000-2002 (Kreide Acryl Radierung)/WG-Gemaelde-2002-15 Kopie.jpg"
-          ]
+          ],
+          "availability": "available"
         },
         {
           "id": "wg-10-023",
@@ -4895,7 +5225,8 @@ window.__WGA_CATALOG__={
           "berlinStatus": "available",
           "images": [
             "assets/wolfgang-grope/10 2000'er Jahre 2000-2002 (Kreide Acryl Radierung)/WG-Gemaelde-2002-15.jpg"
-          ]
+          ],
+          "availability": "available"
         },
         {
           "id": "wg-10-024",
@@ -4908,7 +5239,8 @@ window.__WGA_CATALOG__={
           "berlinStatus": "available",
           "images": [
             "assets/wolfgang-grope/10 2000'er Jahre 2000-2002 (Kreide Acryl Radierung)/WG-Grafik-1976-1991-55.jpg"
-          ]
+          ],
+          "availability": "available"
         }
       ]
     },
@@ -4930,7 +5262,8 @@ window.__WGA_CATALOG__={
           "berlinStatus": "available",
           "images": [
             "assets/wolfgang-grope/10 2000'er Jahre 2001-2007 (Naives Malen)/WG-Aquarell-2001-01.jpg"
-          ]
+          ],
+          "availability": "available"
         },
         {
           "id": "wg-10-026",
@@ -4943,7 +5276,8 @@ window.__WGA_CATALOG__={
           "berlinStatus": "available",
           "images": [
             "assets/wolfgang-grope/10 2000'er Jahre 2001-2007 (Naives Malen)/WG-Aquarell-2001-05.jpg"
-          ]
+          ],
+          "availability": "available"
         },
         {
           "id": "wg-10-027",
@@ -4956,7 +5290,8 @@ window.__WGA_CATALOG__={
           "berlinStatus": "available",
           "images": [
             "assets/wolfgang-grope/10 2000'er Jahre 2001-2007 (Naives Malen)/WG-Aquarell-2001-14.jpg"
-          ]
+          ],
+          "availability": "available"
         },
         {
           "id": "wg-10-028",
@@ -4969,7 +5304,8 @@ window.__WGA_CATALOG__={
           "berlinStatus": "available",
           "images": [
             "assets/wolfgang-grope/10 2000'er Jahre 2001-2007 (Naives Malen)/WG-Aquarell-2001-15.jpg"
-          ]
+          ],
+          "availability": "available"
         },
         {
           "id": "wg-10-029",
@@ -4982,7 +5318,8 @@ window.__WGA_CATALOG__={
           "berlinStatus": "available",
           "images": [
             "assets/wolfgang-grope/10 2000'er Jahre 2001-2007 (Naives Malen)/WG-Aquarell-2001-16.jpg"
-          ]
+          ],
+          "availability": "available"
         },
         {
           "id": "wg-10-030",
@@ -4995,7 +5332,8 @@ window.__WGA_CATALOG__={
           "berlinStatus": "available",
           "images": [
             "assets/wolfgang-grope/10 2000'er Jahre 2001-2007 (Naives Malen)/WG-Aquarell-2003-06.jpg"
-          ]
+          ],
+          "availability": "available"
         },
         {
           "id": "wg-10-031",
@@ -5008,7 +5346,8 @@ window.__WGA_CATALOG__={
           "berlinStatus": "available",
           "images": [
             "assets/wolfgang-grope/10 2000'er Jahre 2001-2007 (Naives Malen)/WG-Aquarell-2003-13.jpg"
-          ]
+          ],
+          "availability": "available"
         },
         {
           "id": "wg-10-032",
@@ -5021,7 +5360,8 @@ window.__WGA_CATALOG__={
           "berlinStatus": "available",
           "images": [
             "assets/wolfgang-grope/10 2000'er Jahre 2001-2007 (Naives Malen)/WG-Aquarell-2005-01.jpg"
-          ]
+          ],
+          "availability": "available"
         },
         {
           "id": "wg-10-033",
@@ -5034,7 +5374,8 @@ window.__WGA_CATALOG__={
           "berlinStatus": "available",
           "images": [
             "assets/wolfgang-grope/10 2000'er Jahre 2001-2007 (Naives Malen)/WG-Aquarell-2007-02.jpg"
-          ]
+          ],
+          "availability": "available"
         },
         {
           "id": "wg-10-034",
@@ -5047,7 +5388,8 @@ window.__WGA_CATALOG__={
           "berlinStatus": "available",
           "images": [
             "assets/wolfgang-grope/10 2000'er Jahre 2001-2007 (Naives Malen)/WG-Gemaelde-2001-2003-02.jpg"
-          ]
+          ],
+          "availability": "available"
         },
         {
           "id": "wg-10-035",
@@ -5060,7 +5402,8 @@ window.__WGA_CATALOG__={
           "berlinStatus": "available",
           "images": [
             "assets/wolfgang-grope/10 2000'er Jahre 2001-2007 (Naives Malen)/WG-Skizze-2001-2003-07.jpg"
-          ]
+          ],
+          "availability": "available"
         },
         {
           "id": "wg-10-036",
@@ -5073,7 +5416,8 @@ window.__WGA_CATALOG__={
           "berlinStatus": "available",
           "images": [
             "assets/wolfgang-grope/10 2000'er Jahre 2001-2007 (Naives Malen)/WG-Skizze-2001-2003-08.jpg"
-          ]
+          ],
+          "availability": "available"
         },
         {
           "id": "wg-10-037",
@@ -5086,7 +5430,8 @@ window.__WGA_CATALOG__={
           "berlinStatus": "available",
           "images": [
             "assets/wolfgang-grope/10 2000'er Jahre 2001-2007 (Naives Malen)/WG-Skizze-2001-2003-09.jpg"
-          ]
+          ],
+          "availability": "available"
         },
         {
           "id": "wg-10-038",
@@ -5099,7 +5444,8 @@ window.__WGA_CATALOG__={
           "berlinStatus": "available",
           "images": [
             "assets/wolfgang-grope/10 2000'er Jahre 2001-2007 (Naives Malen)/WG-Skizze-2001-2003-10.jpg"
-          ]
+          ],
+          "availability": "available"
         },
         {
           "id": "wg-10-039",
@@ -5112,7 +5458,8 @@ window.__WGA_CATALOG__={
           "berlinStatus": "available",
           "images": [
             "assets/wolfgang-grope/10 2000'er Jahre 2001-2007 (Naives Malen)/WG-Skizze-2001-2003-12.jpg"
-          ]
+          ],
+          "availability": "available"
         },
         {
           "id": "wg-10-040",
@@ -5125,7 +5472,8 @@ window.__WGA_CATALOG__={
           "berlinStatus": "available",
           "images": [
             "assets/wolfgang-grope/10 2000'er Jahre 2001-2007 (Naives Malen)/WG-Tuschezeichnung-1994-56.jpg"
-          ]
+          ],
+          "availability": "available"
         },
         {
           "id": "wg-10-041",
@@ -5138,7 +5486,8 @@ window.__WGA_CATALOG__={
           "berlinStatus": "available",
           "images": [
             "assets/wolfgang-grope/10 2000'er Jahre 2001-2007 (Naives Malen)/WG-Tuschezeichnung-2001-04.jpg"
-          ]
+          ],
+          "availability": "available"
         }
       ]
     },
@@ -5160,7 +5509,8 @@ window.__WGA_CATALOG__={
           "berlinStatus": "available",
           "images": [
             "assets/wolfgang-grope/11 Keramik/WG-Keramik-01.jpg"
-          ]
+          ],
+          "availability": "available"
         },
         {
           "id": "wg-11-002",
@@ -5186,7 +5536,8 @@ window.__WGA_CATALOG__={
           "berlinStatus": "available",
           "images": [
             "assets/wolfgang-grope/11 Keramik/WG-Keramik-06.jpg"
-          ]
+          ],
+          "availability": "available"
         },
         {
           "id": "wg-11-004",
@@ -5199,7 +5550,8 @@ window.__WGA_CATALOG__={
           "berlinStatus": "available",
           "images": [
             "assets/wolfgang-grope/11 Keramik/WG-Keramik-14.jpg"
-          ]
+          ],
+          "availability": "available"
         },
         {
           "id": "wg-11-005",
@@ -5212,7 +5564,8 @@ window.__WGA_CATALOG__={
           "berlinStatus": "available",
           "images": [
             "assets/wolfgang-grope/11 Keramik/WG-Keramik-02.jpg"
-          ]
+          ],
+          "availability": "available"
         },
         {
           "id": "wg-11-006",
@@ -5225,7 +5578,8 @@ window.__WGA_CATALOG__={
           "berlinStatus": "available",
           "images": [
             "assets/wolfgang-grope/11 Keramik/WG-Keramik-03.jpg"
-          ]
+          ],
+          "availability": "available"
         },
         {
           "id": "wg-11-007",
@@ -5252,7 +5606,8 @@ window.__WGA_CATALOG__={
           "images": [
             "assets/wolfgang-grope/11 Keramik/WG-Keramik-10.jpg",
             "assets/wolfgang-grope/11 Keramik/WG-Keramik-11.jpg"
-          ]
+          ],
+          "availability": "available"
         },
         {
           "id": "wg-11-009",
@@ -5278,7 +5633,8 @@ window.__WGA_CATALOG__={
           "berlinStatus": "available",
           "images": [
             "assets/wolfgang-grope/11 Keramik/WG-Keramik-12.jpg"
-          ]
+          ],
+          "availability": "available"
         },
         {
           "id": "wg-11-011",
@@ -5304,7 +5660,8 @@ window.__WGA_CATALOG__={
           "berlinStatus": "available",
           "images": [
             "assets/wolfgang-grope/11 Keramik/WG-Keramik-20.jpg"
-          ]
+          ],
+          "availability": "available"
         },
         {
           "id": "wg-11-013",
@@ -5317,7 +5674,8 @@ window.__WGA_CATALOG__={
           "berlinStatus": "available",
           "images": [
             "assets/wolfgang-grope/11 Keramik/WG-Keramik-15.jpg"
-          ]
+          ],
+          "availability": "available"
         },
         {
           "id": "wg-11-014",
@@ -5330,7 +5688,8 @@ window.__WGA_CATALOG__={
           "berlinStatus": "available",
           "images": [
             "assets/wolfgang-grope/11 Keramik/WG-Keramik-16.jpg"
-          ]
+          ],
+          "availability": "available"
         },
         {
           "id": "wg-11-015",
@@ -5343,7 +5702,8 @@ window.__WGA_CATALOG__={
           "berlinStatus": "available",
           "images": [
             "assets/wolfgang-grope/11 Keramik/WG-Keramik-17.jpg"
-          ]
+          ],
+          "availability": "available"
         },
         {
           "id": "wg-11-016",
@@ -5356,7 +5716,8 @@ window.__WGA_CATALOG__={
           "berlinStatus": "available",
           "images": [
             "assets/wolfgang-grope/11 Keramik/WG-Keramik-18.jpg"
-          ]
+          ],
+          "availability": "available"
         },
         {
           "id": "wg-11-017",
@@ -5382,7 +5743,8 @@ window.__WGA_CATALOG__={
           "berlinStatus": "available",
           "images": [
             "assets/wolfgang-grope/11 Keramik/WG-Keramik-21.jpg"
-          ]
+          ],
+          "availability": "available"
         },
         {
           "id": "wg-11-019",
@@ -5395,7 +5757,8 @@ window.__WGA_CATALOG__={
           "berlinStatus": "available",
           "images": [
             "assets/wolfgang-grope/11 Keramik/WG-Keramik-22.jpg"
-          ]
+          ],
+          "availability": "available"
         },
         {
           "id": "wg-11-020",
@@ -5408,7 +5771,8 @@ window.__WGA_CATALOG__={
           "berlinStatus": "available",
           "images": [
             "assets/wolfgang-grope/11 Keramik/WG-Keramik-23.jpg"
-          ]
+          ],
+          "availability": "available"
         },
         {
           "id": "wg-11-021",
@@ -5421,7 +5785,8 @@ window.__WGA_CATALOG__={
           "berlinStatus": "available",
           "images": [
             "assets/wolfgang-grope/11 Keramik/WG-Keramik-24.jpg"
-          ]
+          ],
+          "availability": "available"
         },
         {
           "id": "wg-11-022",
@@ -5434,7 +5799,8 @@ window.__WGA_CATALOG__={
           "berlinStatus": "available",
           "images": [
             "assets/wolfgang-grope/11 Keramik/WG-Keramik-25.jpg"
-          ]
+          ],
+          "availability": "available"
         },
         {
           "id": "wg-11-023",
@@ -5447,7 +5813,8 @@ window.__WGA_CATALOG__={
           "berlinStatus": "available",
           "images": [
             "assets/wolfgang-grope/11 Keramik/WG-Keramik-27.jpg"
-          ]
+          ],
+          "availability": "available"
         },
         {
           "id": "wg-11-024",
@@ -5460,7 +5827,8 @@ window.__WGA_CATALOG__={
           "berlinStatus": "available",
           "images": [
             "assets/wolfgang-grope/11 Keramik/WG-Keramik-28.jpg"
-          ]
+          ],
+          "availability": "available"
         },
         {
           "id": "wg-11-025",
@@ -5486,7 +5854,8 @@ window.__WGA_CATALOG__={
           "berlinStatus": "available",
           "images": [
             "assets/wolfgang-grope/11 Keramik/WG-Keramik-30.jpg"
-          ]
+          ],
+          "availability": "available"
         },
         {
           "id": "wg-11-027",
@@ -5538,7 +5907,8 @@ window.__WGA_CATALOG__={
           "berlinStatus": "available",
           "images": [
             "assets/wolfgang-grope/11 Keramik/WG-Keramik-31.jpg"
-          ]
+          ],
+          "availability": "available"
         },
         {
           "id": "wg-11-031",
@@ -5551,7 +5921,8 @@ window.__WGA_CATALOG__={
           "berlinStatus": "available",
           "images": [
             "assets/wolfgang-grope/11 Keramik/WG-Keramik-38.jpg"
-          ]
+          ],
+          "availability": "available"
         },
         {
           "id": "wg-11-032",
@@ -5577,7 +5948,8 @@ window.__WGA_CATALOG__={
           "berlinStatus": "available",
           "images": [
             "assets/wolfgang-grope/11 Keramik/WG-Keramik-36.jpg"
-          ]
+          ],
+          "availability": "available"
         },
         {
           "id": "wg-11-034",
@@ -5590,7 +5962,8 @@ window.__WGA_CATALOG__={
           "berlinStatus": "available",
           "images": [
             "assets/wolfgang-grope/11 Keramik/WG-Keramik-37.jpg"
-          ]
+          ],
+          "availability": "available"
         },
         {
           "id": "wg-11-035-a",
@@ -5604,7 +5977,8 @@ window.__WGA_CATALOG__={
           "images": [
             "assets/wolfgang-grope/11 Keramik/WG-Keramik-39.jpg",
             "assets/wolfgang-grope/11 Keramik/WG-Keramik-42.jpg"
-          ]
+          ],
+          "availability": "available"
         },
         {
           "id": "wg-11-036-a",
@@ -5618,7 +5992,8 @@ window.__WGA_CATALOG__={
           "images": [
             "assets/wolfgang-grope/11 Keramik/WG-Keramik-59.jpg",
             "assets/wolfgang-grope/11 Keramik/WG-Keramik-61.jpg"
-          ]
+          ],
+          "availability": "available"
         },
         {
           "id": "wg-11-037-a",
@@ -5632,7 +6007,8 @@ window.__WGA_CATALOG__={
           "images": [
             "assets/wolfgang-grope/11 Keramik/WG-Keramik-07.jpg",
             "assets/wolfgang-grope/11 Keramik/WG-Keramik-08.jpg"
-          ]
+          ],
+          "availability": "available"
         },
         {
           "id": "wg-11-038",
@@ -5645,7 +6021,8 @@ window.__WGA_CATALOG__={
           "berlinStatus": "available",
           "images": [
             "assets/wolfgang-grope/11 Keramik/WG-Keramik-13.jpg"
-          ]
+          ],
+          "availability": "available"
         },
         {
           "id": "wg-11-039",
@@ -5658,7 +6035,8 @@ window.__WGA_CATALOG__={
           "berlinStatus": "available",
           "images": [
             "assets/wolfgang-grope/11 Keramik/WG-Keramik-43.jpg"
-          ]
+          ],
+          "availability": "available"
         },
         {
           "id": "wg-11-040",
@@ -5712,7 +6090,8 @@ window.__WGA_CATALOG__={
           "images": [
             "assets/wolfgang-grope/11 Keramik/WG-Keramik-48.jpg",
             "assets/wolfgang-grope/11 Keramik/WG-Keramik-55.jpg"
-          ]
+          ],
+          "availability": "available"
         },
         {
           "id": "wg-11-044",
@@ -5725,7 +6104,8 @@ window.__WGA_CATALOG__={
           "berlinStatus": "available",
           "images": [
             "assets/wolfgang-grope/11 Keramik/WG-Keramik-57.jpg"
-          ]
+          ],
+          "availability": "available"
         },
         {
           "id": "wg-11-045-a",
@@ -5739,7 +6119,8 @@ window.__WGA_CATALOG__={
           "images": [
             "assets/wolfgang-grope/11 Keramik/WG-Keramik-49.jpg",
             "assets/wolfgang-grope/11 Keramik/WG-Keramik-50.jpg"
-          ]
+          ],
+          "availability": "available"
         },
         {
           "id": "wg-11-046",
@@ -5752,7 +6133,8 @@ window.__WGA_CATALOG__={
           "berlinStatus": "available",
           "images": [
             "assets/wolfgang-grope/11 Keramik/WG-Keramik-51.jpg"
-          ]
+          ],
+          "availability": "available"
         },
         {
           "id": "wg-11-047",
@@ -5778,7 +6160,8 @@ window.__WGA_CATALOG__={
           "berlinStatus": "available",
           "images": [
             "assets/wolfgang-grope/11 Keramik/WG-Keramik-54.jpg"
-          ]
+          ],
+          "availability": "available"
         },
         {
           "id": "wg-11-049",
@@ -5791,7 +6174,8 @@ window.__WGA_CATALOG__={
           "berlinStatus": "available",
           "images": [
             "assets/wolfgang-grope/11 Keramik/WG-Keramik-56.jpg"
-          ]
+          ],
+          "availability": "available"
         },
         {
           "id": "wg-11-050",
@@ -5817,7 +6201,8 @@ window.__WGA_CATALOG__={
           "berlinStatus": "available",
           "images": [
             "assets/wolfgang-grope/11 Keramik/WG-Keramik-62.jpg"
-          ]
+          ],
+          "availability": "available"
         },
         {
           "id": "wg-11-052",
@@ -5830,7 +6215,8 @@ window.__WGA_CATALOG__={
           "berlinStatus": "available",
           "images": [
             "assets/wolfgang-grope/11 Keramik/WG-Keramik-60.jpg"
-          ]
+          ],
+          "availability": "available"
         },
         {
           "id": "wg-11-053",
@@ -5879,10 +6265,11 @@ window.__WGA_CATALOG__={
           "medium": "Keramik",
           "dimensions": "—",
           "body": "",
-          "berlinStatus": "available",
+          "berlinStatus": "unavailable",
           "images": [
             "assets/wolfgang-grope/11 Keramik/WG-Keramik-66.jpg"
-          ]
+          ],
+          "availability": "in_use"
         }
       ]
     }
