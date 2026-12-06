@@ -1552,3 +1552,39 @@ button.wga-berlin-dot:focus-visible {
     aspect-ratio: 4 / 3;
   }
 }
+
+/* Lightbox: Preis + Anfrage-Button */
+.wga-popup__inquiry {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.6em;
+  pointer-events: auto;
+}
+.wga-popup__inquiry[hidden],
+.wga-popup__price[hidden] { display: none; }
+.wga-popup__price {
+  margin: 0;
+  font-family: var(--font-sans);
+  font-size: clamp(0.95rem, 1.6vw, 1.1rem);
+  font-weight: 400;
+  letter-spacing: 0.04em;
+  color: #fff;
+  text-shadow: 0 1px 12px rgba(0, 0, 0, 0.55);
+}
+.wga-popup__inquiry-btn {
+  display: inline-block;
+  padding: 0.7em 1.6em;
+  border-radius: 999px;
+  background: #fff;
+  color: #0a0a0a;
+  font-family: var(--font-sans);
+  font-size: clamp(0.85rem, 1.4vw, 0.95rem);
+  font-weight: 500;
+  letter-spacing: 0.04em;
+  text-decoration: none;
+  box-shadow: 0 1px 10px rgba(0, 0, 0, 0.2);
+  -webkit-tap-highlight-color: transparent;
+}
+.wga-popup__inquiry-btn:hover,
+.wga-popup__inquiry-btn:focus-visible { background: #f2f2f2; outline: none; }

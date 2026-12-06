@@ -1222,6 +1222,44 @@
   let popupSwipeApi = null;
   let popupCarouselBusy = false;
 
+  /* Lightbox: Preis (nur fester Preis aus Notion) + "Anfrage senden" für verfügbare Werke */
+  const POPUP_MAIL = "studio@biig.works";
+  function popupInquiryMailto(work) {
+    const en = getWgaLang() === "en";
+    const label = tileLabel(work);
+    const subject = (en ? "Inquiry: " : "Anfrage: ") + label;
+    const priceText = work.price && work.price.value && window.WGA_PRICES
+      ? window.WGA_PRICES.format(work.price, en ? "en" : "de") : "";
+    const body = (en
+      ? ["Hello,", "", "I am interested in the following work:", "  " + label, priceText ? "  " + priceText : "", "", "I look forward to hearing from you.", "", "——", "Sent via biig.works/kunst/"]
+      : ["Guten Tag,", "", "ich interessiere mich für folgendes Werk:", "  " + label, priceText ? "  " + priceText : "", "", "Ich freue mich auf Ihre Rückmeldung.", "", "——", "Gesendet über biig.works/kunst/"]
+    ).join("\n");
+    return "mailto:" + POPUP_MAIL + "?subject=" + encodeURIComponent(subject) + "&body=" + encodeURIComponent(body);
+  }
+
+  function updatePopupInquiry(work) {
+    const footer = popup && popup.querySelector(".wga-popup__footer");
+    if (!footer) return;
+    let box = footer.querySelector(".wga-popup__inquiry");
+    if (!box) {
+      box = document.createElement("div");
+      box.className = "wga-popup__inquiry";
+      box.innerHTML = '<p class="wga-popup__price"></p><a class="wga-popup__inquiry-btn"></a>';
+      footer.appendChild(box);
+    }
+    const available = work && work.berlinStatus !== "unavailable";
+    box.hidden = !available;
+    if (!available) return;
+    const en = getWgaLang() === "en";
+    const priceEl = box.querySelector(".wga-popup__price");
+    const hasPrice = work.price && work.price.value && window.WGA_PRICES;
+    priceEl.hidden = !hasPrice;
+    priceEl.textContent = hasPrice ? window.WGA_PRICES.format(work.price, en ? "en" : "de") : "";
+    const btn = box.querySelector(".wga-popup__inquiry-btn");
+    btn.textContent = en ? "Send inquiry" : "Anfrage senden";
+    btn.href = popupInquiryMailto(work);
+  }
+
   function updatePopupChrome(work, imageIndex) {
     if (!work) return;
     const viewIndex =
@@ -1236,6 +1274,7 @@
           : "nicht verfügbar / in Nutzung"
         : "";
     }
+    updatePopupInquiry(work);
     if (popupIndex) {
       popupIndex.textContent = popupIndexLine(work, viewIndex);
       popupIndex.hidden = !popupIndex.textContent;
