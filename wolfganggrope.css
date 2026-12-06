@@ -1588,3 +1588,22 @@ button.wga-berlin-dot:focus-visible {
 }
 .wga-popup__inquiry-btn:hover,
 .wga-popup__inquiry-btn:focus-visible { background: #f2f2f2; outline: none; }
+
+/* Hero: Punkte + Bildunterschrift dunkel auf hellem Bild */
+.wga-hero__caption,
+.wga-hero__dot {
+  transition: color 0.28s ease, background 0.2s ease, border-color 0.28s ease, transform 0.15s ease;
+}
+.wga-hero--ui-dark .wga-hero__caption {
+  color: rgba(10, 10, 10, 0.85);
+  text-shadow: 0 1px 10px rgba(255, 255, 255, 0.5);
+}
+.wga-hero--ui-dark .wga-hero__dot {
+  border-color: rgba(10, 10, 10, 0.65);
+}
+.wga-hero--ui-dark .wga-hero__dot.is-active,
+.wga-hero--ui-dark .wga-hero__dot:hover,
+.wga-hero--ui-dark .wga-hero__dot:focus-visible {
+  background: #0a0a0a;
+  border-color: #0a0a0a;
+}

@@ -156,7 +156,42 @@
     else img.addEventListener("load", measure, { once: true });
   }
 
+  /* Punkte + Bildunterschrift unten: hell/dunkel je nach Bildhelligkeit unten mittig */
+  const heroBottomLumaCache = new Map();
+  function applyHeroBottomTheme() {
+    const hero = document.querySelector(".wga-hero");
+    const img = activeHeroImg();
+    if (!hero || !img) return;
+    const index = heroIndex;
+    const measure = function () {
+      const key = (img.currentSrc || img.src) + "@" + img.clientWidth;
+      let luma = heroBottomLumaCache.get(key);
+      if (luma == null) {
+        try {
+          const canvas = document.createElement("canvas");
+          canvas.width = 64;
+          canvas.height = 24;
+          const ctx = canvas.getContext("2d", { willReadFrequently: true });
+          const vis = coverVisibleRect(img);
+          ctx.drawImage(img, vis.sx + vis.vw * 0.15, vis.sy + vis.vh * 0.78, vis.vw * 0.7, vis.vh * 0.22, 0, 0, 64, 24);
+          const d = ctx.getImageData(0, 0, 64, 24).data;
+          let sum = 0;
+          for (let i = 0; i < d.length; i += 4) sum += 0.2126 * d[i] + 0.7152 * d[i + 1] + 0.0722 * d[i + 2];
+          luma = sum / (d.length / 4);
+        } catch (e) {
+          luma = 128;
+        }
+        heroBottomLumaCache.set(key, luma);
+      }
+      if (heroIndex !== index) return;
+      hero.classList.toggle("wga-hero--ui-dark", luma >= HERO_LOGO_LUMA_THRESHOLD);
+    };
+    if (img.complete && img.naturalWidth) measure();
+    else img.addEventListener("load", measure, { once: true });
+  }
+
   function applyHeroLogoTheme() {
+    applyHeroBottomTheme();
     const nav = document.querySelector(".wga-nav");
     if (!nav || isPastHero()) return;
 
