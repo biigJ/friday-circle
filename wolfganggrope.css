@@ -1574,7 +1574,8 @@ button.wga-berlin-dot:focus-visible {
 }
 .wga-popup__inquiry-btn {
   display: inline-block;
-  padding: 0.7em 1.6em;
+  padding: 1.4em 2.2em; /* doppelte Höhe */
+  line-height: 1;
   border-radius: 999px;
   background: #fff;
   color: #0a0a0a;

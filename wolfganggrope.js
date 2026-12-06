@@ -1288,8 +1288,10 @@
     const en = getWgaLang() === "en";
     const priceEl = box.querySelector(".wga-popup__price");
     const hasPrice = work.price && work.price.value && window.WGA_PRICES;
-    priceEl.hidden = !hasPrice;
-    priceEl.textContent = hasPrice ? window.WGA_PRICES.format(work.price, en ? "en" : "de") : "";
+    priceEl.hidden = false;
+    priceEl.textContent = hasPrice
+      ? window.WGA_PRICES.format(work.price, en ? "en" : "de")
+      : en ? "Price on request" : "Preis nach Anfrage";
     const btn = box.querySelector(".wga-popup__inquiry-btn");
     btn.textContent = en ? "Send inquiry" : "Anfrage senden";
     btn.href = popupInquiryMailto(work);
