@@ -2,7 +2,7 @@ name: WGA Katalog aus Notion
 
 on:
   schedule:
-    - cron: "17 * * * *"   # stündlich
+    - cron: "23 * * * *"   # stündlich
   workflow_dispatch:
     inputs:
       mode:
