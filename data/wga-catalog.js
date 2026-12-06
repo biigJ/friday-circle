@@ -2276,11 +2276,11 @@ window.__WGA_CATALOG__={
           "medium": "Aquarell",
           "dimensions": "—",
           "body": "",
-          "berlinStatus": "available",
+          "berlinStatus": "unavailable",
           "images": [
             "assets/wolfgang-grope/08 80'er Jahre 1980-1989 (Aquarell)/WG-Aquarell-1984-27.jpg"
           ],
-          "availability": "available"
+          "availability": "on_loan"
         },
         {
           "id": "wg-08-012",
@@ -2332,11 +2332,11 @@ window.__WGA_CATALOG__={
           "medium": "Aquarell",
           "dimensions": "—",
           "body": "",
-          "berlinStatus": "available",
+          "berlinStatus": "unavailable",
           "images": [
             "assets/wolfgang-grope/08 80'er Jahre 1980-1989 (Aquarell)/WG-Aquarell-1987-49.jpg"
           ],
-          "availability": "available"
+          "availability": "on_loan"
         }
       ]
     },
@@ -2946,11 +2946,11 @@ window.__WGA_CATALOG__={
           "medium": "Holzschnitt",
           "dimensions": "—",
           "body": "",
-          "berlinStatus": "available",
+          "berlinStatus": "unavailable",
           "images": [
             "assets/wolfgang-grope/08 80'er Jahre 1989 (Druck-Experimente)/WG-Holzschnitt-1989-25.jpg"
           ],
-          "availability": "available"
+          "availability": "on_loan"
         },
         {
           "id": "wg-08-058",
