@@ -175,7 +175,8 @@ function applyProps(work, r) {
   else delete work.price;
   if (r.website === "aus") work.hidden = true;
   else delete work.hidden;
-  const st = STATUS_TO_SITE[r.status];
+  // Jeder Status außer "Verfügbar" = auf der Website nicht verfügbar (auch neue wie "Kaputt")
+  const st = STATUS_TO_SITE[r.status] || (r.status ? { berlinStatus: "unavailable", availability: null } : null);
   if (st) {
     work.berlinStatus = st.berlinStatus;
     if (st.availability) work.availability = st.availability;
