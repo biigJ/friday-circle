@@ -1,0 +1,246 @@
+/* ============================================================
+   WGA MOBILE BURGER MENU — Patch für wolfganggrope.css
+   Wird im <head> nach wolfganggrope.css geladen.
+   ============================================================ */
+
+@media (max-width: 760px) {
+
+  /* — Nav-Grundstruktur: nur Logo + Burger sichtbar — */
+  .wga-page .wga-nav .nav__inner {
+    display: flex !important;
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-between;
+    padding: clamp(14px, 3.5vw, 20px) var(--wga-rail);
+    grid-template-columns: unset;
+    grid-template-areas: unset;
+    row-gap: unset;
+    column-gap: unset;
+  }
+
+  .wga-page .wga-nav .wga-nav__leading {
+    display: flex !important;
+    align-items: center;
+    flex: 1 1 auto;
+  }
+
+  .wga-page .wga-nav .nav__logo {
+    grid-area: unset;
+    justify-self: unset;
+    text-align: left;
+    font-size: clamp(0.58rem, 3.2vw, 0.78rem);
+    line-height: 1.25;
+    max-width: calc(100% - 48px);
+  }
+
+  .wga-page .wga-nav .wga-nav__menu {
+    display: none !important;
+  }
+  .wga-page .wga-nav .wga-nav__trailing {
+    display: none !important;
+  }
+
+  /* — Burger-Button — */
+  .wga-burger {
+    display: flex !important;
+    flex: 0 0 auto;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 5px;
+    width: 40px;
+    height: 40px;
+    padding: 0;
+    border: none;
+    background: transparent;
+    cursor: pointer;
+    z-index: 1200;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  .wga-burger__line {
+    display: block;
+    width: 22px;
+    height: 1.5px;
+    background: currentColor;
+    border-radius: 2px;
+    transform-origin: center;
+    transition: transform 0.25s ease, opacity 0.2s ease, width 0.2s ease;
+  }
+
+  .wga-page .wga-nav .wga-burger {
+    color: #f0eee6;
+    text-shadow: 0 1px 12px rgba(0,0,0,0.45);
+  }
+  .wga-page .wga-nav.wga-nav--on-light .wga-burger,
+  .wga-page .wga-nav:not(.wga-nav--on-light).wga-nav--logo-dark .wga-burger {
+    color: var(--text);
+    text-shadow: none;
+  }
+
+  .wga-burger.is-open .wga-burger__line:nth-child(1) {
+    transform: translateY(6.5px) rotate(45deg);
+  }
+  .wga-burger.is-open .wga-burger__line:nth-child(2) {
+    opacity: 0;
+    transform: scaleX(0);
+  }
+  .wga-burger.is-open .wga-burger__line:nth-child(3) {
+    transform: translateY(-6.5px) rotate(-45deg);
+  }
+
+  /* — Mobile Overlay-Menü — */
+  .wga-mobile-menu {
+    display: none;
+    position: fixed;
+    inset: 0;
+    z-index: 1100;
+    flex-direction: column;
+    background: #f0eee6;
+    overflow-y: auto;
+    -webkit-overflow-scrolling: touch;
+    padding: 0;
+  }
+
+  .wga-mobile-menu.is-open {
+    display: flex !important;
+  }
+
+  .wga-mobile-menu__inner {
+    flex: 1 1 auto;
+    display: flex;
+    flex-direction: column;
+    padding: calc(clamp(14px, 3.5vw, 20px) + 48px) var(--wga-rail) clamp(32px, 8vw, 56px);
+    gap: 0;
+  }
+
+  .wga-mobile-menu__label {
+    margin: 0 0 clamp(10px, 2vw, 14px);
+    font-family: var(--font-sans);
+    font-size: clamp(0.52rem, 2.5vw, 0.65rem);
+    font-weight: 400;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: rgba(10,10,10,0.42);
+  }
+
+  .wga-mobile-menu__item {
+    display: block;
+    padding: clamp(13px, 3.2vw, 18px) 0;
+    border-bottom: 1px solid rgba(10,10,10,0.1);
+    font-family: var(--font-sans);
+    font-size: clamp(1.05rem, 5vw, 1.35rem);
+    font-weight: 300;
+    letter-spacing: 0.03em;
+    color: var(--text, #0a0a0a);
+    text-decoration: none;
+    cursor: pointer;
+    background: transparent;
+    border-top: none;
+    border-left: none;
+    border-right: none;
+    text-align: left;
+    width: 100%;
+    -webkit-tap-highlight-color: transparent;
+    transition: opacity 0.15s ease;
+  }
+
+  .wga-mobile-menu__item:active { opacity: 0.6; }
+
+  .wga-mobile-menu__chapters {
+    display: none;
+    flex-direction: column;
+    padding: clamp(8px, 2vw, 12px) 0 clamp(4px, 1vw, 8px) clamp(12px, 3vw, 20px);
+    border-bottom: 1px solid rgba(10,10,10,0.1);
+  }
+
+  .wga-mobile-menu__chapters.is-open { display: flex !important; }
+
+  .wga-mobile-menu__chapter-link {
+    display: block;
+    padding: clamp(9px, 2.5vw, 13px) 0;
+    font-family: var(--font-sans);
+    font-size: clamp(0.88rem, 4vw, 1.08rem);
+    font-weight: 300;
+    letter-spacing: 0.02em;
+    color: rgba(10,10,10,0.75);
+    text-decoration: none;
+    -webkit-tap-highlight-color: transparent;
+    transition: opacity 0.15s ease;
+  }
+
+  .wga-mobile-menu__chapter-link:active { opacity: 0.5; }
+
+  .wga-mobile-menu__divider {
+    height: 1px;
+    background: rgba(10,10,10,0.1);
+    margin: clamp(16px, 4vw, 24px) 0 0;
+    border: none;
+  }
+
+  .wga-mobile-menu__secondary {
+    padding: clamp(13px, 3.2vw, 18px) 0;
+    border-bottom: 1px solid rgba(10,10,10,0.08);
+    font-family: var(--font-sans);
+    font-size: clamp(0.78rem, 3.5vw, 0.95rem);
+    font-weight: 400;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: rgba(10,10,10,0.55);
+    text-decoration: none;
+    display: block;
+    -webkit-tap-highlight-color: transparent;
+    cursor: pointer;
+    background: transparent;
+    border-top: none;
+    border-left: none;
+    border-right: none;
+    text-align: left;
+    width: 100%;
+  }
+
+  .wga-mobile-menu__lang {
+    display: flex;
+    gap: 8px;
+    margin-top: clamp(24px, 6vw, 40px);
+  }
+
+  .wga-mobile-menu__lang button {
+    padding: 6px 14px;
+    border: 1px solid rgba(10,10,10,0.25);
+    border-radius: 999px;
+    background: transparent;
+    font-family: var(--font-sans);
+    font-size: clamp(0.68rem, 3vw, 0.82rem);
+    font-weight: 400;
+    letter-spacing: 0.1em;
+    color: var(--text, #0a0a0a);
+    cursor: pointer;
+    -webkit-tap-highlight-color: transparent;
+    transition: background 0.2s ease, color 0.2s ease;
+  }
+
+  .wga-mobile-menu__lang button.is-active,
+  .wga-mobile-menu__lang button:hover {
+    background: var(--text, #0a0a0a);
+    color: #f0eee6;
+    border-color: var(--text, #0a0a0a);
+  }
+
+  .wga-mobile-menu__chevron {
+    float: right;
+    font-size: 1.1em;
+    transition: transform 0.2s ease;
+    line-height: inherit;
+  }
+  .wga-mobile-menu__item--chapters.is-open .wga-mobile-menu__chevron {
+    transform: rotate(180deg);
+  }
+
+  body.wga-mobile-open { overflow: hidden; }
+}
+
+@media (min-width: 761px) {
+  .wga-burger { display: none !important; }
+  .wga-mobile-menu { display: none !important; }
+}
