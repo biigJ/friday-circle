@@ -544,20 +544,6 @@ window.__WGA_CATALOG__={
           "availability": "available"
         },
         {
-          "id": "wg-03-024",
-          "catalogId": "WG-03-024",
-          "title": "Radierung",
-          "year": "1972",
-          "medium": "Radierung",
-          "dimensions": "—",
-          "body": "",
-          "berlinStatus": "unavailable",
-          "images": [
-            "assets/wolfgang-grope/03 früher Radierungen 1972-1974/WG-Grafik-1972-1974-27.jpg"
-          ],
-          "availability": "in_use"
-        },
-        {
           "id": "wg-03-025",
           "catalogId": "WG-03-025",
           "title": "Radierung",
@@ -1039,20 +1025,6 @@ window.__WGA_CATALOG__={
           "berlinStatus": "available",
           "images": [
             "assets/wolfgang-grope/04 Holzschnitte 1973-1974 /WG-Holzschnitt-1974 Menschen 02.jpg"
-          ],
-          "availability": "available"
-        },
-        {
-          "id": "wg-04-009",
-          "catalogId": "WG-04-009",
-          "title": "Holzschnitt",
-          "year": "1974",
-          "medium": "Holzschnitt",
-          "dimensions": "—",
-          "body": "",
-          "berlinStatus": "available",
-          "images": [
-            "assets/wolfgang-grope/04 Holzschnitte 1973-1974 /WG-Holzschnitt-1974 Menschen 03.jpg"
           ],
           "availability": "available"
         }

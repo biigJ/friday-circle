@@ -609,7 +609,8 @@
           "images": [
             "assets/wolfgang-grope/03 früher Radierungen 1972-1974/WG-Grafik-1972-1974-27.jpg"
           ],
-          "availability": "in_use"
+          "availability": "in_use",
+          "hidden": true
         },
         {
           "id": "wg-03-025",
@@ -1104,11 +1105,11 @@
           "medium": "Holzschnitt",
           "dimensions": "—",
           "body": "",
-          "berlinStatus": "available",
+          "berlinStatus": "unavailable",
           "images": [
             "assets/wolfgang-grope/04 Holzschnitte 1973-1974 /WG-Holzschnitt-1974 Menschen 03.jpg"
           ],
-          "availability": "available"
+          "hidden": true
         }
       ]
     },
