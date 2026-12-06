@@ -5547,11 +5547,11 @@ window.__WGA_CATALOG__={
           "medium": "Keramik",
           "dimensions": "—",
           "body": "",
-          "berlinStatus": "available",
+          "berlinStatus": "unavailable",
           "images": [
             "assets/wolfgang-grope/11 Keramik/WG-Keramik-06.jpg"
           ],
-          "availability": "available"
+          "availability": "in_use"
         },
         {
           "id": "wg-11-004",
@@ -5908,7 +5908,8 @@ window.__WGA_CATALOG__={
           "berlinStatus": "unavailable",
           "images": [
             "assets/wolfgang-grope/11 Keramik/WG-Keramik-33.jpg"
-          ]
+          ],
+          "availability": "in_use"
         },
         {
           "id": "wg-11-030",
@@ -5918,11 +5919,11 @@ window.__WGA_CATALOG__={
           "medium": "Keramik",
           "dimensions": "—",
           "body": "",
-          "berlinStatus": "available",
+          "berlinStatus": "unavailable",
           "images": [
             "assets/wolfgang-grope/11 Keramik/WG-Keramik-31.jpg"
           ],
-          "availability": "available"
+          "availability": "in_use"
         },
         {
           "id": "wg-11-031",
