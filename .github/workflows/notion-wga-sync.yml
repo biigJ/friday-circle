@@ -45,7 +45,11 @@ jobs:
           git config user.name "wga-notion-sync"
           git config user.email "actions@users.noreply.github.com"
           git commit -m "chore(wga): Katalog aus Notion aktualisiert"
-          git push
+          for i in 1 2 3; do
+            git pull --rebase origin main && git push && exit 0
+            sleep 5
+          done
+          exit 1
       - name: Notion abschließen
         if: env.MODE == 'pull'
         run: node scripts/notion-wga-sync.mjs finalize
