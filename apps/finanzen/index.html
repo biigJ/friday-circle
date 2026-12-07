@@ -465,13 +465,15 @@ function vTx(){
   }
   if (day) html+=`</div>`;
   return `
-  ${nNone&&S.f.c!==NONE?`<div class="note">${nNone} Umsätze ohne Kategorie. <a href="#" data-act="showNoneAll">Anzeigen</a></div>`:""}
+  ${S.f.c===NONE
+    ? `<div class="note row"><span class="sp">Nur Umsätze ohne Kategorie (${nNone})</span><button data-act="clearF">✕ Alle anzeigen</button></div>`
+    : nNone?`<div class="note">${nNone} Umsätze ohne Kategorie. <a href="#" data-act="showNoneAll">Anzeigen</a></div>`:""}
   <div class="filters">
     <select data-f="per" aria-label="Zeitraum"><option value="">Alle Zeiträume</option>${years.map(y=>`<optgroup label="${y}"><option value="y:${y}" ${S.f.per==="y:"+y?"selected":""}>Ganzes Jahr ${y}</option>${ks.filter(k=>k.startsWith(y)).map(k=>`<option value="m:${k}" ${S.f.per==="m:"+k?"selected":""}>${ymLabel(k)}</option>`).join("")}</optgroup>`).join("")}</select>
     <select data-f="c" aria-label="Kategorie"><option value="">Alle Kategorien</option>${cats.map(c=>`<option ${c===S.f.c?"selected":""}>${esc(c)}</option>`).join("")}</select>
     <input data-f="q" type="search" placeholder="Suche" value="${esc(S.f.q)}" aria-label="Suche">
   </div>
-  <div class="row sm mut" style="margin:0 2px 4px"><span class="sp">${list.length} Umsätze</span><span class="num">${eur(sum)}</span></div>
+  <div class="row sm mut" style="margin:0 2px 4px"><span class="sp">${list.length} Umsätze${S.f.per||S.f.c||S.f.q?` · <a href="#" data-act="clearF">Filter zurücksetzen</a>`:""}</span><span class="num">${eur(sum)}</span></div>
   ${shown.length? html : `<div class="card empty">Keine Umsätze.</div>`}
   ${list.length>400?`<div class="sm mut" style="padding:8px 2px">Erste 400 von ${list.length}, Zeitraum eingrenzen.</div>`:""}`;
 }
@@ -590,6 +592,7 @@ $("#main").addEventListener("click", async e=>{
   else if (a==="yPrev"||a==="yNext"){ S.year+=a==="yPrev"?-1:1; render(); }
   else if (a==="openCat"){ S.f={per:"m:"+S.ym,c:el.dataset.c,q:""}; go("tx"); }
   else if (a==="showNone"){ e.preventDefault(); S.f={per:"m:"+S.ym,c:NONE,q:""}; go("tx"); }
+  else if (a==="clearF"){ e.preventDefault(); S.f={per:"",c:"",q:""}; render(); }
   else if (a==="showNoneAll"){ e.preventDefault(); S.f={per:"",c:NONE,q:""}; go("tx"); }
   else if (a==="delOwn"){ const r=S.own[+el.dataset.i]; if(!(await ask(`Begriff „${r.k}“ löschen?`))) return; S.own=S.own.filter((_,i)=>i!==+el.dataset.i); S._keepScroll=true; await saveOwn(); render(); }
   else if (a==="forgot"){
