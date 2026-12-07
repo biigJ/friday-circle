@@ -175,6 +175,7 @@ function prevAvg(ym, n=6){
 
 /* ---------- Speicher: Supabase (Login, nur eigene Zeilen per RLS) ---------- */
 const SB_URL="https://eoyktusefikssktttjyb.supabase.co", SB_KEY="eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImVveWt0dXNlZmlrc3NrdHR0anliIiwicm9sZSI6ImFub24iLCJpYXQiOjE3NDY3ODkxODcsImV4cCI6MjA2MjM2NTE4N30.-YSGCxehc8OlCBn0W2aGfJB06B-JIfJTkRYPAbStSmc";
+const RECOVERY_URL = /type=recovery/.test(location.hash) || /type=recovery/.test(location.search);
 const sb = window.supabase.createClient(SB_URL, SB_KEY, {auth:{persistSession:true, autoRefreshToken:true}});
 async function load(){
   const [m,c] = await Promise.all([ sb.from("fin_months").select("ym,tx"), sb.from("fin_config").select("rules").maybeSingle() ]);
@@ -184,11 +185,13 @@ async function load(){
   S.err=null; compile(); S.ready=true; pickDefaults(); render();
 }
 async function initStore(){
-  const { data } = await sb.auth.getSession();
-  S.user = data.session?.user || null;
+  if (RECOVERY_URL) S.recovery=true;
   sb.auth.onAuthStateChange((ev, sess)=>{
     if (ev==="PASSWORD_RECOVERY"){ S.recovery=true; S.user=sess?.user||null; S.ready=true; render(); return; } const u=sess?.user||null; if((u&&u.id)!==(S.user&&S.user.id)){ S.user=u; if(u) load(); else { S.months={}; render(); } } });
-  if (S.user) await load(); else { S.ready=true; render(); }
+  const { data } = await sb.auth.getSession();
+  S.user = data.session?.user || null;
+  if (S.recovery){ S.ready=true; render(); }
+  else if (S.user) await load(); else { S.ready=true; render(); }
   document.addEventListener("visibilitychange",()=>{ if(document.visibilityState==="visible" && S.user && !S.busy) load(); });
 }
 async function saveMonth(ym){
