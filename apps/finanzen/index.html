@@ -73,14 +73,36 @@ dialog::backdrop{background:rgba(0,0,0,.35)}
 dialog label{display:block;font-size:12px;color:var(--mut);margin:10px 0 3px}
 dialog input,dialog select{width:100%}
 .empty{text-align:center;padding:30px 10px;color:var(--mut)}
+.dh{display:flex;justify-content:space-between;font-size:13px;font-weight:600;color:var(--mut);padding:10px 4px 6px}
+.tx{cursor:pointer;grid-template-columns:minmax(0,1fr) auto}
+.tx .d{grid-column:1/3;white-space:normal;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical}
+.tx.open{box-shadow:inset 3px 0 0 var(--warn);padding-left:10px;margin-left:-10px}
+.tx.open select{border-color:var(--warn);color:var(--warn)}
+.tx .ctl select{max-width:70%}
+.split{font-size:13px;color:var(--mut)}
+.kw{display:flex;align-items:center;gap:8px;padding:8px 0;border-top:1px solid var(--line)}
+.addkw{display:grid;grid-template-columns:1fr auto;gap:6px;margin-top:10px}.addkw input{grid-column:1/3}
+.addkw input,.addkw select{font-size:16px}
+details summary{cursor:pointer;padding:2px 0}
+dl.facts{display:grid;grid-template-columns:auto 1fr;gap:4px 12px;font-size:13px;margin:10px 0 4px}
+dl.facts dt{color:var(--mut)}dl.facts dd{margin:0;overflow-wrap:anywhere}
+.chk{display:flex!important;align-items:center;gap:8px;font-size:14px!important;color:var(--ink)!important;margin-top:12px!important}
+.chk input{width:auto}
+.srow{display:grid;grid-template-columns:1fr 70px auto;gap:6px;align-items:center;margin-top:6px}
+#split button{margin-top:8px;font-size:13px;padding:4px 10px}
+dialog{max-height:90vh;overflow:auto}
+dialog input,dialog select{font-size:16px}
+body{overflow-x:hidden}
+#rot{display:none}
+@media (orientation:landscape) and (max-height:500px) and (pointer:coarse){#rot{display:flex;position:fixed;inset:0;z-index:60;background:var(--bg);align-items:center;justify-content:center;text-align:center;padding:20px}}
+.filters input{font-size:16px}
 @media (min-width:980px){
  .top,nav,main{max-width:1200px}
  .mgrid{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:14px;align-items:start}
  .mgrid>.side{position:sticky;top:110px}
- .txwide .tx{grid-template-columns:minmax(0,1fr) minmax(0,1.3fr) 110px 330px;align-items:center}
- .txwide .tx .d{grid-column:auto!important;order:-1}
- .txwide .tx .m{white-space:normal}
- .txwide .tx .ctl{grid-column:auto;flex-wrap:nowrap}
+ .txwide .tx{grid-template-columns:minmax(0,1fr) minmax(0,1.6fr) 280px 110px;align-items:center}
+ .txwide .tx .m{order:1;white-space:normal}.txwide .tx .d{order:2;grid-column:auto}.txwide .tx .ctl{order:3;grid-column:auto;flex-wrap:nowrap}.txwide .tx .amt{order:4}
+ .tx .ctl select{max-width:100%}
  .filters{grid-template-columns:200px 220px 1fr}.filters input{grid-column:auto}
 }
 </style>
@@ -94,9 +116,9 @@ dialog input,dialog select{width:100%}
     <input id="file" type="file" accept=".csv,text/csv,text/plain" multiple hidden>
   </div>
   <nav id="nav">
-    <button data-v="month" class="on">Monat</button>
+    <button data-v="tx" class="on">Umsätze</button>
+    <button data-v="month">Monat</button>
     <button data-v="year">Jahr</button>
-    <button data-v="tx">Umsätze</button>
     <button data-v="rules">Regeln</button>
   </nav>
 </header>
@@ -122,14 +144,14 @@ dialog input,dialog select{width:100%}
   </form>
 </dialog>
 
-<dialog id="dlgRule">
-  <form method="dialog">
-    <b>Als Regel merken?</b>
-    <p class="sm mut" id="ruleInfo" style="margin:6px 0 0"></p>
-    <label>Suchbegriff (Groß/klein egal)</label><input id="ruleKw">
-    <div class="row" style="margin-top:14px"><span class="sp"></span><button value="no">Nur diese Buchung</button><button class="pri" value="yes">Regel anlegen</button></div>
+<dialog id="dlgTx">
+  <form method="dialog" id="fTx">
+    <div id="txBody"></div>
+    <div class="row" style="margin-top:16px"><button value="del" id="txDel" hidden>Löschen</button><span class="sp"></span><button value="cancel" formnovalidate>Abbrechen</button><button class="pri" value="ok">Speichern</button></div>
   </form>
 </dialog>
+
+<div id="rot"><div><b>Bitte Telefon drehen</b><br><span class="mut">Die App ist für das Hochformat gebaut.</span></div></div>
 
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.49.4/dist/umd/supabase.js"></script>
 <script>
@@ -138,20 +160,40 @@ const DEFAULT_RULES = [{"f": "t", "c": "Lebensmittel", "re": "knuspr|denns|bioma
 const CAT_ORDER = ["Gehalt","Finanzen","Geschäftsausgaben","Versicherung","Rücklage","Bargeld","Dieffe","Miete","Private Ausgabe","Transport","Gesundheit","Nahrungsergänzung","Gastronomie","Lebensmittel","Online","Kleidung","Pflege","Privater Spaß","paypal","Telefon","Kleinanzeigen","Bitcoin"];
 const NONE = "Ohne Kategorie";
 const MON = ["Jan","Feb","Mär","Apr","Mai","Jun","Jul","Aug","Sep","Okt","Nov","Dez"];
+const WD = ["So","Mo","Di","Mi","Do","Fr","Sa"];
 
-const S = { months:{}, rules:DEFAULT_RULES, rulesCustom:false, view:"month", ym:null, year:null, f:{ym:"",c:"",q:""}, ready:false, db:null, local:false };
+const S = { months:{}, own:[], view:"tx", ym:null, year:null, f:{per:"",c:"",q:""}, ready:false };
 const $ = s => document.querySelector(s);
 const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const eur = (n, sign) => (sign && n > 0 ? "+" : "") + n.toLocaleString("de-DE",{style:"currency",currency:"EUR"});
 const eur0 = n => n.toLocaleString("de-DE",{style:"currency",currency:"EUR",maximumFractionDigits:0});
+const dDE = d => `${d.slice(8,10)}.${d.slice(5,7)}.${d.slice(0,4)}`;
 function ask(msg, val){ return new Promise(res=>{ const d=$("#dlgAsk"); $("#askMsg").textContent=msg; const i=$("#askIn"); i.hidden=val===undefined; i.value=val??""; d.returnValue=""; d.onclose=()=>res(d.returnValue==="ok" ? (val===undefined?true:i.value) : null); d.showModal(); if(val!==undefined) i.focus(); }); }
 function toast(t, ms=3200){const e=$("#toast");e.textContent=t;e.style.display="block";clearTimeout(e._t);e._t=setTimeout(()=>e.style.display="none",ms);}
 
-/* ---------- Kategorisierung ---------- */
-let compiled = [];
-function compile(){ compiled = S.rules.map(r => { try { return {...r, rx:new RegExp(r.re,"i")}; } catch { return null; } }).filter(Boolean); }
-function autoCat(tx){ for (const r of compiled){ if (r.rx.test(r.f==="p" ? (tx.p||"") : (tx.t||""))) return r.c; } return ""; }
-const catOf = tx => tx.c || autoCat(tx) || NONE;
+/* ---------- Kategorisierung ----------
+   Reihenfolge: manuell gesetzt > eigene Begriffe (Verwendungszweck + Empfänger) > Standardregeln aus dem Sheet */
+let compiled = [], ownL = [];
+function compile(){
+  compiled = DEFAULT_RULES.map(r => { try { return {...r, rx:new RegExp(r.re,"i")}; } catch { return null; } }).filter(Boolean);
+  ownL = S.own.map(r=>({k:String(r.k||"").toLowerCase().trim(), c:r.c, r})).filter(r=>r.k);
+}
+const hay = tx => ((tx.t||"")+" \u0001 "+(tx.p||"")).toLowerCase();
+function ownHit(tx){ const h=hay(tx); for (const r of ownL) if (h.includes(r.k)) return r.r; return null; }
+function autoCat(tx){
+  const o=ownHit(tx); if (o) return o.c;
+  for (const r of compiled){ if (r.rx.test(r.f==="p" ? (tx.p||"") : (tx.t||""))) return r.c; }
+  return "";
+}
+const catOf = tx => tx.split ? "Aufgeteilt" : (tx.c || autoCat(tx) || NONE);
+const parts = tx => tx.split ? tx.split.map(s=>({c:s.c, a:Math.round(tx.a*s.p)/100})) : [{c:catOf(tx), a:tx.a}];
+const hasCat = (tx,c) => parts(tx).some(p=>p.c===c);
+function source(tx){
+  if (tx.split) return "aufgeteilt";
+  if (tx.c) return "manuell";
+  const o=ownHit(tx); if (o) return `eigener Begriff „${o.k}“`;
+  return autoCat(tx) ? "Standardregel" : "";
+}
 function merchant(tx){
   const t = tx.t||"";
   let m = t.match(/Ihr Einkauf bei (.+?)(,|$)/); if (m) return m[1].trim();
@@ -159,15 +201,25 @@ function merchant(tx){
   if (tx.p && !/ABRECHNUNG KARTE/i.test(tx.p)) return tx.p;
   return t.slice(0,48);
 }
-function allCats(){ const s = new Set(CAT_ORDER); S.rules.forEach(r=>s.add(r.c)); allTx().forEach(t=>t.c&&s.add(t.c)); return [...s]; }
+const purpose = tx => { const t=tx.t||""; if (!t.includes("//")) return t;
+  return t.replace(/^[^/]*\/\//,"").replace(/\/[A-Z]{2}\s+(\d\d)-(\d\d)-\d{4}T(\d\d:\d\d):\d\d/," · Kauf $1.$2. $3 Uhr").trim(); };
+const kwFor = tx => merchant(tx).replace(/\s+\d[\d\s./-]*$/,"").replace(/\s+(GmbH|UG|AG|OU|S\.a\.r\.l\..*)$/i,"").trim().slice(0,40);
+function allCats(){ const s=new Set(CAT_ORDER); DEFAULT_RULES.forEach(r=>s.add(r.c)); S.own.forEach(r=>s.add(r.c)); allTx().forEach(t=>{ if(t.c) s.add(t.c); (t.split||[]).forEach(p=>s.add(p.c)); }); return [...s]; }
 
 /* ---------- Daten ---------- */
 const allTx = () => Object.values(S.months).flat();
 const monthKeys = () => Object.keys(S.months).filter(k=>S.months[k].length).sort();
 function txOf(ym){ return S.months[ym]||[]; }
-function sums(ym){ const o={}; let inc=0,out=0; for(const t of txOf(ym)){const c=catOf(t);o[c]=(o[c]||0)+t.a; if(t.a>0)inc+=t.a; else out+=t.a;} return {o,inc,out,bal:inc+out}; }
+function sums(ym){ const o={}; let inc=0,out=0; for(const t of txOf(ym)){ for(const p of parts(t)) o[p.c]=(o[p.c]||0)+p.a; if(t.a>0)inc+=t.a; else out+=t.a; } return {o,inc,out,bal:inc+out}; }
+function lastDate(){ let m=""; for(const t of allTx()) if(!t.bar && t.d>m) m=t.d; return m; }
+function complete(ym){
+  const L=lastDate(); if(!L) return true;
+  if (ym < L.slice(0,7)) return true;
+  if (ym > L.slice(0,7)) return false;
+  const y=+L.slice(0,4), m=+L.slice(5,7); return +L.slice(8,10) >= new Date(y,m,0).getDate();
+}
 function prevAvg(ym, n=6){
-  const ks = monthKeys().filter(k=>k<ym).slice(-n); const o={}; let bal=0;
+  const ks = monthKeys().filter(k=>k<ym && complete(k)).slice(-n); const o={}; let bal=0;
   ks.forEach(k=>{const s=sums(k); bal+=s.bal; for(const c in s.o) o[c]=(o[c]||0)+s.o[c];});
   for(const c in o) o[c]/= ks.length||1;
   return {o, n:ks.length, bal: ks.length? bal/ks.length : 0};
@@ -181,7 +233,9 @@ async function load(){
   const [m,c] = await Promise.all([ sb.from("fin_months").select("ym,tx"), sb.from("fin_config").select("rules").maybeSingle() ]);
   if (m.error){ S.err=m.error.message; S.ready=true; render(); return; }
   const o={}; (m.data||[]).forEach(r=>o[r.ym]=r.tx||[]); S.months=o;
-  if (c.data && Array.isArray(c.data.rules)){ S.rules=c.data.rules; S.rulesCustom=true; } else { S.rules=DEFAULT_RULES; S.rulesCustom=false; }
+  const R=c.data?.rules;
+  if (Array.isArray(R)){ const def=new Set(DEFAULT_RULES.map(r=>r.re)); S.own=R.filter(r=>r&&r.re&&!def.has(r.re)).map(r=>({k:r.re.replace(/\\(.)/g,"$1"), c:r.c})); }
+  else S.own = Array.isArray(R?.own) ? R.own : [];
   S.err=null; compile(); S.ready=true; pickDefaults(); render();
 }
 async function initStore(){
@@ -200,11 +254,10 @@ async function saveMonth(ym){
   const { error } = await sb.from("fin_months").upsert({user_id:S.user.id, ym, tx:arr, updated_at:new Date().toISOString()});
   if (error){ toast("Speichern fehlgeschlagen: "+error.message,6000); throw error; }
 }
-async function saveRules(){
-  S.rulesCustom=true; compile();
-  const { error } = await sb.from("fin_config").upsert({user_id:S.user.id, rules:S.rules, updated_at:new Date().toISOString()});
-  if (error) toast("Regeln nicht gespeichert: "+error.message,6000);
-  render();
+async function saveOwn(){
+  compile();
+  const { error } = await sb.from("fin_config").upsert({user_id:S.user.id, rules:{own:S.own}, updated_at:new Date().toISOString()});
+  if (error) toast("Begriffe nicht gespeichert: "+error.message,6000);
 }
 function vLogin(){
   return `<form class="card" id="login" style="max-width:360px;margin:40px auto">
@@ -224,6 +277,7 @@ function vNewPw(){
     <button class="pri" style="width:100%;margin-top:4px">Speichern</button>
   </form>`;
 }
+
 /* ---------- CSV ---------- */
 function decode(buf){ try { return new TextDecoder("utf-8",{fatal:true}).decode(buf); } catch { return new TextDecoder("windows-1252").decode(buf); } }
 function parseCSV(text){
@@ -296,6 +350,7 @@ async function importFiles(files){
   S.ym = [...touched].sort().pop(); pickDefaults(); render();
 }
 
+
 /* ---------- Ansichten ---------- */
 function pickDefaults(){
   const ks=monthKeys();
@@ -305,43 +360,43 @@ function pickDefaults(){
 const ymLabel = ym => MON[+ym.slice(5,7)-1]+" "+ym.slice(0,4);
 function stepYM(ym,d){ let y=+ym.slice(0,4), m=+ym.slice(5,7)-1+d; y+=Math.floor(m/12); m=((m%12)+12)%12; return `${y}-${String(m+1).padStart(2,"0")}`; }
 function sortCats(list){ return list.sort((a,b)=>{const ia=CAT_ORDER.indexOf(a), ib=CAT_ORDER.indexOf(b); return (a===NONE)-(b===NONE) || (ia<0)-(ib<0) || ia-ib || a.localeCompare(b);}); }
+const catOpts = (sel, withNone) => (withNone?`<option value="" ${!sel?"selected":""}>– Kategorie wählen –</option>`:"") + sortCats(allCats()).map(c=>`<option ${c===sel?"selected":""}>${esc(c)}</option>`).join("");
 
 function vMonth(){
-  const ym=S.ym, s=sums(ym), av=prevAvg(ym);
+  const ym=S.ym, s=sums(ym), av=prevAvg(ym), done=complete(ym);
   const cats=Object.keys(s.o).sort((a,b)=>s.o[a]-s.o[b]);
   const maxAbs=Math.max(1,...cats.map(c=>Math.abs(s.o[c])), ...cats.map(c=>Math.abs(av.o[c]||0)));
-  // Auffälligkeiten
-  const hl=[];
   const none=txOf(ym).filter(t=>catOf(t)===NONE).length;
-  if (av.n){
-    const devs=Object.keys({...s.o,...av.o}).filter(c=>c!==NONE).map(c=>({c, v:s.o[c]||0, a:av.o[c]||0}))
+  const L=lastDate();
+  const hl=[];
+  if (done && av.n){
+    Object.keys({...s.o,...av.o}).filter(c=>c!==NONE).map(c=>({c, v:s.o[c]||0, a:av.o[c]||0}))
       .map(x=>({...x, d:x.v-x.a})).filter(x=>Math.abs(x.d)>=40 && Math.abs(x.d)>=Math.abs(x.a)*0.25)
-      .sort((a,b)=>Math.abs(b.d)-Math.abs(a.d)).slice(0,4);
-    devs.forEach(x=>hl.push(`<b>${esc(x.c)}</b>: ${eur0(x.v)} statt Ø ${eur0(x.a)} <span class="${x.d<0?"neg":"pos"}">(${x.d>0?"+":""}${eur0(x.d)})</span>`));
-    hl.push(`Saldo ${eur0(s.bal)} gegen Ø ${eur0(av.bal)} der letzten ${av.n} Monate`);
+      .sort((a,b)=>Math.abs(b.d)-Math.abs(a.d)).slice(0,4)
+      .forEach(x=>hl.push(`<b>${esc(x.c)}</b>: ${eur0(x.v)} statt Ø ${eur0(x.a)} <span class="${x.d<0?"neg":"pos"}">(${x.d>0?"+":""}${eur0(x.d)})</span>`));
+    hl.push(`Saldo ${eur0(s.bal)} gegen Ø ${eur0(av.bal)}`);
   }
-  const lastD = txOf(ym).reduce((m,t)=>t.d>m?t.d:m,"");
-  const partial = lastD && ym===monthKeys().slice(-1)[0] ? `<div class="sm mut" style="margin-top:6px">Daten bis ${lastD.slice(8,10)}.${lastD.slice(5,7)}.</div>` : "";
   return `
-  <div class="sw"><button data-act="mPrev">‹</button><b>${ymLabel(ym)}</b><button data-act="mNext">›</button></div>
-  ${none?`<div class="note">${none} Buchung${none>1?"en":""} ohne Kategorie. <a href="#" data-act="showNone">Zuordnen</a></div>`:""}
+  <div class="sw"><button data-act="mPrev" aria-label="Vormonat">‹</button><b>${ymLabel(ym)}</b><button data-act="mNext" aria-label="Nächster Monat">›</button></div>
+  ${none?`<div class="note">${none} Umsatz${none>1?"e":""} ohne Kategorie. <a href="#" data-act="showNone">Zuordnen</a></div>`:""}
+  ${!done && txOf(ym).length?`<div class="note">Monat läuft noch, Daten bis ${dDE(L)}. Vergleich mit dem Durchschnitt erst nach Monatsende.</div>`:""}
   <div class="mgrid"><div class="side">
   <div class="card kpis">
     <div class="kpi"><div class="l">Einnahmen</div><div class="v pos">${eur0(s.inc)}</div></div>
     <div class="kpi"><div class="l">Ausgaben</div><div class="v">${eur0(-s.out)}</div></div>
     <div class="kpi"><div class="l">Saldo</div><div class="v ${s.bal<0?"neg":"pos"}">${eur0(s.bal)}</div></div>
-  </div>${partial}
-  ${hl.length?`<div class="card"><div class="sm mut" style="margin-bottom:4px">Auffällig gegenüber Ø ${av.n} Monate</div><ul class="hl">${hl.map(h=>`<li>${h}</li>`).join("")}</ul></div>`:""}
+  </div>
+  ${hl.length?`<div class="card"><div class="sm mut" style="margin-bottom:4px">Auffällig gegenüber Ø der ${av.n} Vormonate</div><ul class="hl">${hl.map(h=>`<li>${h}</li>`).join("")}</ul></div>`:""}
   </div><div>
   <div class="card">
-    <div class="row sm mut" style="margin-bottom:4px"><span class="sp">Kategorie</span><span>Monat · Ø ${av.n||"–"} M</span></div>
+    <div class="row sm mut" style="margin-bottom:4px"><span class="sp">Kategorie</span><span>Monat · Ø ${av.n||"–"} Vormonate</span></div>
     ${cats.length? cats.map(c=>{const v=s.o[c], a=av.o[c]||0;
       return `<div class="cat" data-act="openCat" data-c="${esc(c)}">
-        <span>${esc(c)} <span class="sm mut">${txOf(ym).filter(t=>catOf(t)===c).length}</span></span>
+        <span>${esc(c)} <span class="sm mut">${txOf(ym).filter(t=>hasCat(t,c)).length}</span></span>
         <span class="num"><span class="${v>0?"pos":""}">${eur(v)}</span> <span class="sm mut">· ${av.n?eur0(a):"–"}</span></span>
         <div class="bar"><i style="width:${(Math.abs(v)/maxAbs*100).toFixed(1)}%"></i>${av.n&&a?`<s style="left:${Math.min(99.5,Math.abs(a)/maxAbs*100).toFixed(1)}%"></s>`:""}</div>
-      </div>`;}).join("") : `<div class="empty">Keine Buchungen in diesem Monat.</div>`}
-    ${av.n?`<div class="sm mut" style="margin-top:8px">Blauer Strich = Ø der Vormonate</div>`:""}
+      </div>`;}).join("") : `<div class="empty">Keine Umsätze in diesem Monat.</div>`}
+    ${av.n?`<div class="sm mut" style="margin-top:8px">Blauer Strich = Ø der abgeschlossenen Vormonate</div>`:""}
   </div></div></div>`;
 }
 
@@ -351,9 +406,11 @@ function vYear(){
   const list=sortCats([...cats]);
   const cell=v=>v?`<td class="num ${v>0?"pos":""}">${eur0(v)}</td>`:`<td class="num mut">–</td>`;
   const tot=c=>S12.reduce((a,s)=>a+(s.o[c]||0),0);
-  const used=S12.filter(s=>Object.keys(s.o).length).length;
+  const full=ks.map((k,i)=>Object.keys(S12[i].o).length && complete(k)); const nFull=full.filter(Boolean).length;
+  const avg=f=>nFull? S12.reduce((a,s,i)=>a+(full[i]?f(s):0),0)/nFull : 0;
+  const open=ks.some((k,i)=>Object.keys(S12[i].o).length && !full[i]);
   return `
-  <div class="sw"><button data-act="yPrev">‹</button><b>${y}</b><button data-act="yNext">›</button></div>
+  <div class="sw"><button data-act="yPrev" aria-label="Vorjahr">‹</button><b>${y}</b><button data-act="yNext" aria-label="Nächstes Jahr">›</button></div>
   <div class="card kpis">
     <div class="kpi"><div class="l">Einnahmen</div><div class="v pos">${eur0(S12.reduce((a,s)=>a+s.inc,0))}</div></div>
     <div class="kpi"><div class="l">Ausgaben</div><div class="v">${eur0(-S12.reduce((a,s)=>a+s.out,0))}</div></div>
@@ -361,88 +418,175 @@ function vYear(){
   </div>
   <div class="card yr"><table>
     <tr><th>${y}</th><th>Summe</th><th>Ø/M</th>${MON.map(m=>`<th>${m}</th>`).join("")}</tr>
-    ${list.map(c=>{const t=tot(c);return `<tr><td>${esc(c)}</td>${cell(t)}<td class="num mut">${used?eur0(t/used):"–"}</td>${S12.map(s=>cell(s.o[c]||0)).join("")}</tr>`;}).join("")}
-    <tr class="sum"><td>Summe</td>${cell(S12.reduce((a,s)=>a+s.bal,0))}<td class="num mut">${used?eur0(S12.reduce((a,s)=>a+s.bal,0)/used):"–"}</td>${S12.map(s=>cell(s.bal)).join("")}</tr>
+    ${list.map(c=>`<tr><td>${esc(c)}</td>${cell(tot(c))}<td class="num mut">${nFull?eur0(avg(s=>s.o[c]||0)):"–"}</td>${S12.map(s=>cell(s.o[c]||0)).join("")}</tr>`).join("")}
+    <tr class="sum"><td>Summe</td>${cell(S12.reduce((a,s)=>a+s.bal,0))}<td class="num mut">${nFull?eur0(avg(s=>s.bal)):"–"}</td>${S12.map(s=>cell(s.bal)).join("")}</tr>
   </table></div>
-  <div class="sm mut">Ø/M über ${used} Monate mit Daten.</div>`;
+  <div class="sm mut">Ø/M über ${nFull} abgeschlossene Monat${nFull===1?"":"e"}${open?", laufender Monat nicht eingerechnet":""}.</div>`;
 }
 
+function filtered(){
+  let list = allTx(); const p=S.f.per;
+  if (p.startsWith("y:")) list=list.filter(t=>t.d.startsWith(p.slice(2)));
+  else if (p.startsWith("m:")) list=txOf(p.slice(2));
+  if (S.f.c) list=list.filter(t=>S.f.c===NONE ? catOf(t)===NONE : hasCat(t,S.f.c));
+  if (S.f.q){ const q=S.f.q.toLowerCase(); list=list.filter(t=>(hay(t)+" "+(t.n||"")+" "+catOf(t)).toLowerCase().includes(q)); }
+  return list.slice().sort((a,b)=>b.d.localeCompare(a.d) || a.id.localeCompare(b.id));
+}
+function txRow(t){
+  const ym=t.d.slice(0,7), c=catOf(t), open=c===NONE;
+  const badges=(t.c?`<span class="badge">manuell</span>`:"")+(t.bar?`<span class="badge">bar</span>`:"")+(t.n?`<span class="badge">${esc(t.n)}</span>`:"");
+  const ctl = t.split
+    ? `<span class="split">${t.split.map(s=>`${esc(s.c)} ${s.p} %`).join(" · ")}</span>`
+    : `<select data-act="setCat" data-id="${esc(t.id)}" data-ym="${ym}" aria-label="Kategorie">${catOpts(open?"":c, open)}</select>`;
+  return `<div class="tx${open?" open":""}" data-act="openTx" data-id="${esc(t.id)}" data-ym="${ym}">
+    <div class="m">${esc(merchant(t))}</div><div class="num amt ${t.a>0?"pos":""}">${eur(t.a)}</div>
+    <div class="d">${esc(purpose(t)||t.k||"")}</div>
+    <div class="ctl">${ctl}${badges}</div></div>`;
+}
 function vTx(){
-  const ks=monthKeys().slice().reverse(); const cats=sortCats([...new Set([...allCats(),NONE])]);
-  let list = S.f.ym ? txOf(S.f.ym) : allTx();
-  if (S.f.c) list=list.filter(t=>catOf(t)===S.f.c);
-  if (S.f.q){ const q=S.f.q.toLowerCase(); list=list.filter(t=>(t.t+" "+t.p+" "+(t.n||"")).toLowerCase().includes(q)); }
-  list=list.slice().sort((a,b)=>b.d.localeCompare(a.d)); const sum=list.reduce((a,t)=>a+t.a,0);
-  const shown=list.slice(0,300);
-  const opts=cats.filter(c=>c!==NONE);
+  const ks=monthKeys().slice().reverse(), years=[...new Set(ks.map(k=>k.slice(0,4)))];
+  const cats=sortCats([...new Set([...allCats(),NONE])]);
+  const list=filtered(), sum=list.reduce((a,t)=>a+t.a,0), shown=list.slice(0,400);
+  const nNone=allTx().filter(t=>catOf(t)===NONE).length;
+  let html="", day="";
+  for (const t of shown){
+    if (t.d!==day){
+      if (day) html+=`</div>`;
+      day=t.d; const dt=new Date(+day.slice(0,4),+day.slice(5,7)-1,+day.slice(8,10));
+      const ds=shown.filter(x=>x.d===day).reduce((a,x)=>a+x.a,0);
+      html+=`<div class="dh"><span>${WD[dt.getDay()]}, ${dDE(day)}</span><span class="num">${eur(ds)}</span></div><div class="card txwide">`;
+    }
+    html+=txRow(t);
+  }
+  if (day) html+=`</div>`;
   return `
+  ${nNone&&S.f.c!==NONE?`<div class="note">${nNone} Umsätze ohne Kategorie. <a href="#" data-act="showNoneAll">Anzeigen</a></div>`:""}
   <div class="filters">
-    <select data-f="ym"><option value="">Alle Monate</option>${ks.map(k=>`<option value="${k}" ${k===S.f.ym?"selected":""}>${ymLabel(k)}</option>`).join("")}</select>
-    <select data-f="c"><option value="">Alle Kategorien</option>${cats.map(c=>`<option ${c===S.f.c?"selected":""}>${esc(c)}</option>`).join("")}</select>
-    <input data-f="q" type="search" style="font-size:16px" placeholder="Suche" value="${esc(S.f.q)}">
+    <select data-f="per" aria-label="Zeitraum"><option value="">Alle Zeiträume</option>${years.map(y=>`<optgroup label="${y}"><option value="y:${y}" ${S.f.per==="y:"+y?"selected":""}>Ganzes Jahr ${y}</option>${ks.filter(k=>k.startsWith(y)).map(k=>`<option value="m:${k}" ${S.f.per==="m:"+k?"selected":""}>${ymLabel(k)}</option>`).join("")}</optgroup>`).join("")}</select>
+    <select data-f="c" aria-label="Kategorie"><option value="">Alle Kategorien</option>${cats.map(c=>`<option ${c===S.f.c?"selected":""}>${esc(c)}</option>`).join("")}</select>
+    <input data-f="q" type="search" placeholder="Suche" value="${esc(S.f.q)}" aria-label="Suche">
   </div>
-  <div class="row sm mut" style="margin:0 2px 8px"><span class="sp">${list.length} Buchungen</span><span class="num">${eur(sum)}</span></div>
-  <div class="card txwide">${shown.length? shown.map(t=>{const ym=t.d.slice(0,7), c=catOf(t), auto=!t.c;
-    return `<div class="tx">
-      <div class="m">${esc(merchant(t))}</div><div class="num ${t.a>0?"pos":""}">${eur(t.a)}</div>
-      <div class="d" style="grid-column:1/3">${t.d.slice(8,10)}.${t.d.slice(5,7)}.${t.d.slice(2,4)} · ${esc(t.k||"")} · ${esc(t.t)}</div>
-      <div class="ctl">
-        <select data-act="setCat" data-id="${esc(t.id)}" data-ym="${ym}">
-          ${c===NONE?`<option value="" selected>– Kategorie wählen –</option>`:""}
-          ${opts.map(o=>`<option ${o===c?"selected":""}>${esc(o)}</option>`).join("")}
-          ${t.c?`<option value="__auto">↺ automatisch</option>`:""}
-        </select>
-        ${t.c?`<span class="badge">manuell</span>`:""}${t.bar?`<span class="badge">bar</span>`:""}${t.n?`<span class="badge">${esc(t.n)}</span>`:""}
-        <span class="sp"></span>
-        <button class="sm" style="padding:2px 8px" data-act="note" data-id="${esc(t.id)}" data-ym="${ym}">Notiz</button>
-        ${t.bar?`<button class="sm" style="padding:2px 8px" data-act="del" data-id="${esc(t.id)}" data-ym="${ym}">Löschen</button>`:""}
-      </div></div>`;}).join("") : `<div class="empty">Keine Buchungen.</div>`}
-  ${list.length>300?`<div class="sm mut" style="padding-top:8px">Erste 300 von ${list.length}, Filter eingrenzen.</div>`:""}</div>`;
+  <div class="row sm mut" style="margin:0 2px 4px"><span class="sp">${list.length} Umsätze</span><span class="num">${eur(sum)}</span></div>
+  ${shown.length? html : `<div class="card empty">Keine Umsätze.</div>`}
+  ${list.length>400?`<div class="sm mut" style="padding:8px 2px">Erste 400 von ${list.length}, Zeitraum eingrenzen.</div>`:""}`;
 }
 
 function vRules(){
-  const cats=sortCats(allCats());
+  const cnt=r=>allTx().filter(t=>!t.c&&!t.split&&ownHit(t)===r).length;
+  const kws=re=>re.split("|").map(x=>x.replace(/\\(.)/g,"$1").replace(/\./g,"·")).join(", ");
   return `
-  <div class="card sm">Regeln werden von oben nach unten geprüft, die erste passende gewinnt (wie im Sheet). Suchbegriffe mit <code>|</code> trennen, Groß/klein egal. Manuell gesetzte Kategorien haben Vorrang.</div>
-  <div class="row" style="margin-bottom:10px"><button data-act="addRule">+ Regel</button><span class="sp"></span>${S.rulesCustom?`<button data-act="resetRules">Auf Sheet-Regeln zurücksetzen</button>`:`<span class="sm mut">Stand: Sheet-Formel</span>`}</div>
-  <div class="card">${S.rules.map((r,i)=>`<div class="rule">
-    <select data-r="c" data-i="${i}">${cats.map(c=>`<option ${c===r.c?"selected":""}>${esc(c)}</option>`).join("")}</select>
-    <select data-r="f" data-i="${i}"><option value="t" ${r.f==="t"?"selected":""}>im Verwendungszweck</option><option value="p" ${r.f==="p"?"selected":""}>im Empfänger</option></select>
-    <textarea data-r="re" data-i="${i}" rows="2" spellcheck="false">${esc(r.re)}</textarea>
-    <div class="ctl"><button data-act="up" data-i="${i}">↑</button><button data-act="down" data-i="${i}">↓</button><span class="sp"></span><span class="sm mut">${allTx().filter(t=>!t.c&&autoCat(t)===r.c).length} Treffer gesamt</span><button data-act="delRule" data-i="${i}">✕</button></div>
-  </div>`).join("")}</div>
-  <div class="card row sm"><span class="mut sp">Angemeldet als ${esc(S.user?.email)}</span><button data-act="chpw">Passwort ändern</button><button data-act="logout">Abmelden</button></div>`;
+  <div class="card">
+    <b>Eigene Begriffe</b>
+    <p class="sm mut" style="margin:4px 0 10px">Gesucht wird in Verwendungszweck und Empfänger, Groß/klein egal. Eigene Begriffe gehen vor den Standardregeln. Neue Begriffe entstehen automatisch, wenn du einem Umsatz eine Kategorie gibst.</p>
+    ${S.own.length? S.own.map((r,i)=>`<div class="kw"><span class="sp"><b>${esc(r.k)}</b> → ${esc(r.c)} <span class="sm mut">· ${cnt(r)} Treffer</span></span><button data-act="delOwn" data-i="${i}" aria-label="Begriff löschen">✕</button></div>`).join("") : `<div class="sm mut">Noch keine.</div>`}
+    <form id="addOwn" class="addkw"><input name="k" placeholder="Begriff, z.B. Edeka" required aria-label="Begriff"><select name="c" aria-label="Kategorie">${catOpts("Lebensmittel")}</select><button class="pri">Hinzufügen</button></form>
+  </div>
+  <details class="card"><summary><b>Standardregeln aus dem Sheet</b> <span class="sm mut">(${DEFAULT_RULES.length})</span></summary>
+    ${DEFAULT_RULES.map(r=>`<div class="kw sm"><span><b>${esc(r.c)}</b>${r.f==="p"?" (Empfänger)":""}: <span class="mut">${esc(kws(r.re))}</span></span></div>`).join("")}
+  </details>
+  <div class="card row sm" style="flex-wrap:wrap"><span class="mut sp">Angemeldet als ${esc(S.user?.email)}</span><button data-act="chpw">Passwort ändern</button><button data-act="logout">Abmelden</button></div>`;
 }
 
 function render(){
   pickDefaults();
-  const main=$("#main");
+  const main=$("#main"), chrome=document.querySelectorAll("#bBar,label[for=file],#nav");
   if (!S.ready){ main.innerHTML=`<div class="empty">Lade Daten …</div>`; return; }
-  let pre="";
-  if (S.recovery){ main.innerHTML=vNewPw(); document.querySelectorAll("#bBar,label[for=file],#nav").forEach(x=>x.style.visibility="hidden"); return; }
-  if (!S.user){ main.innerHTML=vLogin(); document.querySelectorAll("#bBar,label[for=file],#nav").forEach(x=>x.style.visibility="hidden"); return; }
-  document.querySelectorAll("#bBar,label[for=file],#nav").forEach(x=>x.style.visibility="");
-  if (S.err) pre+=`<div class="note">Datenspeicher nicht erreichbar (${esc(S.err)}). Seite später neu öffnen.</div>`;
-  if (!monthKeys().length && S.view!=="rules"){ main.innerHTML=pre+`<div class="card empty">Noch keine Buchungen.<br><br>Oben <b>CSV import</b> tippen und den Kontoauszug als CSV wählen (Deutsche Bank: Umsätze → Export CSV). Mehrere Dateien gleichzeitig gehen, Doppelte werden erkannt.</div>`; return; }
+  if (S.recovery){ main.innerHTML=vNewPw(); chrome.forEach(x=>x.style.visibility="hidden"); return; }
+  if (!S.user){ main.innerHTML=vLogin(); chrome.forEach(x=>x.style.visibility="hidden"); return; }
+  chrome.forEach(x=>x.style.visibility="");
+  document.querySelectorAll("#nav button").forEach(x=>x.classList.toggle("on",x.dataset.v===S.view));
+  let pre = S.err ? `<div class="note">Datenspeicher nicht erreichbar (${esc(S.err)}). Seite später neu öffnen.</div>` : "";
+  if (!monthKeys().length && S.view!=="rules"){ main.innerHTML=pre+`<div class="card empty">Noch keine Umsätze.<br><br>Oben <b>CSV import</b> tippen und den Kontoauszug als CSV wählen (Deutsche Bank: Umsätze → Export CSV). Mehrere Dateien gleichzeitig gehen, Doppelte werden erkannt.</div>`; return; }
   const y=window.scrollY;
   main.innerHTML = pre + ({month:vMonth, year:vYear, tx:vTx, rules:vRules}[S.view])();
   if (S._keepScroll) window.scrollTo(0,y); S._keepScroll=false;
 }
 
-/* ---------- Interaktion ---------- */
+/* ---------- Umsatz-Dialog ---------- */
 function findTx(ym,id){ return (S.months[ym]||[]).find(t=>t.id===id); }
-let pendingRule=null;
-$("#nav").addEventListener("click",e=>{const b=e.target.closest("button"); if(!b) return; S.view=b.dataset.v; document.querySelectorAll("#nav button").forEach(x=>x.classList.toggle("on",x===b)); window.scrollTo(0,0); render();});
-function go(v){ S.view=v; document.querySelectorAll("#nav button").forEach(x=>x.classList.toggle("on",x.dataset.v===v)); window.scrollTo(0,0); render(); }
+let cur=null;
+function splitRow(c,p){ return `<div class="srow"><select name="sc" aria-label="Kategorie">${catOpts(c)}</select><input name="sp" type="number" inputmode="decimal" min="1" max="99" step="1" value="${p}" aria-label="Anteil in Prozent"><span>%</span></div>`; }
+function openTx(t, ym){
+  cur={t,ym}; const c=catOf(t), open=c===NONE;
+  const body=$("#txBody");
+  body.innerHTML = `
+    <div class="row"><b class="sp">${esc(merchant(t))}</b><b class="num ${t.a>0?"pos":""}">${eur(t.a)}</b></div>
+    <dl class="facts">
+      <dt>Datum</dt><dd>${dDE(t.d)}</dd>
+      ${t.k?`<dt>Umsatzart</dt><dd>${esc(t.k)}</dd>`:""}
+      <dt>Empfänger</dt><dd>${esc(t.p||"–")}</dd>
+      <dt>Verwendungszweck</dt><dd>${esc(t.t||"–")}</dd>
+      ${source(t)?`<dt>Zuordnung</dt><dd>${esc(source(t))}</dd>`:""}
+    </dl>
+    <div id="one">
+      <label for="txCat">Kategorie</label><select id="txCat" name="c">${catOpts(open?"":(t.split?"":c), open||!!t.split)}</select>
+      <label class="chk"><input type="checkbox" name="learn" ${open?"checked":""}> Für gleiche Umsätze merken als Begriff</label>
+      <input name="kw" value="${esc(kwFor(t))}" aria-label="Begriff">
+    </div>
+    <label class="chk"><input type="checkbox" name="doSplit" ${t.split?"checked":""}> Auf mehrere Kategorien aufteilen</label>
+    <div id="split" ${t.split?"":"hidden"}>
+      <div id="srows">${(t.split||[{c:open?"":c,p:50},{c:"",p:50}]).map(s=>splitRow(s.c,s.p)).join("")}</div>
+      <button type="button" data-x="addS">+ weitere Kategorie</button>
+    </div>
+    <label for="txNote">Notiz</label><input id="txNote" name="n" value="${esc(t.n||"")}" placeholder="z.B. Johan, halbieren">
+    ${t.c?`<label class="chk"><input type="checkbox" name="reset"> Manuelle Zuordnung aufheben (wieder automatisch)</label>`:""}`;
+  $("#txDel").hidden=!t.bar;
+  $("#one").hidden=!!t.split;
+  $("#dlgTx").returnValue=""; $("#dlgTx").showModal();
+}
+$("#dlgTx").addEventListener("change",e=>{
+  if (e.target.name==="doSplit"){ $("#split").hidden=!e.target.checked; $("#one").hidden=e.target.checked; }
+});
+$("#dlgTx").addEventListener("click",e=>{
+  if (e.target.dataset.x==="addS") $("#srows").insertAdjacentHTML("beforeend", splitRow("",0));
+});
+async function learn(t, ym, c, kw){
+  kw=(kw||"").trim();
+  if (!kw){ t.c=c; await saveMonth(ym); return; }
+  const r={k:kw, c};
+  S.own=[r, ...S.own.filter(x=>x.k.toLowerCase()!==kw.toLowerCase())];
+  await saveOwn();
+  delete t.c; if (autoCat(t)!==c) t.c=c;
+  await saveMonth(ym);
+  const more=allTx().filter(x=>x!==t && !x.c && !x.split && ownHit(x)===r).length;
+  toast(`Gemerkt: „${kw}“ → ${c}` + (more?`, gilt auch für ${more} weitere Umsätze`:""),5000);
+}
+$("#fTx").addEventListener("submit", async e=>{
+  const how=e.submitter?.value; if (!cur) return;
+  const {t,ym}=cur; const f=e.target;
+  if (how==="del"){ e.preventDefault(); $("#dlgTx").close(); if(!(await ask("Bareintrag löschen?"))) return; S.months[ym]=txOf(ym).filter(x=>x.id!==t.id); S._keepScroll=true; await saveMonth(ym); render(); return; }
+  if (how!=="ok") return;
+  if (f.doSplit.checked){
+    const rows=[...document.querySelectorAll("#srows .srow")].map(r=>({c:r.querySelector("select").value, p:Math.round(+r.querySelector("input").value)})).filter(r=>r.c&&r.p>0);
+    const tot=rows.reduce((a,r)=>a+r.p,0);
+    if (rows.length<2 || tot!==100){ e.preventDefault(); toast(`Anteile ergeben ${tot} %, bitte auf 100 % bringen (mindestens zwei Kategorien)`,5000); return; }
+    t.split=rows; delete t.c;
+  } else delete t.split;
+  const n=f.n.value.trim(); if (n) t.n=n; else delete t.n;
+  S._keepScroll=true;
+  if (!f.doSplit.checked){
+    const c=f.c.value, was=catOf(t);
+    if (f.reset?.checked){ delete t.c; await saveMonth(ym); }
+    else if (c && f.learn.checked) await learn(t, ym, c, f.kw.value);
+    else if (c && c!==was){ t.c=c; await saveMonth(ym); }
+    else await saveMonth(ym);
+  } else await saveMonth(ym);
+  cur=null; render();
+});
+
+/* ---------- Interaktion ---------- */
+function go(v){ S.view=v; window.scrollTo(0,0); render(); }
+$("#nav").addEventListener("click",e=>{const b=e.target.closest("button"); if(b) go(b.dataset.v);});
 $("#main").addEventListener("click", async e=>{
-  const el=e.target.closest("[data-act]"); if(!el || el.tagName==="SELECT") return;
+  const el=e.target.closest("[data-act]"); if(!el || el.tagName==="SELECT" || e.target.closest("select")) return;
   const a=el.dataset.act;
-  if (a==="mPrev"||a==="mNext"){ S.ym=stepYM(S.ym,a==="mPrev"?-1:1); render(); }
+  if (a==="openTx"){ const t=findTx(el.dataset.ym,el.dataset.id); if(t) openTx(t, el.dataset.ym); }
+  else if (a==="mPrev"||a==="mNext"){ S.ym=stepYM(S.ym,a==="mPrev"?-1:1); render(); }
   else if (a==="yPrev"||a==="yNext"){ S.year+=a==="yPrev"?-1:1; render(); }
-  else if (a==="openCat"){ S.f={ym:S.ym,c:el.dataset.c,q:""}; go("tx"); }
-  else if (a==="showNone"){ e.preventDefault(); S.f={ym:S.ym,c:NONE,q:""}; go("tx"); }
-  else if (a==="note"){ const t=findTx(el.dataset.ym,el.dataset.id); const v=await ask("Notiz (z.B. Johan, halbieren)", t.n||""); if(v===null) return; if(v.trim()) t.n=v.trim(); else delete t.n; S._keepScroll=true; await saveMonth(el.dataset.ym); render(); }
-  else if (a==="del"){ if(!(await ask("Bareintrag löschen?"))) return; S.months[el.dataset.ym]=txOf(el.dataset.ym).filter(t=>t.id!==el.dataset.id); S._keepScroll=true; await saveMonth(el.dataset.ym); render(); }
+  else if (a==="openCat"){ S.f={per:"m:"+S.ym,c:el.dataset.c,q:""}; go("tx"); }
+  else if (a==="showNone"){ e.preventDefault(); S.f={per:"m:"+S.ym,c:NONE,q:""}; go("tx"); }
+  else if (a==="showNoneAll"){ e.preventDefault(); S.f={per:"",c:NONE,q:""}; go("tx"); }
+  else if (a==="delOwn"){ const r=S.own[+el.dataset.i]; if(!(await ask(`Begriff „${r.k}“ löschen?`))) return; S.own=S.own.filter((_,i)=>i!==+el.dataset.i); S._keepScroll=true; await saveOwn(); render(); }
   else if (a==="forgot"){
     const em=(document.querySelector('#login [name=e]')?.value||"").trim();
     if (!em){ $("#loginErr").textContent="Erst E-Mail eintragen"; return; }
@@ -452,41 +596,22 @@ $("#main").addEventListener("click", async e=>{
   }
   else if (a==="chpw"){ S.recovery=true; render(); }
   else if (a==="logout"){ await sb.auth.signOut(); S.user=null; S.months={}; render(); }
-  else if (a==="addRule"){ S.rules=[{f:"t",c:"Lebensmittel",re:"neuer begriff"},...S.rules]; await saveRules(); }
-  else if (a==="resetRules"){ if(!(await ask("Alle Regeländerungen verwerfen?"))) return; S.rules=DEFAULT_RULES; await saveRules(); }
-  else if (a==="delRule"){ if(!(await ask("Regel löschen?"))) return; S.rules=S.rules.filter((_,i)=>i!==+el.dataset.i); S._keepScroll=true; await saveRules(); }
-  else if (a==="up"||a==="down"){ const i=+el.dataset.i, j=i+(a==="up"?-1:1); if(j<0||j>=S.rules.length) return; const r=S.rules.slice(); [r[i],r[j]]=[r[j],r[i]]; S.rules=r; S._keepScroll=true; await saveRules(); }
 });
 $("#main").addEventListener("change", async e=>{
   const el=e.target;
   if (el.dataset.f){ S.f[el.dataset.f]=el.value; render(); return; }
   if (el.dataset.act==="setCat"){
-    const t=findTx(el.dataset.ym,el.dataset.id); if(!t) return; const v=el.value;
-    if (v==="__auto"){ delete t.c; S._keepScroll=true; await saveMonth(el.dataset.ym); render(); return; }
-    if (!v) return;
-    pendingRule={t,ym:el.dataset.ym,c:v};
-    $("#ruleInfo").textContent=`Künftig alle Buchungen mit diesem Begriff als „${v}“ einordnen.`;
-    $("#ruleKw").value=merchant(t).replace(/\s+\d[\d\s]*$/,"").slice(0,40);
-    $("#dlgRule").showModal();
+    const t=findTx(el.dataset.ym,el.dataset.id); if(!t||!el.value) return;
+    const was=catOf(t); S._keepScroll=true;
+    if (was===NONE) await learn(t, el.dataset.ym, el.value, kwFor(t));
+    else { t.c=el.value; await saveMonth(el.dataset.ym); toast(`Nur dieser Umsatz: ${el.value}`); }
+    render();
   }
-  if (el.dataset.r){ const i=+el.dataset.i; const r={...S.rules[i]};
-    if (el.dataset.r==="re"){ try{ new RegExp(el.value,"i"); }catch{ toast("Ungültiges Muster"); return; } }
-    r[el.dataset.r]=el.value; S.rules=S.rules.map((x,k)=>k===i?r:x); S._keepScroll=true; await saveRules(); }
 });
 $("#main").addEventListener("input", e=>{ if(e.target.dataset.f==="q"){ S.f.q=e.target.value; clearTimeout(S._qt); S._qt=setTimeout(()=>{ const p=e.target.selectionStart; render(); const i=document.querySelector('[data-f="q"]'); if(i){i.focus(); i.setSelectionRange(p,p);} },250); }});
-$("#dlgRule").addEventListener("close", async ()=>{
-  const p=pendingRule; pendingRule=null; if(!p) return;
-  const how=$("#dlgRule").returnValue;
-  if (how==="yes" && $("#ruleKw").value.trim()){
-    const kw=$("#ruleKw").value.trim().replace(/[.*+?^${}()|[\]\\]/g,"\\$&");
-    delete p.t.c;
-    S.rules=[{f:"t",c:p.c,re:kw},...S.rules]; S._keepScroll=true; await saveRules();
-    if (autoCat(p.t)!==p.c) p.t.c=p.c;
-    await saveMonth(p.ym); render();
-    toast(`Regel angelegt: ${$("#ruleKw").value.trim()} → ${p.c}`);
-  } else { p.t.c=p.c; S._keepScroll=true; await saveMonth(p.ym); render(); }
-});
 $("#main").addEventListener("submit", async e=>{
+  if (e.target.id==="addOwn"){ e.preventDefault(); const k=e.target.k.value.trim(); if(!k) return;
+    S.own=[{k,c:e.target.c.value}, ...S.own.filter(x=>x.k.toLowerCase()!==k.toLowerCase())]; await saveOwn(); render(); return; }
   if (e.target.id==="newpw"){ e.preventDefault();
     const { error } = await sb.auth.updateUser({password:e.target.p.value});
     if (error){ $("#loginErr").textContent=error.message; return; }
@@ -499,7 +624,7 @@ $("#main").addEventListener("submit", async e=>{
 $("#file").addEventListener("change", async e=>{ const f=[...e.target.files]; e.target.value=""; if(f.length) await importFiles(f); });
 $("#bBar").addEventListener("click",()=>{
   const f=$("#fBar"); {const n=new Date(); f.d.value=`${n.getFullYear()}-${String(n.getMonth()+1).padStart(2,"0")}-${String(n.getDate()).padStart(2,"0")}`;} f.a.value=""; f.t.value="";
-  f.c.innerHTML=sortCats(allCats()).map(c=>`<option ${c==="Lebensmittel"?"selected":""}>${esc(c)}</option>`).join("");
+  f.c.innerHTML=catOpts("Lebensmittel");
   $("#dlgBar").showModal();
 });
 $("#dlgBar").addEventListener("close", async ()=>{
