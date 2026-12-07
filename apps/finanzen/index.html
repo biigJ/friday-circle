@@ -186,7 +186,8 @@ async function load(){
 async function initStore(){
   const { data } = await sb.auth.getSession();
   S.user = data.session?.user || null;
-  sb.auth.onAuthStateChange((_e, sess)=>{ const u=sess?.user||null; if((u&&u.id)!==(S.user&&S.user.id)){ S.user=u; if(u) load(); else { S.months={}; render(); } } });
+  sb.auth.onAuthStateChange((ev, sess)=>{
+    if (ev==="PASSWORD_RECOVERY"){ S.recovery=true; S.user=sess?.user||null; S.ready=true; render(); return; } const u=sess?.user||null; if((u&&u.id)!==(S.user&&S.user.id)){ S.user=u; if(u) load(); else { S.months={}; render(); } } });
   if (S.user) await load(); else { S.ready=true; render(); }
   document.addEventListener("visibilitychange",()=>{ if(document.visibilityState==="visible" && S.user && !S.busy) load(); });
 }
@@ -209,6 +210,15 @@ function vLogin(){
     <label class="sm mut" style="display:block;margin:10px 0 3px">Passwort</label><input name="p" type="password" autocomplete="current-password" required style="width:100%;font-size:16px">
     <div id="loginErr" class="sm neg" style="min-height:18px;margin-top:8px"></div>
     <button class="pri" style="width:100%;margin-top:4px">Anmelden</button>
+    <button type="button" data-act="forgot" style="width:100%;margin-top:8px;border:0;background:none">Passwort vergessen?</button>
+  </form>`;
+}
+function vNewPw(){
+  return `<form class="card" id="newpw" style="max-width:360px;margin:40px auto">
+    <b style="font-size:17px">Neues Passwort</b>
+    <label class="sm mut" style="display:block;margin:12px 0 3px">Mindestens 10 Zeichen</label><input name="p" type="password" autocomplete="new-password" minlength="10" required style="width:100%;font-size:16px">
+    <div id="loginErr" class="sm neg" style="min-height:18px;margin-top:8px"></div>
+    <button class="pri" style="width:100%;margin-top:4px">Speichern</button>
   </form>`;
 }
 /* ---------- CSV ---------- */
@@ -406,6 +416,7 @@ function render(){
   const main=$("#main");
   if (!S.ready){ main.innerHTML=`<div class="empty">Lade Daten …</div>`; return; }
   let pre="";
+  if (S.recovery){ main.innerHTML=vNewPw(); document.querySelectorAll("#bBar,label[for=file],#nav").forEach(x=>x.style.visibility="hidden"); return; }
   if (!S.user){ main.innerHTML=vLogin(); document.querySelectorAll("#bBar,label[for=file],#nav").forEach(x=>x.style.visibility="hidden"); return; }
   document.querySelectorAll("#bBar,label[for=file],#nav").forEach(x=>x.style.visibility="");
   if (S.err) pre+=`<div class="note">Datenspeicher nicht erreichbar (${esc(S.err)}). Seite später neu öffnen.</div>`;
@@ -429,6 +440,13 @@ $("#main").addEventListener("click", async e=>{
   else if (a==="showNone"){ e.preventDefault(); S.f={ym:S.ym,c:NONE,q:""}; go("tx"); }
   else if (a==="note"){ const t=findTx(el.dataset.ym,el.dataset.id); const v=await ask("Notiz (z.B. Johan, halbieren)", t.n||""); if(v===null) return; if(v.trim()) t.n=v.trim(); else delete t.n; S._keepScroll=true; await saveMonth(el.dataset.ym); render(); }
   else if (a==="del"){ if(!(await ask("Bareintrag löschen?"))) return; S.months[el.dataset.ym]=txOf(el.dataset.ym).filter(t=>t.id!==el.dataset.id); S._keepScroll=true; await saveMonth(el.dataset.ym); render(); }
+  else if (a==="forgot"){
+    const em=(document.querySelector('#login [name=e]')?.value||"").trim();
+    if (!em){ $("#loginErr").textContent="Erst E-Mail eintragen"; return; }
+    const { error } = await sb.auth.resetPasswordForEmail(em, {redirectTo: location.origin+location.pathname});
+    $("#loginErr").textContent = error ? error.message : "";
+    if (!error) toast("Link zum Zurücksetzen ist per E-Mail unterwegs",6000);
+  }
   else if (a==="logout"){ await sb.auth.signOut(); S.user=null; S.months={}; render(); }
   else if (a==="addRule"){ S.rules=[{f:"t",c:"Lebensmittel",re:"neuer begriff"},...S.rules]; await saveRules(); }
   else if (a==="resetRules"){ if(!(await ask("Alle Regeländerungen verwerfen?"))) return; S.rules=DEFAULT_RULES; await saveRules(); }
@@ -465,6 +483,10 @@ $("#dlgRule").addEventListener("close", async ()=>{
   } else { p.t.c=p.c; S._keepScroll=true; await saveMonth(p.ym); render(); }
 });
 $("#main").addEventListener("submit", async e=>{
+  if (e.target.id==="newpw"){ e.preventDefault();
+    const { error } = await sb.auth.updateUser({password:e.target.p.value});
+    if (error){ $("#loginErr").textContent=error.message; return; }
+    S.recovery=false; history.replaceState(null,"",location.pathname); toast("Passwort gespeichert"); await load(); return; }
   if (e.target.id!=="login") return; e.preventDefault(); const f=e.target; $("#loginErr").textContent="";
   const { data, error } = await sb.auth.signInWithPassword({email:f.e.value.trim(), password:f.p.value});
   if (error){ $("#loginErr").textContent = /invalid/i.test(error.message) ? "E-Mail oder Passwort falsch" : error.message; return; }
