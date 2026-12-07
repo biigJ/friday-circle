@@ -411,7 +411,7 @@ function vRules(){
     <textarea data-r="re" data-i="${i}" rows="2" spellcheck="false">${esc(r.re)}</textarea>
     <div class="ctl"><button data-act="up" data-i="${i}">↑</button><button data-act="down" data-i="${i}">↓</button><span class="sp"></span><span class="sm mut">${allTx().filter(t=>!t.c&&autoCat(t)===r.c).length} Treffer gesamt</span><button data-act="delRule" data-i="${i}">✕</button></div>
   </div>`).join("")}</div>
-  <div class="card row sm"><span class="mut sp">Angemeldet als ${esc(S.user?.email)}</span><button data-act="logout">Abmelden</button></div>`;
+  <div class="card row sm"><span class="mut sp">Angemeldet als ${esc(S.user?.email)}</span><button data-act="chpw">Passwort ändern</button><button data-act="logout">Abmelden</button></div>`;
 }
 
 function render(){
@@ -447,9 +447,10 @@ $("#main").addEventListener("click", async e=>{
     const em=(document.querySelector('#login [name=e]')?.value||"").trim();
     if (!em){ $("#loginErr").textContent="Erst E-Mail eintragen"; return; }
     const { error } = await sb.auth.resetPasswordForEmail(em, {redirectTo: location.origin+location.pathname});
-    $("#loginErr").textContent = error ? error.message : "";
+    $("#loginErr").textContent = error ? (/rate limit/i.test(error.message) ? "Zu viele E-Mails, bitte in einer Stunde erneut versuchen" : error.message) : "";
     if (!error) toast("Link zum Zurücksetzen ist per E-Mail unterwegs",6000);
   }
+  else if (a==="chpw"){ S.recovery=true; render(); }
   else if (a==="logout"){ await sb.auth.signOut(); S.user=null; S.months={}; render(); }
   else if (a==="addRule"){ S.rules=[{f:"t",c:"Lebensmittel",re:"neuer begriff"},...S.rules]; await saveRules(); }
   else if (a==="resetRules"){ if(!(await ask("Alle Regeländerungen verwerfen?"))) return; S.rules=DEFAULT_RULES; await saveRules(); }
