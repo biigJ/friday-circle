@@ -80,6 +80,9 @@ dialog input,dialog select{width:100%}
 .tx.open select{border-color:var(--warn);color:var(--warn)}
 .tx .ctl select{max-width:70%}
 .split{font-size:13px;color:var(--mut)}
+.note-in{grid-column:1/3;width:100%;font-size:16px;padding:6px 8px;margin-top:2px;background:transparent;border:1px dashed var(--line)}
+.note-in:focus{border-style:solid;border-color:var(--acc);background:var(--bg);outline:0}
+.note-in.saved{border-color:var(--pos);border-style:solid}
 .kw{display:flex;align-items:center;gap:8px;padding:8px 0;border-top:1px solid var(--line)}
 .addkw{display:grid;grid-template-columns:1fr auto;gap:6px;margin-top:10px}.addkw input{grid-column:1/3}
 .addkw input,.addkw select{font-size:16px}
@@ -103,6 +106,7 @@ body{overflow-x:hidden}
  .txwide .tx{grid-template-columns:minmax(0,1fr) minmax(0,1.6fr) 280px 110px;align-items:center}
  .txwide .tx .m{order:1;white-space:normal}.txwide .tx .d{order:2;grid-column:auto}.txwide .tx .ctl{order:3;grid-column:auto;flex-wrap:nowrap}.txwide .tx .amt{order:4}
  .tx .ctl select{max-width:100%}
+ .txwide .tx .note-in{order:5;grid-column:1/-1}
  .filters{grid-template-columns:200px 220px 1fr}.filters input{grid-column:auto}
 }
 </style>
@@ -434,14 +438,15 @@ function filtered(){
 }
 function txRow(t){
   const ym=t.d.slice(0,7), c=catOf(t), open=c===NONE;
-  const badges=(t.c?`<span class="badge">manuell</span>`:"")+(t.bar?`<span class="badge">bar</span>`:"")+(t.n?`<span class="badge">${esc(t.n)}</span>`:"");
+  const badges=(t.c?`<span class="badge">manuell</span>`:"")+(t.bar?`<span class="badge">bar</span>`:"");
   const ctl = t.split
     ? `<span class="split">${t.split.map(s=>`${esc(s.c)} ${s.p} %`).join(" · ")}</span>`
     : `<select data-act="setCat" data-id="${esc(t.id)}" data-ym="${ym}" aria-label="Kategorie">${catOpts(open?"":c, open)}</select>`;
   return `<div class="tx${open?" open":""}" data-act="openTx" data-id="${esc(t.id)}" data-ym="${ym}">
     <div class="m">${esc(merchant(t))}</div><div class="num amt ${t.a>0?"pos":""}">${eur(t.a)}</div>
     <div class="d">${esc(purpose(t)||t.k||"")}</div>
-    <div class="ctl">${ctl}${badges}</div></div>`;
+    <div class="ctl">${ctl}${badges}</div>
+    <input class="note-in" data-act="noteIn" data-id="${esc(t.id)}" data-ym="${ym}" value="${esc(t.n||"")}" placeholder="Notiz" enterkeyhint="done" aria-label="Notiz"></div>`;
 }
 function vTx(){
   const ks=monthKeys().slice().reverse(), years=[...new Set(ks.map(k=>k.slice(0,4)))];
@@ -578,7 +583,7 @@ $("#fTx").addEventListener("submit", async e=>{
 function go(v){ S.view=v; window.scrollTo(0,0); render(); }
 $("#nav").addEventListener("click",e=>{const b=e.target.closest("button"); if(b) go(b.dataset.v);});
 $("#main").addEventListener("click", async e=>{
-  const el=e.target.closest("[data-act]"); if(!el || el.tagName==="SELECT" || e.target.closest("select")) return;
+  const el=e.target.closest("[data-act]"); if(!el || el.tagName==="SELECT" || e.target.closest("select,input,textarea")) return;
   const a=el.dataset.act;
   if (a==="openTx"){ const t=findTx(el.dataset.ym,el.dataset.id); if(t) openTx(t, el.dataset.ym); }
   else if (a==="mPrev"||a==="mNext"){ S.ym=stepYM(S.ym,a==="mPrev"?-1:1); render(); }
@@ -600,6 +605,11 @@ $("#main").addEventListener("click", async e=>{
 $("#main").addEventListener("change", async e=>{
   const el=e.target;
   if (el.dataset.f){ S.f[el.dataset.f]=el.value; render(); return; }
+  if (el.dataset.act==="noteIn"){
+    const t=findTx(el.dataset.ym,el.dataset.id); if(!t) return; const v=el.value.trim();
+    if ((t.n||"")===v) return; if (v) t.n=v; else delete t.n;
+    await saveMonth(el.dataset.ym); el.classList.add("saved"); setTimeout(()=>el.classList.remove("saved"),900); return;
+  }
   if (el.dataset.act==="setCat"){
     const t=findTx(el.dataset.ym,el.dataset.id); if(!t||!el.value) return;
     const was=catOf(t); S._keepScroll=true;
@@ -608,6 +618,7 @@ $("#main").addEventListener("change", async e=>{
     render();
   }
 });
+$("#main").addEventListener("keydown", e=>{ if(e.key==="Enter" && e.target.classList.contains("note-in")) e.target.blur(); });
 $("#main").addEventListener("input", e=>{ if(e.target.dataset.f==="q"){ S.f.q=e.target.value; clearTimeout(S._qt); S._qt=setTimeout(()=>{ const p=e.target.selectionStart; render(); const i=document.querySelector('[data-f="q"]'); if(i){i.focus(); i.setSelectionRange(p,p);} },250); }});
 $("#main").addEventListener("submit", async e=>{
   if (e.target.id==="addOwn"){ e.preventDefault(); const k=e.target.k.value.trim(); if(!k) return;
