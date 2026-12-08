@@ -276,6 +276,7 @@ function vLogin(){
 function vNewPw(){
   return `<form class="card" id="newpw" style="max-width:360px;margin:40px auto">
     <b style="font-size:17px">Neues Passwort</b>
+    <input name="u" type="email" autocomplete="username" value="${esc(S.user?.email||"")}" readonly style="width:100%;font-size:16px;margin-top:12px;color:var(--mut)" aria-label="E-Mail">
     <label class="sm mut" style="display:block;margin:12px 0 3px">Mindestens 10 Zeichen</label><input name="p" type="password" autocomplete="new-password" minlength="10" required style="width:100%;font-size:16px">
     <div id="loginErr" class="sm neg" style="min-height:18px;margin-top:8px"></div>
     <button class="pri" style="width:100%;margin-top:4px">Speichern</button>
