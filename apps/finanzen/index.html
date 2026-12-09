@@ -216,13 +216,19 @@ function source(tx){
 function merchant(tx){
   const t = tx.t||"";
   let m = t.match(/Ihr Einkauf bei (.+?)(,|$)/); if (m) return m[1].trim();
+  if (/paypal/i.test(tx.p||"") && (m=t.match(/^\d+\s*(?:\/PP\.\d+\.PP)?\/?\s*\.\s*([^,]+)/))) return m[1].trim();
+  // Kartengutschrift: Händler steht im Verwendungszweck, Stadt am Ende weglassen
+  if ((m=t.match(/^GUTSCHRIFT DB CARD PLUS\s+\d+\s+(?:JOSCHA BEN GROPE\s+)?(.+?)\s+\d{2}\/\d{2}\/\d{4}/i))){ const w=m[1].trim(); return /\s/.test(w) ? w.replace(/\s+\S+$/,"") : w; }
   if (t.includes("//")) return t.split("//")[0].replace(/^(LS|UZR\.|SumUp\s*\.)\s*/,"").trim();
   if (tx.p && !/ABRECHNUNG KARTE/i.test(tx.p)) return tx.p;
   return t.slice(0,48);
 }
 const purpose = tx => { const t=tx.t||""; if (!t.includes("//")) return t;
   return t.replace(/^[^/]*\/\//,"").replace(/\/[A-Z]{2}\s+(\d\d)-(\d\d)-\d{4}T(\d\d:\d\d):\d\d/," · Kauf $1.$2. $3 Uhr").trim(); };
-const kwFor = tx => merchant(tx).replace(/\s+\d[\d\s./-]*$/,"").replace(/\s+(GmbH|UG|AG|OU|S\.a\.r\.l\..*)$/i,"").trim().slice(0,40);
+// Zahlungsdienstleister sind nie ein sinnvoller Begriff, sonst trifft die Regel alle Umsätze über sie
+const PAYER = /^(deutsche bank|db card|gutschrift|paypal|abrechnung karte|sumup|adyen|mangopay|online payments|stripe|klarna)/i;
+const kwFor = tx => { const k=kwRaw(tx); return PAYER.test(k) ? "" : k; };
+const kwRaw = tx => merchant(tx).replace(/\s+\d[\d\s./-]*$/,"").replace(/\s+(GmbH|UG|AG|OU|S\.a\.r\.l\..*)$/i,"").trim().slice(0,40);
 function allCats(){ const s=new Set(CAT_ORDER); DEFAULT_RULES.forEach(r=>s.add(r.c)); S.own.forEach(r=>s.add(r.c)); allTx().forEach(t=>{ if(t.c) s.add(t.c); (t.split||[]).forEach(p=>s.add(p.c)); }); return [...s]; }
 
 /* ---------- Daten ---------- */
