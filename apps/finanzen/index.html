@@ -85,6 +85,7 @@ dialog input,dialog select{width:100%}
 .tx.open select{border-color:var(--warn);color:var(--warn)}
 .tx .ctl select{max-width:70%}
 .split{font-size:13px;color:var(--mut)}
+.ml{color:inherit;text-decoration:underline;text-decoration-color:var(--line);text-underline-offset:3px}
 .linkb{border:0;background:none;padding:0;color:var(--acc);font-size:13px;text-align:left}
 .note-in{grid-column:1/3;width:100%;font-size:16px;padding:6px 8px;margin-top:2px;background:transparent;border:1px dashed var(--line)}
 .note-in:focus{border-style:solid;border-color:var(--acc);background:var(--bg);outline:0}
@@ -452,6 +453,8 @@ function filtered(){
   if (S.f.q){ const q=S.f.q.toLowerCase(); list=list.filter(t=>(hay(t)+" "+(t.n||"")+" "+catOf(t)).toLowerCase().includes(q)); }
   return list.slice().sort((a,b)=>b.d.localeCompare(a.d) || a.id.localeCompare(b.id));
 }
+function city(tx){ const m=(tx.t||"").match(/\/\/([^/]+)\/[A-Z]{2}\b/); return m ? m[1].trim() : ""; }
+function webSearch(tx){ const c=city(tx), m=merchant(tx); const q=m+(c && !m.toLowerCase().includes(c.toLowerCase()) ? " "+c : ""); return "https://www.google.com/search?q="+encodeURIComponent(q); }
 function merchList(){ const o={}; for (const t of allTx()){ const m=merchant(t); if(m) o[m]=(o[m]||0)+1; } return Object.entries(o).sort((a,b)=>b[1]-a[1]||a[0].localeCompare(b[0],"de")); }
 function txRow(t){
   const ym=t.d.slice(0,7), c=catOf(t), open=c===NONE;
@@ -460,7 +463,7 @@ function txRow(t){
     ? `<span class="split">${t.split.map(s=>`${esc(lab(s.c))} ${s.p} %`).join(" · ")}</span>`
     : `<select data-act="setCat" data-id="${esc(t.id)}" data-ym="${ym}" aria-label="Kategorie">${catOpts(open?"":c, open)}</select>`;
   return `<div class="tx${open?" open":""}" data-act="openTx" data-id="${esc(t.id)}" data-ym="${ym}">
-    <div class="m">${esc(merchant(t))}</div><div class="num amt ${t.a>0?"pos":""}">${eur(t.a)}</div>
+    <div class="m"><a class="ml" href="${esc(webSearch(t))}" target="_blank" rel="noopener noreferrer">${esc(merchant(t))}</a></div><div class="num amt ${t.a>0?"pos":""}">${eur(t.a)}</div>
     <div class="d">${esc(purpose(t)||t.k||"")}</div>
     <div class="ctl">${ctl}${badges}</div>
     <input class="note-in" data-act="noteIn" data-id="${esc(t.id)}" data-ym="${ym}" value="${esc(t.n||"")}" placeholder="Notiz" enterkeyhint="done" aria-label="Notiz"></div>`;
@@ -606,7 +609,7 @@ $("#fTx").addEventListener("submit", async e=>{
 function go(v){ S.view=v; window.scrollTo(0,0); render(); }
 $("#nav").addEventListener("click",e=>{const b=e.target.closest("button"); if(b) go(b.dataset.v);});
 $("#main").addEventListener("click", async e=>{
-  const el=e.target.closest("[data-act]"); if(!el || el.tagName==="SELECT" || e.target.closest("select,input,textarea")) return;
+  const el=e.target.closest("[data-act]"); if(!el || el.tagName==="SELECT" || e.target.closest("select,input,textarea,a")) return;
   const a=el.dataset.act;
   if (a==="openTx"){ const t=findTx(el.dataset.ym,el.dataset.id); if(t) openTx(t, el.dataset.ym); }
   else if (a==="mPrev"||a==="mNext"){ S.ym=stepYM(S.ym,a==="mPrev"?-1:1); render(); }
