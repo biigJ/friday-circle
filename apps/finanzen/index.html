@@ -26,6 +26,9 @@ h1{font-size:22px;margin:0;flex:1;letter-spacing:-.02em}
 .ico button,.ico .btn{display:flex;flex-direction:column;align-items:center;gap:2px;background:transparent;border:0;color:var(--ink);padding:4px 6px;min-width:52px;border-radius:10px;font-size:11px;line-height:1.1}
 .ico button:active,.ico .btn:active{background:var(--line)}
 .ico span{color:var(--mut)}
+#toTop{position:fixed;right:16px;bottom:calc(20px + env(safe-area-inset-bottom));z-index:15;width:44px;height:44px;border-radius:22px;padding:0;display:flex;align-items:center;justify-content:center;color:var(--ink);background:color-mix(in srgb,var(--card) 82%,transparent);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border:1px solid var(--line);box-shadow:0 4px 14px rgba(0,0,0,.12);opacity:0;transform:translateY(12px) scale(.9);pointer-events:none;transition:opacity .25s ease,transform .25s ease}
+#toTop.show{opacity:1;transform:none;pointer-events:auto}
+#toTop:active{transform:scale(.92)}
 button,.btn{font:inherit;border:0;border-radius:10px;padding:8px 12px;background:var(--card);color:var(--acc);cursor:pointer;border:1px solid var(--line)}
 button.pri,.btn.pri{background:var(--acc);color:#fff;border-color:var(--acc)}
 button:disabled{opacity:.4}
@@ -146,6 +149,7 @@ body{overflow-x:hidden}
 </header>
 <main id="main"><div class="empty">Lade Daten …</div></main>
 <div class="toast" id="toast"></div>
+<button id="toTop" aria-label="Nach oben" title="Nach oben"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 19V5"/><path d="M6 11l6-6 6 6"/></svg></button>
 
 <dialog id="dlgBar">
   <form method="dialog" id="fBar">
@@ -794,6 +798,18 @@ $("#fExp").addEventListener("submit", async e=>{
   catch(err){ toast("Export fehlgeschlagen: "+err.message, 6000); }
   finally { btn.disabled=false; btn.textContent="Exportieren"; }
 });
+
+/* ---------- Nach oben ---------- */
+{ const b=$("#toTop"); let tick=false;
+  addEventListener("scroll",()=>{ if(tick) return; tick=true; requestAnimationFrame(()=>{ b.classList.toggle("show", scrollY>500); tick=false; }); }, {passive:true});
+  b.addEventListener("click",()=>{
+    const reduce=matchMedia("(prefers-reduced-motion:reduce)").matches;
+    if (reduce){ scrollTo(0,0); return; }
+    const y0=scrollY, t0=performance.now(), dur=Math.min(700, 300+y0/12), ease=t=>1-Math.pow(1-t,3);
+    const step=now=>{ const t=Math.min(1,(now-t0)/dur); scrollTo(0, Math.round(y0*(1-ease(t)))); if(t<1) requestAnimationFrame(step); };
+    requestAnimationFrame(step);
+  });
+}
 
 compile(); render(); initStore();
 </script>
