@@ -448,7 +448,7 @@ function filtered(){
   if (p.startsWith("y:")) list=list.filter(t=>t.d.startsWith(p.slice(2)));
   else if (p.startsWith("m:")) list=txOf(p.slice(2));
   if (S.f.c) list=list.filter(t=>S.f.c===NONE ? catOf(t)===NONE : hasCat(t,S.f.c));
-  if (S.f.m) list=list.filter(t=>merchant(t)===S.f.m);
+  if (S.f.m){ const m=S.f.m.toLowerCase().trim(); list=list.filter(t=>(merchant(t)+" "+(t.p||"")).toLowerCase().includes(m)); }
   if (S.f.note==="1") list=list.filter(t=>t.n); else if (S.f.note==="0") list=list.filter(t=>!t.n);
   if (S.f.q){ const q=S.f.q.toLowerCase(); list=list.filter(t=>(hay(t)+" "+(t.n||"")+" "+catOf(t)).toLowerCase().includes(q)); }
   return list.slice().sort((a,b)=>b.d.localeCompare(a.d) || a.id.localeCompare(b.id));
@@ -491,7 +491,8 @@ function vTx(){
   <div class="filters">
     <select data-f="per" aria-label="Zeitraum"><option value="">Alle Zeiträume</option>${years.map(y=>`<optgroup label="${y}"><option value="y:${y}" ${S.f.per==="y:"+y?"selected":""}>Ganzes Jahr ${y}</option>${ks.filter(k=>k.startsWith(y)).map(k=>`<option value="m:${k}" ${S.f.per==="m:"+k?"selected":""}>${ymLabel(k)}</option>`).join("")}</optgroup>`).join("")}</select>
     <select data-f="c" aria-label="Kategorie"><option value="">Alle Kategorien</option>${cats.map(c=>`<option value="${esc(c)}" ${c===S.f.c?"selected":""}>${esc(lab(c))}</option>`).join("")}</select>
-    <select data-f="m" aria-label="Empfänger oder Sender"><option value="">Alle Empfänger / Sender</option>${merchList().map(([m,n])=>`<option value="${esc(m)}" ${m===S.f.m?"selected":""}>${esc(m)} (${n})</option>`).join("")}</select>
+    <input data-f="m" type="search" list="mlist" placeholder="Empfänger / Sender" value="${esc(S.f.m)}" aria-label="Empfänger oder Sender" autocomplete="off">
+    <datalist id="mlist">${merchList().slice(0,300).map(([m,n])=>`<option value="${esc(m)}">${n} Umsätze</option>`).join("")}</datalist>
     <select data-f="note" aria-label="Notiz"><option value="">Notiz egal</option><option value="1" ${S.f.note==="1"?"selected":""}>📝 Mit Notiz (${allTx().filter(t=>t.n).length})</option><option value="0" ${S.f.note==="0"?"selected":""}>Ohne Notiz</option></select>
     <input data-f="q" type="search" placeholder="Suche" value="${esc(S.f.q)}" aria-label="Suche">
   </div>
@@ -646,7 +647,7 @@ $("#main").addEventListener("change", async e=>{
   }
 });
 $("#main").addEventListener("keydown", e=>{ if(e.key==="Enter" && e.target.classList.contains("note-in")) e.target.blur(); });
-$("#main").addEventListener("input", e=>{ if(e.target.dataset.f==="q"){ S.f.q=e.target.value; clearTimeout(S._qt); S._qt=setTimeout(()=>{ const p=e.target.selectionStart; render(); const i=document.querySelector('[data-f="q"]'); if(i){i.focus(); i.setSelectionRange(p,p);} },250); }});
+$("#main").addEventListener("input", e=>{ const k=e.target.dataset.f; if(k==="q"||k==="m"){ S.f[k]=e.target.value; clearTimeout(S._qt); S._qt=setTimeout(()=>{ const p=e.target.selectionStart; render(); const i=document.querySelector(`[data-f="${k}"]`); if(i){i.focus(); try{i.setSelectionRange(p,p);}catch{}} },300); }});
 $("#main").addEventListener("submit", async e=>{
   if (e.target.id==="addOwn"){ e.preventDefault(); const k=e.target.k.value.trim(); if(!k) return;
     S.own=[{k,c:e.target.c.value}, ...S.own.filter(x=>x.k.toLowerCase()!==k.toLowerCase())]; await saveOwn(); render(); return; }
