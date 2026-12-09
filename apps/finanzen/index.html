@@ -58,8 +58,9 @@ select,input,textarea{font:inherit;color:var(--ink);background:var(--bg);border:
 .tx select{font-size:13px;padding:3px 6px}
 .badge{font-size:11px;padding:1px 6px;border-radius:6px;background:var(--line);color:var(--mut)}
 .badge.w{background:color-mix(in srgb,var(--warn) 18%,transparent);color:var(--warn)}
-.filters{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:12px}
-.filters input{grid-column:1/3}
+.filters{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;margin-bottom:12px}
+.filters select{text-overflow:ellipsis;padding:6px 4px}
+.filters input{grid-column:1/4}
 .yr{overflow-x:auto;-webkit-overflow-scrolling:touch;padding:0}
 table{border-collapse:collapse;font-size:13px;width:100%}
 th,td{padding:6px 8px;border-bottom:1px solid var(--line);white-space:nowrap}
@@ -114,7 +115,7 @@ body{overflow-x:hidden}
  .txwide .tx .m{order:1;white-space:normal}.txwide .tx .d{order:2;grid-column:auto}.txwide .tx .ctl{order:3;grid-column:auto;flex-wrap:nowrap}.txwide .tx .amt{order:4}
  .tx .ctl select{max-width:100%}
  .txwide .tx .note-in{order:5;grid-column:1/-1}
- .filters{grid-template-columns:200px 220px 1fr}.filters input{grid-column:auto}
+ .filters{grid-template-columns:170px 200px 120px 1fr}.filters input{grid-column:auto}
 }
 </style>
 </head>
@@ -456,7 +457,7 @@ function filtered(){
   if (p.startsWith("y:")) list=list.filter(t=>t.d.startsWith(p.slice(2)));
   else if (p.startsWith("m:")) list=txOf(p.slice(2));
   if (S.f.c) list=list.filter(t=>S.f.c===NONE ? catOf(t)===NONE : hasCat(t,S.f.c));
-  if (S.f.m){ const m=S.f.m.toLowerCase().trim(); list=list.filter(t=>(merchant(t)+" "+(t.p||"")).toLowerCase().includes(m)); }
+  if (S.f.m){ const m=S.f.m.toLowerCase().trim(); list=list.filter(t=>(merchant(t)+" "+hay(t)+" "+(t.n||"")).toLowerCase().includes(m)); }
   if (S.f.note==="1") list=list.filter(t=>t.n); else if (S.f.note==="0") list=list.filter(t=>!t.n);
   if (S.f.q){ const q=S.f.q.toLowerCase(); list=list.filter(t=>(hay(t)+" "+(t.n||"")+" "+catOf(t)).toLowerCase().includes(q)); }
   return list.slice().sort((a,b)=>b.d.localeCompare(a.d) || a.id.localeCompare(b.id));
@@ -494,12 +495,11 @@ function vTx(){
   if (day) html+=`</div>`;
   return `
   <div class="filters">
-    <select data-f="per" aria-label="Zeitraum"><option value="">Alle Zeiträume</option>${years.map(y=>`<optgroup label="${y}"><option value="y:${y}" ${S.f.per==="y:"+y?"selected":""}>Ganzes Jahr ${y}</option>${ks.filter(k=>k.startsWith(y)).map(k=>`<option value="m:${k}" ${S.f.per==="m:"+k?"selected":""}>${ymLabel(k)}</option>`).join("")}</optgroup>`).join("")}</select>
-    <select data-f="c" aria-label="Kategorie"><option value="">Alle Kategorien</option><option value="${NONE}" ${S.f.c===NONE?"selected":""}>${esc(lab(NONE))} (${nNone})</option>${cats.map(c=>`<option value="${esc(c)}" ${c===S.f.c?"selected":""}>${esc(lab(c))}</option>`).join("")}</select>
-    <input data-f="m" type="search" list="mlist" placeholder="Empfänger / Sender" value="${esc(S.f.m)}" aria-label="Empfänger oder Sender" autocomplete="off">
+    <select data-f="per" aria-label="Zeitraum"><option value="">Zeitraum</option>${years.map(y=>`<optgroup label="${y}"><option value="y:${y}" ${S.f.per==="y:"+y?"selected":""}>Jahr ${y}</option>${ks.filter(k=>k.startsWith(y)).map(k=>`<option value="m:${k}" ${S.f.per==="m:"+k?"selected":""}>${ymLabel(k)}</option>`).join("")}</optgroup>`).join("")}</select>
+    <select data-f="c" aria-label="Kategorie"><option value="">Kategorie</option><option value="${NONE}" ${S.f.c===NONE?"selected":""}>${esc(lab(NONE))} (${nNone})</option>${cats.map(c=>`<option value="${esc(c)}" ${c===S.f.c?"selected":""}>${esc(lab(c))}</option>`).join("")}</select>
+    <select data-f="note" aria-label="Notiz"><option value="">Notiz</option><option value="1" ${S.f.note==="1"?"selected":""}>📝 Mit (${allTx().filter(t=>t.n).length})</option><option value="0" ${S.f.note==="0"?"selected":""}>Ohne</option></select>
+    <input data-f="m" type="search" list="mlist" placeholder="Empfänger, Zweck, Notiz" value="${esc(S.f.m)}" aria-label="Empfänger oder Sender" autocomplete="off">
     <datalist id="mlist">${merchList().slice(0,300).map(([m,n])=>`<option value="${esc(m)}">${n} Umsätze</option>`).join("")}</datalist>
-    <select data-f="note" aria-label="Notiz"><option value="">Notiz egal</option><option value="1" ${S.f.note==="1"?"selected":""}>📝 Mit Notiz (${allTx().filter(t=>t.n).length})</option><option value="0" ${S.f.note==="0"?"selected":""}>Ohne Notiz</option></select>
-    <input data-f="q" type="search" placeholder="Suche" value="${esc(S.f.q)}" aria-label="Suche">
   </div>
   <div class="row sm mut" style="margin:0 2px 4px"><span class="sp">${list.length.toLocaleString("de-DE")} ${list.length===1?"Umsatz":"Umsätze"}${S.f.per||S.f.c||S.f.q||S.f.m||S.f.note?` · <a href="#" data-act="clearF">Filter zurücksetzen</a>`:""}</span><span class="num">${eur(sum)}</span></div>
   ${shown.length? html : `<div class="card empty">Keine Umsätze.</div>`}
