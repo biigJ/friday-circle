@@ -730,7 +730,8 @@ const perTx = p => (p.startsWith("y:") ? allTx().filter(t=>t.d.startsWith(p.slic
 const fnum = n => n.toLocaleString("de-DE",{minimumFractionDigits:2,maximumFractionDigits:2});
 const stamp = () => { const n=new Date(); return String(n.getFullYear()).slice(2)+String(n.getMonth()+1).padStart(2,"0")+String(n.getDate()).padStart(2,"0"); };
 const fname = (p,ext) => `Finanzen-${stamp()}-${p.startsWith("y:")?p.slice(2):p.slice(2)}.${ext}`;
-async function deliver(blob, name){
+async function deliver(blob, name, win){
+  if (win && !win.closed){ win.location.href = URL.createObjectURL(blob); return; }
   const file = new File([blob], name, {type:blob.type});
   if (matchMedia("(pointer:coarse)").matches && navigator.canShare && navigator.canShare({files:[file]})){
     try { await navigator.share({files:[file], title:name}); return; } catch(e){ if (e.name==="AbortError") return; }
@@ -794,8 +795,11 @@ $("#fExp").addEventListener("change", expInfo);
 $("#fExp").addEventListener("submit", async e=>{
   if (e.submitter?.value!=="ok") return;
   e.preventDefault(); const f=e.target, p=f.per.value, fmt=f.fmt.value; const btn=e.submitter; btn.disabled=true; btn.textContent="Erstelle …";
-  try { const blob = fmt==="csv" ? exportCSV(p) : await exportPDF(p); $("#dlgExp").close(); await deliver(blob, fname(p,fmt)); }
-  catch(err){ toast("Export fehlgeschlagen: "+err.message, 6000); }
+  // iPhone/iPad: PDF direkt in neuem Tab anzeigen (Tab muss im Tipp-Moment geöffnet werden)
+  let win=null;
+  if (fmt==="pdf" && matchMedia("(pointer:coarse)").matches){ win=window.open("", "_blank"); if (win) win.document.write('<p style="font:16px -apple-system,sans-serif;padding:24px;color:#6e6e73">PDF wird erstellt …</p>'); }
+  try { const blob = fmt==="csv" ? exportCSV(p) : await exportPDF(p); $("#dlgExp").close(); await deliver(blob, fname(p,fmt), win); }
+  catch(err){ if (win) win.close(); toast("Export fehlgeschlagen: "+err.message, 6000); }
   finally { btn.disabled=false; btn.textContent="Exportieren"; }
 });
 
