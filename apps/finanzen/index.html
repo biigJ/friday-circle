@@ -170,7 +170,11 @@ const DEFAULT_RULES = [{"f": "t", "c": "Lebensmittel", "re": "knuspr|denns|bioma
 const CAT_ORDER = ["Gehalt","Finanzen","Geschäftsausgaben","Versicherung","Rücklage","Bargeld","Dieffe","Miete","Private Ausgabe","Transport","Gesundheit","Nahrungsergänzung","Gastronomie","Lebensmittel","Online","Kleidung","Pflege","Privater Spaß","paypal","Telefon","Kleinanzeigen","Bitcoin"];
 const NONE = "Ohne Kategorie";
 const EMO = {"Gehalt":"💼","Finanzen":"🏦","Geschäftsausgaben":"🧾","Versicherung":"🛡️","Rücklage":"🐷","Bargeld":"💶","Dieffe":"🏠","Miete":"🔑","Private Ausgabe":"🛍️","Transport":"🚲","Gesundheit":"🩺","Nahrungsergänzung":"💊","Gastronomie":"🍽️","Lebensmittel":"🥦","Online":"💻","Kleidung":"👕","Pflege":"🧴","Privater Spaß":"🎉","paypal":"🅿️","Telefon":"📱","Kleinanzeigen":"📦","Bitcoin":"🪙","Ohne Kategorie":"❓","Aufgeteilt":"✂️"};
-const lab = c => (EMO[c]||"🏷️")+" "+c;
+const SHOW = {"Gehalt":"Gehalt & Honorar"};
+const lab = c => (EMO[c]||"🏷️")+" "+(SHOW[c]||c);
+let FREQ = {};
+function calcFreq(){ FREQ={}; for (const t of allTx()) for (const p of parts(t)) FREQ[p.c]=(FREQ[p.c]||0)+1; }
+const byFreq = list => list.sort((a,b)=>(a===NONE)-(b===NONE) || (FREQ[b]||0)-(FREQ[a]||0) || lab(a).localeCompare(lab(b),"de"));
 const MON = ["Jan","Feb","Mär","Apr","Mai","Jun","Jul","Aug","Sep","Okt","Nov","Dez"];
 const WD = ["So","Mo","Di","Mi","Do","Fr","Sa"];
 
@@ -373,7 +377,7 @@ function pickDefaults(){
 const ymLabel = ym => MON[+ym.slice(5,7)-1]+" "+ym.slice(0,4);
 function stepYM(ym,d){ let y=+ym.slice(0,4), m=+ym.slice(5,7)-1+d; y+=Math.floor(m/12); m=((m%12)+12)%12; return `${y}-${String(m+1).padStart(2,"0")}`; }
 function sortCats(list){ return list.sort((a,b)=>{const ia=CAT_ORDER.indexOf(a), ib=CAT_ORDER.indexOf(b); return (a===NONE)-(b===NONE) || (ia<0)-(ib<0) || ia-ib || a.localeCompare(b);}); }
-const catOpts = (sel, withNone) => (withNone?`<option value="" ${!sel?"selected":""}>– Kategorie wählen –</option>`:"") + sortCats(allCats()).map(c=>`<option value="${esc(c)}" ${c===sel?"selected":""}>${esc(lab(c))}</option>`).join("");
+const catOpts = (sel, withNone) => (withNone?`<option value="" ${!sel?"selected":""}>– Kategorie wählen –</option>`:"") + byFreq(allCats()).map(c=>`<option value="${esc(c)}" ${c===sel?"selected":""}>${esc(lab(c))}</option>`).join("");
 
 function vMonth(){
   const ym=S.ym, s=sums(ym), av=prevAvg(ym), done=complete(ym);
@@ -459,7 +463,7 @@ function txRow(t){
 }
 function vTx(){
   const ks=monthKeys().slice().reverse(), years=[...new Set(ks.map(k=>k.slice(0,4)))];
-  const cats=sortCats([...new Set([...allCats(),NONE])]);
+  const cats=byFreq([...new Set([...allCats(),NONE])]);
   const list=filtered(), sum=list.reduce((a,t)=>a+t.a,0), shown=list.slice(0,400);
   const nNone=allTx().filter(t=>catOf(t)===NONE).length;
   let html="", day="";
@@ -504,7 +508,7 @@ function vRules(){
 }
 
 function render(){
-  pickDefaults();
+  pickDefaults(); calcFreq();
   const main=$("#main"), chrome=document.querySelectorAll("#bBar,#bOut,label[for=file],#nav");
   if (!S.ready){ main.innerHTML=`<div class="empty">Lade Daten …</div>`; return; }
   if (S.recovery){ main.innerHTML=vNewPw(); chrome.forEach(x=>x.style.visibility="hidden"); return; }
