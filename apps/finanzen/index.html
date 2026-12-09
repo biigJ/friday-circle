@@ -152,7 +152,7 @@ body{overflow-x:hidden}
   <form method="dialog">
     <p id="askMsg" style="margin:0 0 6px"></p>
     <input id="askIn" style="width:100%">
-    <div class="row" style="margin-top:14px"><span class="sp"></span><button value="no">Abbrechen</button><button class="pri" value="ok" id="askOk">OK</button></div>
+    <div class="row" style="margin-top:14px"><span class="sp"></span><button value="no" id="askNo">Abbrechen</button><button class="pri" value="ok" id="askOk">OK</button></div>
   </form>
 </dialog>
 
@@ -186,6 +186,7 @@ const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt
 const eur = (n, sign) => (sign && n > 0 ? "+" : "") + n.toLocaleString("de-DE",{style:"currency",currency:"EUR"});
 const eur0 = n => n.toLocaleString("de-DE",{style:"currency",currency:"EUR",maximumFractionDigits:0});
 const dDE = d => `${d.slice(8,10)}.${d.slice(5,7)}.${d.slice(0,4)}`;
+function choose(msg, ok, no){ return new Promise(res=>{ const d=$("#dlgAsk"); $("#askMsg").textContent=msg; $("#askIn").hidden=true; $("#askOk").textContent=ok; $("#askNo").textContent=no; d.returnValue=""; d.onclose=()=>{ $("#askOk").textContent="OK"; $("#askNo").textContent="Abbrechen"; res(d.returnValue); }; d.showModal(); }); }
 function ask(msg, val){ return new Promise(res=>{ const d=$("#dlgAsk"); $("#askMsg").textContent=msg; const i=$("#askIn"); i.hidden=val===undefined; i.value=val??""; d.returnValue=""; d.onclose=()=>res(d.returnValue==="ok" ? (val===undefined?true:i.value) : null); d.showModal(); if(val!==undefined) i.focus(); }); }
 function toast(t, ms=3200){const e=$("#toast");e.textContent=t;e.style.display="block";clearTimeout(e._t);e._t=setTimeout(()=>e.style.display="none",ms);}
 
@@ -318,6 +319,7 @@ function parseCSV(text){
 function num(s){
   s=String(s||"").replace(/[€\s ]/g,"").replace(/^\+/,""); if(!s) return NaN;
   if (s.includes(",")) s=s.replace(/\./g,"").replace(",",".");
+  else if (/^-?\d{1,3}(\.\d{3})+$/.test(s)) s=s.replace(/\./g,""); // "1.350" = 1350 € (Bank lässt ",00" weg)
   return parseFloat(s);
 }
 function date(s){
@@ -470,7 +472,7 @@ function txRow(t){
 }
 function vTx(){
   const ks=monthKeys().slice().reverse(), years=[...new Set(ks.map(k=>k.slice(0,4)))];
-  const cats=byFreq([...new Set([...allCats(),NONE])]);
+  const cats=byFreq(allCats().filter(c=>c!==NONE));
   const list=filtered(), sum=list.reduce((a,t)=>a+t.a,0), shown=list.slice(0,400);
   const nNone=allTx().filter(t=>catOf(t)===NONE).length;
   let html="", day="";
@@ -490,7 +492,7 @@ function vTx(){
     : nNone?`<div class="note">${nNone} Umsätze ohne Kategorie. <a href="#" data-act="showNoneAll">Anzeigen</a></div>`:""}
   <div class="filters">
     <select data-f="per" aria-label="Zeitraum"><option value="">Alle Zeiträume</option>${years.map(y=>`<optgroup label="${y}"><option value="y:${y}" ${S.f.per==="y:"+y?"selected":""}>Ganzes Jahr ${y}</option>${ks.filter(k=>k.startsWith(y)).map(k=>`<option value="m:${k}" ${S.f.per==="m:"+k?"selected":""}>${ymLabel(k)}</option>`).join("")}</optgroup>`).join("")}</select>
-    <select data-f="c" aria-label="Kategorie"><option value="">Alle Kategorien</option>${cats.map(c=>`<option value="${esc(c)}" ${c===S.f.c?"selected":""}>${esc(lab(c))}</option>`).join("")}</select>
+    <select data-f="c" aria-label="Kategorie"><option value="">Alle Kategorien</option><option value="${NONE}" ${S.f.c===NONE?"selected":""}>${esc(lab(NONE))} (${nNone})</option>${cats.map(c=>`<option value="${esc(c)}" ${c===S.f.c?"selected":""}>${esc(lab(c))}</option>`).join("")}</select>
     <input data-f="m" type="search" list="mlist" placeholder="Empfänger / Sender" value="${esc(S.f.m)}" aria-label="Empfänger oder Sender" autocomplete="off">
     <datalist id="mlist">${merchList().slice(0,300).map(([m,n])=>`<option value="${esc(m)}">${n} Umsätze</option>`).join("")}</datalist>
     <select data-f="note" aria-label="Notiz"><option value="">Notiz egal</option><option value="1" ${S.f.note==="1"?"selected":""}>📝 Mit Notiz (${allTx().filter(t=>t.n).length})</option><option value="0" ${S.f.note==="0"?"selected":""}>Ohne Notiz</option></select>
@@ -572,6 +574,16 @@ $("#dlgTx").addEventListener("click",e=>{
   if (e.target.dataset.x==="byM"){ S.f={per:"",c:"",q:"",m:merchant(cur.t),note:""}; $("#dlgTx").close(); cur=null; S.view="tx"; window.scrollTo(0,0); render(); return; }
   if (e.target.dataset.x==="addS") $("#srows").insertAdjacentHTML("beforeend", splitRow("",0));
 });
+/* Regel nur nach Rückfrage: zeigt, wie viele andere Umsätze dadurch die Kategorie wechseln.
+   Rückgabe: true = Regel anlegen, false = nur dieser Umsatz, null = abgebrochen */
+async function confirmLearn(t, c, kw){
+  kw=(kw||"").trim().toLowerCase(); if (!kw) return false;
+  const hit=allTx().filter(x=>x!==t && !x.c && !x.split && hay(x).includes(kw) && catOf(x)!==c);
+  if (!hit.length) return true;
+  const ex=[...new Set(hit.map(merchant))].slice(0,3).join(", ");
+  const r=await choose(`Mit dem Begriff „${kw}“ wechseln ${hit.length} weitere Umsätze zu ${c} (z.B. ${ex}). Wirklich alle ändern?`, `Alle ${hit.length+1} ändern`, "Nur diesen");
+  return r==="ok" ? true : r==="no" ? false : null;
+}
 async function learn(t, ym, c, kw){
   kw=(kw||"").trim();
   if (!kw){ t.c=c; await saveMonth(ym); return; }
@@ -599,7 +611,11 @@ $("#fTx").addEventListener("submit", async e=>{
   if (!f.doSplit.checked){
     const c=f.c.value, was=catOf(t);
     if (f.reset?.checked){ delete t.c; await saveMonth(ym); }
-    else if (c && f.learn.checked) await learn(t, ym, c, f.kw.value);
+    else if (c && f.learn.checked){
+      const ok=await confirmLearn(t, c, f.kw.value);
+      if (ok===null){ cur=null; render(); return; }
+      if (ok) await learn(t, ym, c, f.kw.value); else { t.c=c; await saveMonth(ym); }
+    }
     else if (c && c!==was){ t.c=c; await saveMonth(ym); }
     else await saveMonth(ym);
   } else await saveMonth(ym);
@@ -641,7 +657,12 @@ $("#main").addEventListener("change", async e=>{
   if (el.dataset.act==="setCat"){
     const t=findTx(el.dataset.ym,el.dataset.id); if(!t||!el.value) return;
     const was=catOf(t); S._keepScroll=true;
-    if (was===NONE) await learn(t, el.dataset.ym, el.value, kwFor(t));
+    if (was===NONE){
+      const ok=await confirmLearn(t, el.value, kwFor(t));
+      if (ok===null){ render(); return; }
+      if (ok) await learn(t, el.dataset.ym, el.value, kwFor(t));
+      else { t.c=el.value; await saveMonth(el.dataset.ym); toast(`Nur dieser Umsatz: ${el.value}`); }
+    }
     else { t.c=el.value; await saveMonth(el.dataset.ym); toast(`Nur dieser Umsatz: ${el.value}`); }
     render();
   }
