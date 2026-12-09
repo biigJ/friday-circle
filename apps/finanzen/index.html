@@ -493,9 +493,6 @@ function vTx(){
   }
   if (day) html+=`</div>`;
   return `
-  ${S.f.c===NONE
-    ? `<div class="note row"><span class="sp">Nur Umsätze ohne Kategorie (${nNone})</span><button data-act="clearF">✕ Alle anzeigen</button></div>`
-    : nNone?`<div class="note">${nNone} Umsätze ohne Kategorie. <a href="#" data-act="showNoneAll">Anzeigen</a></div>`:""}
   <div class="filters">
     <select data-f="per" aria-label="Zeitraum"><option value="">Alle Zeiträume</option>${years.map(y=>`<optgroup label="${y}"><option value="y:${y}" ${S.f.per==="y:"+y?"selected":""}>Ganzes Jahr ${y}</option>${ks.filter(k=>k.startsWith(y)).map(k=>`<option value="m:${k}" ${S.f.per==="m:"+k?"selected":""}>${ymLabel(k)}</option>`).join("")}</optgroup>`).join("")}</select>
     <select data-f="c" aria-label="Kategorie"><option value="">Alle Kategorien</option><option value="${NONE}" ${S.f.c===NONE?"selected":""}>${esc(lab(NONE))} (${nNone})</option>${cats.map(c=>`<option value="${esc(c)}" ${c===S.f.c?"selected":""}>${esc(lab(c))}</option>`).join("")}</select>
