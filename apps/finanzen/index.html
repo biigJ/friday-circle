@@ -169,6 +169,8 @@ body{overflow-x:hidden}
 const DEFAULT_RULES = [{"f": "t", "c": "Lebensmittel", "re": "knuspr|denns|biomarkt|rewe|edeka|alnatura|bio company|edeka|kinzi|toylar|imren|hoffmann|rossmann|drogerie|lidl|brandi|albatros|kamps|lpg biomarkt|CARREFOUR|Fleischerei|Falafel|beumer|Stadtb.ckerei|ditsch|Subway|muehlenbaeck|BURGER KING|Indian Street Food|Backbaron Rosenthal|Fischfeinkost|scoom|Bistro Schonha|WWW.MEIN-IMMERGRUEN.DE|Michael Lind|SANDRA TREUGUT|Fabio Essen|Biotech USA|Ramen|MUeLLER FLENSBURG|LE CROBAG|FAMILA-HANDELSMARKT|NAH U FRISCH KAYA"}, {"f": "t", "c": "Gastronomie", "re": "casolare|mephisto|tangs|cocolo|spreegold|burgermeister|kreuzburger|marthas delicious|espresso house|Le Brot B3|orange coffee|ankerklause|starbucks|kiosk|Aslans Mix|Sole Deli|Annelies|Berlinesi Caff|COFFEE CIRCLE|LAP COFFEE|goldies|Bagel Coffee Culture|Halla Halla|Duo Sicilian|TiER BAR|Flaschen Blumen am|blumental|pizza|0NKIC Soy Berlin|Mama and sons|brunch|cafe|Soda All In One|RISACHICKEN|aretto|green bonsai|VINO e CUCINA|SNCF|Gastronomie|POTSDAMER PLATZ SHOP|Ripieno|luca PAN AFRICA BERLIN|Aral Tankstelle|Schaefers Graner|kaffeemaschine|melody nelson bar|Beuster Bar|Roter Rabe Bar|Fraulein Wild|To The Bone|fitness first|cuccis|LS Jolie Bistrot|Thien Thi Thoa|The Kafe|My food|Wolt|Bar Wagemut|Fataoula|crumble|CU Restaurant|LS KEANU|Kawsar Fast Fo|Pavillon am Ufer|BELLE ALLIANCE|LS Beuster|Fischerh.tte am Schlac|IC Cash 01012102/Gräfestr|THE BARN COFFEE|DB Fernverkehr AG|GASTSTAETTENBETRI|Kaffeehaus Le Club|1 FLENSBURGER GASTHAUS|Bier|Sadhu Indisch Restaura|DreiSommer|Strandperle Hamburg|Tribeca Ice Cream|LS Pluto"}, {"f": "t", "c": "Rücklage", "re": "Wohnungsmiete|Auslage Stoffe|Einzahlung 10.04.2026|UZR.B.kes Bikes Sebaha//Berlin/DE 01-07-2026T16:11:50|Auslage Fahrradreparatur, etc.|Rücklage von Johan zurück"}, {"f": "t", "c": "Geschäftsausgaben", "re": "stempel-fabrik|flyeralarm|Posting-Equipment"}, {"f": "t", "c": "Private Ausgabe", "re": "amazon|amzn|modulor|cym|bikes|digital print|stiftung warentest|Galeria Hermannplatz|KIETZBLUETELICHTENRADE|Teeladen|Dr. Phone|MEDIMAX|DECATHLON|Blume 2000|Wassersprudler|Sessel"}, {"f": "t", "c": "Transport", "re": "bvg|riverty|bahn|DB Vertrieb GmbH|voi|Mol.ticket plus app|dott|lime|bolt|taxibetrieb|MILES|VIKING SCHIFFSBET|7081411173623162"}, {"f": "t", "c": "Dieffe", "re": "bodenhaus|possling|bauhaus|ikea|material wohnung|Spiegel-Shop|Bon Bon Interi|DIETMAR NIPPGEN|Gemmel"}, {"f": "t", "c": "Versicherung", "re": "BOXflex|vers"}, {"f": "t", "c": "Online", "re": "Host Europe|Apple|openai|canva|google|midjourney|Bell Ventures GmbH|cursor|NOTION|ANTHROPIC"}, {"f": "t", "c": "Gesundheit", "re": "apotheke|tk|zahnarztpraxis|ORTHOPAEDIE|Dr. med. Majid|Elysio UG"}, {"f": "t", "c": "Kleinanzeigen", "re": "kleinanzeigen|deutsche post|Vinted"}, {"f": "t", "c": "Pflege", "re": "knorke|Haarschnitt"}, {"f": "t", "c": "Kleidung", "re": "hardt|eleven|youngla|Mode i Europa|tacwrk|hastedt|Global-e|Gebrueder Berger|Veja Germany|Tennis-Point|1051189533223|Hermann Koch GmbH & Co. KG|Zalando"}, {"f": "t", "c": "Gehalt", "re": "Lohn-/Gehalt|RNr.|Coaching|biig.works"}, {"f": "t", "c": "Privater Spaß", "re": "netflix|spotify|Eventbrite Operations|SH FISCHERINSEL|THALIA BUCHHANDLUNG|Staatliche Museen zu|Neue Nationalgalerie|YOGA|Cineplex|Vize GmbH|Berliner Bader-Betriebe"}, {"f": "t", "c": "Pflege", "re": "DECIEM Netherlands B.V."}, {"f": "p", "c": "Gesundheit", "re": "Gerlach|Interpassus GmbH|HL MVZ GmbH|Dres. Taheri/ Bartsch"}, {"f": "p", "c": "Private Ausgabe", "re": "Deutsche Post"}, {"f": "t", "c": "Bitcoin", "re": "Coinbase"}, {"f": "p", "c": "Bitcoin", "re": "Coinbase"}, {"f": "t", "c": "Nahrungsergänzung", "re": "Sunday Natural|More"}, {"f": "t", "c": "paypal", "re": "Ihr Einkauf bei"}, {"f": "t", "c": "Miete", "re": "Untermiete|Mieterhöhung|ABBUCHUNG VOM PAYPAL-KONTO"}, {"f": "t", "c": "Telefon", "re": "Vodafone"}, {"f": "p", "c": "Finanzen", "re": "Steuer|Schufa|FINANZAEMT"}, {"f": "t", "c": "Bargeld", "re": "Handwerker|GA NR|Fremdentgelt|fur ausgaben wohnung|Einzahlung"}, {"f": "t", "c": "Finanzen", "re": "Saldo der Abschlussposten"}];
 const CAT_ORDER = ["Gehalt","Finanzen","Geschäftsausgaben","Versicherung","Rücklage","Bargeld","Dieffe","Miete","Private Ausgabe","Transport","Gesundheit","Nahrungsergänzung","Gastronomie","Lebensmittel","Online","Kleidung","Pflege","Privater Spaß","paypal","Telefon","Kleinanzeigen","Bitcoin"];
 const NONE = "Ohne Kategorie";
+const EMO = {"Gehalt":"💼","Finanzen":"🏦","Geschäftsausgaben":"🧾","Versicherung":"🛡️","Rücklage":"🐷","Bargeld":"💶","Dieffe":"🏠","Miete":"🔑","Private Ausgabe":"🛍️","Transport":"🚲","Gesundheit":"🩺","Nahrungsergänzung":"💊","Gastronomie":"🍽️","Lebensmittel":"🥦","Online":"💻","Kleidung":"👕","Pflege":"🧴","Privater Spaß":"🎉","paypal":"🅿️","Telefon":"📱","Kleinanzeigen":"📦","Bitcoin":"🪙","Ohne Kategorie":"❓","Aufgeteilt":"✂️"};
+const lab = c => (EMO[c]||"🏷️")+" "+c;
 const MON = ["Jan","Feb","Mär","Apr","Mai","Jun","Jul","Aug","Sep","Okt","Nov","Dez"];
 const WD = ["So","Mo","Di","Mi","Do","Fr","Sa"];
 
@@ -371,7 +373,7 @@ function pickDefaults(){
 const ymLabel = ym => MON[+ym.slice(5,7)-1]+" "+ym.slice(0,4);
 function stepYM(ym,d){ let y=+ym.slice(0,4), m=+ym.slice(5,7)-1+d; y+=Math.floor(m/12); m=((m%12)+12)%12; return `${y}-${String(m+1).padStart(2,"0")}`; }
 function sortCats(list){ return list.sort((a,b)=>{const ia=CAT_ORDER.indexOf(a), ib=CAT_ORDER.indexOf(b); return (a===NONE)-(b===NONE) || (ia<0)-(ib<0) || ia-ib || a.localeCompare(b);}); }
-const catOpts = (sel, withNone) => (withNone?`<option value="" ${!sel?"selected":""}>– Kategorie wählen –</option>`:"") + sortCats(allCats()).map(c=>`<option ${c===sel?"selected":""}>${esc(c)}</option>`).join("");
+const catOpts = (sel, withNone) => (withNone?`<option value="" ${!sel?"selected":""}>– Kategorie wählen –</option>`:"") + sortCats(allCats()).map(c=>`<option value="${esc(c)}" ${c===sel?"selected":""}>${esc(lab(c))}</option>`).join("");
 
 function vMonth(){
   const ym=S.ym, s=sums(ym), av=prevAvg(ym), done=complete(ym);
@@ -384,7 +386,7 @@ function vMonth(){
     Object.keys({...s.o,...av.o}).filter(c=>c!==NONE).map(c=>({c, v:s.o[c]||0, a:av.o[c]||0}))
       .map(x=>({...x, d:x.v-x.a})).filter(x=>Math.abs(x.d)>=40 && Math.abs(x.d)>=Math.abs(x.a)*0.25)
       .sort((a,b)=>Math.abs(b.d)-Math.abs(a.d)).slice(0,4)
-      .forEach(x=>hl.push(`<b>${esc(x.c)}</b>: ${eur0(x.v)} statt Ø ${eur0(x.a)} <span class="${x.d<0?"neg":"pos"}">(${x.d>0?"+":""}${eur0(x.d)})</span>`));
+      .forEach(x=>hl.push(`<b>${esc(lab(x.c))}</b>: ${eur0(x.v)} statt Ø ${eur0(x.a)} <span class="${x.d<0?"neg":"pos"}">(${x.d>0?"+":""}${eur0(x.d)})</span>`));
     hl.push(`Saldo ${eur0(s.bal)} gegen Ø ${eur0(av.bal)}`);
   }
   return `
@@ -403,7 +405,7 @@ function vMonth(){
     <div class="row sm mut" style="margin-bottom:4px"><span class="sp">Kategorie</span><span>Monat · Ø ${av.n||"–"} Vormonate</span></div>
     ${cats.length? cats.map(c=>{const v=s.o[c], a=av.o[c]||0;
       return `<div class="cat" data-act="openCat" data-c="${esc(c)}">
-        <span>${esc(c)} <span class="sm mut">${txOf(ym).filter(t=>hasCat(t,c)).length}</span></span>
+        <span>${esc(lab(c))} <span class="sm mut">${txOf(ym).filter(t=>hasCat(t,c)).length}</span></span>
         <span class="num"><span class="${v>0?"pos":""}">${eur(v)}</span> <span class="sm mut">· ${av.n?eur0(a):"–"}</span></span>
         <div class="bar"><i style="width:${(Math.abs(v)/maxAbs*100).toFixed(1)}%"></i>${av.n&&a?`<s style="left:${Math.min(99.5,Math.abs(a)/maxAbs*100).toFixed(1)}%"></s>`:""}</div>
       </div>`;}).join("") : `<div class="empty">Keine Umsätze in diesem Monat.</div>`}
@@ -429,7 +431,7 @@ function vYear(){
   </div>
   <div class="card yr"><table>
     <tr><th>${y}</th><th>Summe</th><th>Ø/M</th>${MON.map(m=>`<th>${m}</th>`).join("")}</tr>
-    ${list.map(c=>`<tr><td>${esc(c)}</td>${cell(tot(c))}<td class="num mut">${nFull?eur0(avg(s=>s.o[c]||0)):"–"}</td>${S12.map(s=>cell(s.o[c]||0)).join("")}</tr>`).join("")}
+    ${list.map(c=>`<tr><td>${esc(lab(c))}</td>${cell(tot(c))}<td class="num mut">${nFull?eur0(avg(s=>s.o[c]||0)):"–"}</td>${S12.map(s=>cell(s.o[c]||0)).join("")}</tr>`).join("")}
     <tr class="sum"><td>Summe</td>${cell(S12.reduce((a,s)=>a+s.bal,0))}<td class="num mut">${nFull?eur0(avg(s=>s.bal)):"–"}</td>${S12.map(s=>cell(s.bal)).join("")}</tr>
   </table></div>
   <div class="sm mut">Ø/M über ${nFull} abgeschlossene Monat${nFull===1?"":"e"}${open?", laufender Monat nicht eingerechnet":""}.</div>`;
@@ -447,7 +449,7 @@ function txRow(t){
   const ym=t.d.slice(0,7), c=catOf(t), open=c===NONE;
   const badges=(t.c?`<span class="badge">manuell</span>`:"")+(t.bar?`<span class="badge">bar</span>`:"");
   const ctl = t.split
-    ? `<span class="split">${t.split.map(s=>`${esc(s.c)} ${s.p} %`).join(" · ")}</span>`
+    ? `<span class="split">${t.split.map(s=>`${esc(lab(s.c))} ${s.p} %`).join(" · ")}</span>`
     : `<select data-act="setCat" data-id="${esc(t.id)}" data-ym="${ym}" aria-label="Kategorie">${catOpts(open?"":c, open)}</select>`;
   return `<div class="tx${open?" open":""}" data-act="openTx" data-id="${esc(t.id)}" data-ym="${ym}">
     <div class="m">${esc(merchant(t))}</div><div class="num amt ${t.a>0?"pos":""}">${eur(t.a)}</div>
@@ -477,7 +479,7 @@ function vTx(){
     : nNone?`<div class="note">${nNone} Umsätze ohne Kategorie. <a href="#" data-act="showNoneAll">Anzeigen</a></div>`:""}
   <div class="filters">
     <select data-f="per" aria-label="Zeitraum"><option value="">Alle Zeiträume</option>${years.map(y=>`<optgroup label="${y}"><option value="y:${y}" ${S.f.per==="y:"+y?"selected":""}>Ganzes Jahr ${y}</option>${ks.filter(k=>k.startsWith(y)).map(k=>`<option value="m:${k}" ${S.f.per==="m:"+k?"selected":""}>${ymLabel(k)}</option>`).join("")}</optgroup>`).join("")}</select>
-    <select data-f="c" aria-label="Kategorie"><option value="">Alle Kategorien</option>${cats.map(c=>`<option ${c===S.f.c?"selected":""}>${esc(c)}</option>`).join("")}</select>
+    <select data-f="c" aria-label="Kategorie"><option value="">Alle Kategorien</option>${cats.map(c=>`<option value="${esc(c)}" ${c===S.f.c?"selected":""}>${esc(lab(c))}</option>`).join("")}</select>
     <input data-f="q" type="search" placeholder="Suche" value="${esc(S.f.q)}" aria-label="Suche">
   </div>
   <div class="row sm mut" style="margin:0 2px 4px"><span class="sp">${list.length.toLocaleString("de-DE")} ${list.length===1?"Umsatz":"Umsätze"}${S.f.per||S.f.c||S.f.q?` · <a href="#" data-act="clearF">Filter zurücksetzen</a>`:""}</span><span class="num">${eur(sum)}</span></div>
@@ -492,11 +494,11 @@ function vRules(){
   <div class="card">
     <b>Eigene Begriffe</b>
     <p class="sm mut" style="margin:4px 0 10px">Gesucht wird in Verwendungszweck und Empfänger, Groß/klein egal. Eigene Begriffe gehen vor den Standardregeln. Neue Begriffe entstehen automatisch, wenn du einem Umsatz eine Kategorie gibst.</p>
-    ${S.own.length? S.own.map((r,i)=>`<div class="kw"><span class="sp"><b>${esc(r.k)}</b> → ${esc(r.c)} <span class="sm mut">· ${cnt(r)} Treffer</span></span><button data-act="delOwn" data-i="${i}" aria-label="Begriff löschen">✕</button></div>`).join("") : `<div class="sm mut">Noch keine.</div>`}
+    ${S.own.length? S.own.map((r,i)=>`<div class="kw"><span class="sp"><b>${esc(r.k)}</b> → ${esc(lab(r.c))} <span class="sm mut">· ${cnt(r)} Treffer</span></span><button data-act="delOwn" data-i="${i}" aria-label="Begriff löschen">✕</button></div>`).join("") : `<div class="sm mut">Noch keine.</div>`}
     <form id="addOwn" class="addkw"><input name="k" placeholder="Begriff, z.B. Edeka" required aria-label="Begriff"><select name="c" aria-label="Kategorie">${catOpts("Lebensmittel")}</select><button class="pri">Hinzufügen</button></form>
   </div>
   <details class="card"><summary><b>Standardregeln aus dem Sheet</b> <span class="sm mut">(${DEFAULT_RULES.length})</span></summary>
-    ${DEFAULT_RULES.map(r=>`<div class="kw sm"><span><b>${esc(r.c)}</b>${r.f==="p"?" (Empfänger)":""}: <span class="mut">${esc(kws(r.re))}</span></span></div>`).join("")}
+    ${DEFAULT_RULES.map(r=>`<div class="kw sm"><span><b>${esc(lab(r.c))}</b>${r.f==="p"?" (Empfänger)":""}: <span class="mut">${esc(kws(r.re))}</span></span></div>`).join("")}
   </details>
   <div class="card row sm" style="flex-wrap:wrap"><span class="mut sp">Angemeldet als ${esc(S.user?.email)}</span><button data-act="chpw">Passwort ändern</button><button data-act="logout">Abmelden</button></div>`;
 }
