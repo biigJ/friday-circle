@@ -629,7 +629,7 @@ $("#fTx").addEventListener("submit", async e=>{
 function go(v){ S.view=v; window.scrollTo(0,0); render(); }
 $("#nav").addEventListener("click",e=>{const b=e.target.closest("button"); if(b) go(b.dataset.v);});
 $("#main").addEventListener("click", async e=>{
-  const el=e.target.closest("[data-act]"); if(!el || el.tagName==="SELECT" || e.target.closest("select,input,textarea,a")) return;
+  const el=e.target.closest("[data-act]"); if(!el || el.tagName==="SELECT" || e.target.closest("select,input,textarea") || (e.target.closest("a") && !e.target.closest("a[data-act]"))) return;
   const a=el.dataset.act;
   if (a==="openTx"){ const t=findTx(el.dataset.ym,el.dataset.id); if(t) openTx(t, el.dataset.ym); }
   else if (a==="mPrev"||a==="mNext"){ S.ym=stepYM(S.ym,a==="mPrev"?-1:1); render(); }
