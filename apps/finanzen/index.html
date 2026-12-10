@@ -94,6 +94,8 @@ dialog input,dialog select{width:100%}
 .split{font-size:13px;color:var(--mut)}
 .ml{color:inherit;text-decoration:underline;text-decoration-color:var(--line);text-underline-offset:3px}
 .seg{display:grid;grid-template-columns:1fr 1fr;gap:6px}.seg label{display:flex!important;align-items:center;gap:8px;justify-content:center;border:1px solid var(--line);border-radius:10px;padding:10px;margin:0!important;color:var(--ink)!important;font-size:15px!important}.seg input{width:auto}
+.dates{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.kw button{padding:4px 9px}
 .linkb{border:0;background:none;padding:0;color:var(--acc);font-size:13px;text-align:left}
 .note-in{grid-column:1/3;width:100%;font-size:16px;padding:6px 8px;margin-top:2px;background:transparent;border:1px dashed var(--line)}
 .note-in:focus{border-style:solid;border-color:var(--acc);background:var(--bg);outline:0}
@@ -188,6 +190,17 @@ body{overflow-x:hidden}
   </form>
 </dialog>
 
+<dialog id="dlgOwn">
+  <form method="dialog" id="fOwn">
+    <b id="ownTitle">Begriff</b>
+    <label for="ownK">Begriff (in Verwendungszweck oder Empfänger)</label><input id="ownK" name="k" required>
+    <label for="ownC">Kategorie</label><select id="ownC" name="c"></select>
+    <div class="dates"><div><label for="ownF">gilt ab (optional)</label><input id="ownF" name="from" type="date"></div><div><label for="ownT">gilt bis (optional)</label><input id="ownT" name="to" type="date"></div></div>
+    <p class="sm mut" id="ownInfo" style="margin:10px 0 0"></p>
+    <div class="row" style="margin-top:16px"><span class="sp"></span><button value="cancel" formnovalidate>Abbrechen</button><button class="pri" value="ok">Speichern</button></div>
+  </form>
+</dialog>
+
 <div id="rot"><div><b>Bitte Telefon drehen</b><br><span class="mut">Die App ist für das Hochformat gebaut.</span></div></div>
 
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.49.4/dist/umd/supabase.js"></script>
@@ -220,10 +233,15 @@ function toast(t, ms=3200){const e=$("#toast");e.textContent=t;e.style.display="
 let compiled = [], ownL = [];
 function compile(){
   compiled = DEFAULT_RULES.map(r => { try { return {...r, rx:new RegExp(r.re,"i")}; } catch { return null; } }).filter(Boolean);
-  ownL = S.own.map(r=>({k:String(r.k||"").toLowerCase().trim(), c:r.c, r})).filter(r=>r.k);
+  // Begriffe mit Zeitraum zuerst prüfen (spezieller), neuere Startdaten vor älteren
+  ownL = S.own.map((r,i)=>({k:String(r.k||"").toLowerCase().trim(), c:r.c, from:r.from||"", to:r.to||"", r, i})).filter(r=>r.k)
+    .sort((a,b)=>((b.from||b.to)?1:0)-((a.from||a.to)?1:0) || b.from.localeCompare(a.from) || a.i-b.i);
 }
 const hay = tx => ((tx.t||"")+" \u0001 "+(tx.p||"")).toLowerCase();
-function ownHit(tx){ const h=hay(tx); for (const r of ownL) if (h.includes(r.k)) return r.r; return null; }
+const inRange = (r,d) => (!r.from || d>=r.from) && (!r.to || d<=r.to);
+function ownHit(tx){ const h=hay(tx); for (const r of ownL) if (inRange(r,tx.d) && h.includes(r.k)) return r.r; return null; }
+const rangeTxt = r => r.from&&r.to ? `${dDE(r.from)} bis ${dDE(r.to)}` : r.from ? `ab ${dDE(r.from)}` : r.to ? `bis ${dDE(r.to)}` : "";
+const sameRule = (a,b) => a.k.toLowerCase()===b.k.toLowerCase() && (a.from||"")===(b.from||"") && (a.to||"")===(b.to||"");
 function autoCat(tx){
   const o=ownHit(tx); if (o) return o.c;
   for (const r of compiled){ if (r.rx.test(r.f==="p" ? (tx.p||"") : (tx.t||""))) return r.c; }
@@ -235,7 +253,7 @@ const hasCat = (tx,c) => parts(tx).some(p=>p.c===c);
 function source(tx){
   if (tx.split) return "aufgeteilt";
   if (tx.c) return "manuell";
-  const o=ownHit(tx); if (o) return `eigener Begriff „${o.k}“`;
+  const o=ownHit(tx); if (o) return `eigener Begriff „${o.k}“${rangeTxt(o)?" "+rangeTxt(o):""}`;
   return autoCat(tx) ? "Standardregel" : "";
 }
 function merchant(tx){
@@ -536,9 +554,9 @@ function vRules(){
   return `
   <div class="card">
     <b>Eigene Begriffe</b>
-    <p class="sm mut" style="margin:4px 0 10px">Gesucht wird in Verwendungszweck und Empfänger, Groß/klein egal. Eigene Begriffe gehen vor den Standardregeln. Neue Begriffe entstehen automatisch, wenn du einem Umsatz eine Kategorie gibst.</p>
-    ${S.own.length? S.own.map((r,i)=>`<div class="kw"><span class="sp"><b>${esc(r.k)}</b> → ${esc(lab(r.c))} <span class="sm mut">· ${cnt(r)} Treffer</span></span><button data-act="delOwn" data-i="${i}" aria-label="Begriff löschen">✕</button></div>`).join("") : `<div class="sm mut">Noch keine.</div>`}
-    <form id="addOwn" class="addkw"><input name="k" placeholder="Begriff, z.B. Edeka" required aria-label="Begriff"><select name="c" aria-label="Kategorie">${catOpts("Lebensmittel")}</select><button class="pri">Hinzufügen</button></form>
+    <p class="sm mut" style="margin:4px 0 10px">Gesucht wird in Verwendungszweck und Empfänger, Groß/klein egal. Eigene Begriffe gehen vor den Standardregeln. Neue Begriffe entstehen automatisch, wenn du einem Umsatz eine Kategorie gibst. Mit einem Zeitraum gilt ein Begriff nur ab oder bis zu einem Datum, zum Beispiel wenn ein Dauerauftrag ab einem Monat anders zählt. Einzelne Umsätze kannst du jederzeit von Hand anders zuordnen, das geht immer vor.</p>
+    ${S.own.length? S.own.map((r,i)=>`<div class="kw"><span class="sp"><b>${esc(r.k)}</b> → ${esc(lab(r.c))}${rangeTxt(r)?` <span class="badge">${esc(rangeTxt(r))}</span>`:""} <span class="sm mut">· ${cnt(r)} Treffer</span></span><button data-act="editOwn" data-i="${i}" aria-label="Begriff bearbeiten">✎</button><button data-act="delOwn" data-i="${i}" aria-label="Begriff löschen">✕</button></div>`).join("") : `<div class="sm mut">Noch keine.</div>`}
+    <button data-act="editOwn" data-i="-1" style="margin-top:10px">+ Begriff hinzufügen</button>
   </div>
   <details class="card"><summary><b>Standardregeln aus dem Sheet</b> <span class="sm mut">(${DEFAULT_RULES.length})</span></summary>
     ${DEFAULT_RULES.map(r=>`<div class="kw sm"><span><b>${esc(lab(r.c))}</b>${r.f==="p"?" (Empfänger)":""}: <span class="mut">${esc(kws(r.re))}</span></span></div>`).join("")}
@@ -582,6 +600,7 @@ function openTx(t, ym){
       <label for="txCat">Kategorie</label><select id="txCat" name="c">${catOpts(open?"":(t.split?"":c), open||!!t.split)}</select>
       <label class="chk"><input type="checkbox" name="learn" ${open?"checked":""}> Für gleiche Umsätze merken als Begriff</label>
       <input name="kw" value="${esc(kwFor(t))}" aria-label="Begriff">
+      <label class="chk"><input type="checkbox" name="fromHere"> Erst ab diesem Umsatz (${dDE(t.d)}), frühere behalten ihre Kategorie</label>
     </div>
     <label class="chk"><input type="checkbox" name="doSplit" ${t.split?"checked":""}> Auf mehrere Kategorien aufteilen</label>
     <div id="split" ${t.split?"":"hidden"}>
@@ -603,24 +622,24 @@ $("#dlgTx").addEventListener("click",e=>{
 });
 /* Regel nur nach Rückfrage: zeigt, wie viele andere Umsätze dadurch die Kategorie wechseln.
    Rückgabe: true = Regel anlegen, false = nur dieser Umsatz, null = abgebrochen */
-async function confirmLearn(t, c, kw){
+async function confirmLearn(t, c, kw, from){
   kw=(kw||"").trim().toLowerCase(); if (!kw) return false;
-  const hit=allTx().filter(x=>x!==t && !x.c && !x.split && hay(x).includes(kw) && catOf(x)!==c);
+  const hit=allTx().filter(x=>x!==t && !x.c && !x.split && (!from || x.d>=from) && hay(x).includes(kw) && catOf(x)!==c);
   if (!hit.length) return true;
   const ex=[...new Set(hit.map(merchant))].slice(0,3).join(", ");
   const r=await choose(`Mit dem Begriff „${kw}“ wechseln ${hit.length} weitere Umsätze zu ${c} (z.B. ${ex}). Wirklich alle ändern?`, `Alle ${hit.length+1} ändern`, "Nur diesen");
   return r==="ok" ? true : r==="no" ? false : null;
 }
-async function learn(t, ym, c, kw){
+async function learn(t, ym, c, kw, from){
   kw=(kw||"").trim();
   if (!kw){ t.c=c; await saveMonth(ym); return; }
-  const r={k:kw, c};
-  S.own=[r, ...S.own.filter(x=>x.k.toLowerCase()!==kw.toLowerCase())];
+  const r={k:kw, c}; if (from) r.from=from;
+  S.own=[r, ...S.own.filter(x=>!sameRule(x,r))];
   await saveOwn();
   delete t.c; if (autoCat(t)!==c) t.c=c;
   await saveMonth(ym);
   const more=allTx().filter(x=>x!==t && !x.c && !x.split && ownHit(x)===r).length;
-  toast(`Gemerkt: „${kw}“ → ${c}` + (more?`, gilt auch für ${more} weitere Umsätze`:""),5000);
+  toast(`Gemerkt: „${kw}“ → ${c}` + (from?` ab ${dDE(from)}`:"") + (more?`, gilt auch für ${more} weitere Umsätze`:""),5000);
 }
 $("#fTx").addEventListener("submit", async e=>{
   const how=e.submitter?.value; if (!cur) return;
@@ -639,9 +658,10 @@ $("#fTx").addEventListener("submit", async e=>{
     const c=f.c.value, was=catOf(t);
     if (f.reset?.checked){ delete t.c; await saveMonth(ym); }
     else if (c && f.learn.checked){
-      const ok=await confirmLearn(t, c, f.kw.value);
+      const from=f.fromHere?.checked ? t.d : "";
+      const ok=await confirmLearn(t, c, f.kw.value, from);
       if (ok===null){ cur=null; render(); return; }
-      if (ok) await learn(t, ym, c, f.kw.value); else { t.c=c; await saveMonth(ym); }
+      if (ok) await learn(t, ym, c, f.kw.value, from); else { t.c=c; await saveMonth(ym); }
     }
     else if (c && c!==was){ t.c=c; await saveMonth(ym); }
     else await saveMonth(ym);
@@ -662,6 +682,7 @@ $("#main").addEventListener("click", async e=>{
   else if (a==="showNone"){ e.preventDefault(); S.f={per:"m:"+S.ym,c:NONE,q:"",m:"",note:""}; go("tx"); }
   else if (a==="clearF"){ e.preventDefault(); S.f={per:"",c:"",q:"",m:"",note:""}; render(); }
   else if (a==="showNoneAll"){ e.preventDefault(); S.f={per:"",c:NONE,q:"",m:"",note:""}; go("tx"); }
+  else if (a==="editOwn"){ openOwn(+el.dataset.i); }
   else if (a==="delOwn"){ const r=S.own[+el.dataset.i]; if(!(await ask(`Begriff „${r.k}“ löschen?`))) return; S.own=S.own.filter((_,i)=>i!==+el.dataset.i); S._keepScroll=true; await saveOwn(); render(); }
   else if (a==="forgot"){
     const em=(document.querySelector('#login [name=e]')?.value||"").trim();
@@ -720,6 +741,32 @@ $("#dlgBar").addEventListener("close", async ()=>{
   if (isNaN(a)||!f.d.value){ toast("Betrag oder Datum fehlt"); return; }
   const tx={id:"bar-"+Date.now().toString(36), d:f.d.value, a:Math.round(a*100)/100, p:"", t:f.t.value.trim()||"Bar", k:"Bar", c:f.c.value, bar:true};
   const ym=tx.d.slice(0,7); (S.months[ym] ||= []).push(tx); await saveMonth(ym); toast("Bareintrag gespeichert"); render();
+});
+
+/* ---------- Begriff bearbeiten (mit Zeitraum) ---------- */
+let ownIdx=-1;
+function ownPreview(){
+  const f=$("#fOwn"), k=f.k.value.trim().toLowerCase(); if(!k){ $("#ownInfo").textContent=""; return; }
+  const r={k, from:f.from.value, to:f.to.value};
+  const n=allTx().filter(t=>!t.c && !t.split && inRange(r,t.d) && hay(t).includes(k)).length;
+  $("#ownInfo").textContent = `Passt auf ${n} Umsätze` + (rangeTxt(r)?` (${rangeTxt(r)})`:"") + ". Von Hand zugeordnete Umsätze bleiben, wie sie sind.";
+}
+function openOwn(i){
+  ownIdx=i; const r=i>=0 ? S.own[i] : {k:"",c:"Lebensmittel"}; const f=$("#fOwn");
+  $("#ownTitle").textContent = i>=0 ? "Begriff bearbeiten" : "Begriff hinzufügen";
+  f.k.value=r.k||""; f.c.innerHTML=catOpts(r.c); f.from.value=r.from||""; f.to.value=r.to||"";
+  ownPreview(); $("#dlgOwn").returnValue=""; $("#dlgOwn").showModal();
+}
+$("#fOwn").addEventListener("input", ownPreview);
+$("#fOwn").addEventListener("submit", async e=>{
+  if (e.submitter?.value!=="ok") return;
+  const f=e.target, r={k:f.k.value.trim(), c:f.c.value};
+  if (!r.k) return;
+  if (f.from.value) r.from=f.from.value; if (f.to.value) r.to=f.to.value;
+  if (r.from && r.to && r.to<r.from){ e.preventDefault(); toast("„bis“ liegt vor „ab“"); return; }
+  const rest=S.own.filter((x,i)=>i!==ownIdx && !sameRule(x,r));
+  if (ownIdx>=0){ const pos=Math.min(ownIdx, rest.length); rest.splice(pos,0,r); S.own=rest; } else S.own=[r,...rest];
+  S._keepScroll=true; await saveOwn(); render(); toast(`Gespeichert: „${r.k}“ → ${r.c}${rangeTxt(r)?" "+rangeTxt(r):""}`);
 });
 
 /* ---------- Export ---------- */
