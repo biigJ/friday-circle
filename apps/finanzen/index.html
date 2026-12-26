@@ -622,9 +622,14 @@ $("#dlgTx").addEventListener("change",e=>{
 });
 $("#dlgTx").addEventListener("input",e=>{
   if (e.target.name!=="sa") return;
-  // erste Zeile nimmt automatisch den Rest auf, solange man in einer anderen Zeile tippt
+  // Ausgleich: tippt man in der ersten Zeile, passt sich die letzte an, sonst die erste
   const ins=[...document.querySelectorAll("#srows .srow input")];
-  if (ins.length>=2 && e.target!==ins[0]){ const others=ins.slice(1).reduce((a,i)=>a+(num(i.value)||0),0); const r=Math.round((Math.abs(cur.t.a)-others)*100)/100; if (r>=0) ins[0].value=fnum(r); }
+  if (ins.length>=2){
+    const tgt = e.target===ins[0] ? ins[ins.length-1] : ins[0];
+    const others=ins.filter(i=>i!==tgt).reduce((a,i)=>a+(num(i.value)||0),0);
+    const r=Math.round((Math.abs(cur.t.a)-others)*100)/100;
+    tgt.value = r>=0 ? fnum(r) : fnum(0);
+  }
   splitRest();
 });
 $("#dlgTx").addEventListener("click",e=>{
