@@ -108,7 +108,7 @@ dl.facts{display:grid;grid-template-columns:auto 1fr;gap:4px 12px;font-size:13px
 dl.facts dt{color:var(--mut)}dl.facts dd{margin:0;overflow-wrap:anywhere}
 .chk{display:flex!important;align-items:center;gap:8px;font-size:14px!important;color:var(--ink)!important;margin-top:12px!important}
 .chk input{width:auto}
-.srow{display:grid;grid-template-columns:1fr 70px auto;gap:6px;align-items:center;margin-top:6px}
+.srow{display:grid;grid-template-columns:1fr 96px auto;gap:6px;align-items:center;margin-top:6px}
 #split button{margin-top:8px;font-size:13px;padding:4px 10px}
 dialog{max-height:90vh;overflow:auto}
 dialog input,dialog select{font-size:16px}
@@ -248,7 +248,9 @@ function autoCat(tx){
   return "";
 }
 const catOf = tx => tx.split ? "Aufgeteilt" : (tx.c || autoCat(tx) || NONE);
-const parts = tx => tx.split ? tx.split.map(s=>({c:s.c, a:Math.round(tx.a*s.p)/100})) : [{c:catOf(tx), a:tx.a}];
+// Aufteilung: neu als Betrag (s.a, positiv), ältere Einträge noch als Prozent (s.p)
+const splitAmt = (tx,s) => s.a!=null ? Math.sign(tx.a||1)*Math.abs(s.a) : Math.round(tx.a*s.p)/100;
+const parts = tx => tx.split ? tx.split.map(s=>({c:s.c, a:splitAmt(tx,s)})) : [{c:catOf(tx), a:tx.a}];
 const hasCat = (tx,c) => parts(tx).some(p=>p.c===c);
 function source(tx){
   if (tx.split) return "aufgeteilt";
@@ -511,7 +513,7 @@ function txRow(t){
   const ym=t.d.slice(0,7), c=catOf(t), open=c===NONE;
   const badges=(t.c?`<span class="badge">manuell</span>`:"")+(t.bar?`<span class="badge">bar</span>`:"");
   const ctl = t.split
-    ? `<span class="split">${t.split.map(s=>`${esc(lab(s.c))} ${s.p} %`).join(" · ")}</span>`
+    ? `<span class="split">${t.split.map(s=>`${esc(lab(s.c))} ${eur(Math.abs(splitAmt(t,s)))}`).join(" · ")}</span>`
     : `<select data-act="setCat" data-id="${esc(t.id)}" data-ym="${ym}" aria-label="Kategorie">${catOpts(open?"":c, open)}</select>`;
   return `<div class="tx${open?" open":""}" data-act="openTx" data-id="${esc(t.id)}" data-ym="${ym}">
     <div class="m"><a class="ml" href="${esc(webSearch(t))}" target="_blank" rel="noopener noreferrer">${esc(merchant(t))}</a></div><div class="num amt ${t.a>0?"pos":""}">${eur(t.a)}</div>
@@ -582,7 +584,8 @@ function render(){
 /* ---------- Umsatz-Dialog ---------- */
 function findTx(ym,id){ return (S.months[ym]||[]).find(t=>t.id===id); }
 let cur=null;
-function splitRow(c,p){ return `<div class="srow"><select name="sc" aria-label="Kategorie">${catOpts(c)}</select><input name="sp" type="number" inputmode="decimal" min="1" max="99" step="1" value="${p}" aria-label="Anteil in Prozent"><span>%</span></div>`; }
+function splitRow(c,a){ return `<div class="srow"><select name="sc" aria-label="Kategorie">${catOpts(c)}</select><input name="sa" type="text" inputmode="decimal" value="${a?fnum(a):""}" placeholder="0,00" aria-label="Betrag in Euro"><span>€</span></div>`; }
+function splitRest(){ if(!cur) return; const tot=Math.abs(cur.t.a); const rows=[...document.querySelectorAll("#srows .srow input")]; const sum=rows.reduce((a,i)=>a+(num(i.value)||0),0); const rest=Math.round((tot-sum)*100)/100; const el=$("#sRest"); if(el){ el.textContent = Math.abs(rest)<0.005 ? `Passt: ${eur(tot)} verteilt` : rest>0 ? `Noch ${eur(rest)} offen von ${eur(tot)}` : `${eur(-rest)} zu viel (Summe ${eur(tot)})`; el.className="sm "+(Math.abs(rest)<0.005?"pos":"neg"); } }
 function openTx(t, ym){
   cur={t,ym}; const c=catOf(t), open=c===NONE;
   const body=$("#txBody");
@@ -604,21 +607,29 @@ function openTx(t, ym){
     </div>
     <label class="chk"><input type="checkbox" name="doSplit" ${t.split?"checked":""}> Auf mehrere Kategorien aufteilen</label>
     <div id="split" ${t.split?"":"hidden"}>
-      <div id="srows">${(t.split||[{c:open?"":c,p:50},{c:"",p:50}]).map(s=>splitRow(s.c,s.p)).join("")}</div>
+      <div id="srows">${(t.split ? t.split.map(x=>({c:x.c,a:Math.abs(splitAmt(t,x))})) : [{c:open?"":c,a:Math.abs(t.a)},{c:"",a:0}]).map(x=>splitRow(x.c,x.a)).join("")}</div>
+      <div id="sRest" class="sm" style="margin-top:6px"></div>
       <button type="button" data-x="addS">+ weitere Kategorie</button>
     </div>
     <label for="txNote">Notiz</label><input id="txNote" name="n" value="${esc(t.n||"")}" placeholder="z.B. Johan, halbieren">
     ${t.c?`<label class="chk"><input type="checkbox" name="reset"> Manuelle Zuordnung aufheben (wieder automatisch)</label>`:""}`;
   $("#txDel").hidden=!t.bar;
-  $("#one").hidden=!!t.split;
+  $("#one").hidden=!!t.split; splitRest();
   $("#dlgTx").returnValue=""; $("#dlgTx").showModal();
 }
 $("#dlgTx").addEventListener("change",e=>{
   if (e.target.name==="doSplit"){ $("#split").hidden=!e.target.checked; $("#one").hidden=e.target.checked; }
 });
+$("#dlgTx").addEventListener("input",e=>{
+  if (e.target.name!=="sa") return;
+  // erste Zeile nimmt automatisch den Rest auf, solange man in einer anderen Zeile tippt
+  const ins=[...document.querySelectorAll("#srows .srow input")];
+  if (ins.length>=2 && e.target!==ins[0]){ const others=ins.slice(1).reduce((a,i)=>a+(num(i.value)||0),0); const r=Math.round((Math.abs(cur.t.a)-others)*100)/100; if (r>=0) ins[0].value=fnum(r); }
+  splitRest();
+});
 $("#dlgTx").addEventListener("click",e=>{
   if (e.target.dataset.x==="byM"){ S.f={per:"",c:"",q:"",m:merchant(cur.t),note:""}; $("#dlgTx").close(); cur=null; S.view="tx"; window.scrollTo(0,0); render(); return; }
-  if (e.target.dataset.x==="addS") $("#srows").insertAdjacentHTML("beforeend", splitRow("",0));
+  if (e.target.dataset.x==="addS"){ $("#srows").insertAdjacentHTML("beforeend", splitRow("",0)); splitRest(); }
 });
 /* Regel nur nach Rückfrage: zeigt, wie viele andere Umsätze dadurch die Kategorie wechseln.
    Rückgabe: true = Regel anlegen, false = nur dieser Umsatz, null = abgebrochen */
@@ -647,9 +658,9 @@ $("#fTx").addEventListener("submit", async e=>{
   if (how==="del"){ e.preventDefault(); $("#dlgTx").close(); if(!(await ask("Bareintrag löschen?"))) return; S.months[ym]=txOf(ym).filter(x=>x.id!==t.id); S._keepScroll=true; await saveMonth(ym); render(); return; }
   if (how!=="ok") return;
   if (f.doSplit.checked){
-    const rows=[...document.querySelectorAll("#srows .srow")].map(r=>({c:r.querySelector("select").value, p:Math.round(+r.querySelector("input").value)})).filter(r=>r.c&&r.p>0);
-    const tot=rows.reduce((a,r)=>a+r.p,0);
-    if (rows.length<2 || tot!==100){ e.preventDefault(); toast(`Anteile ergeben ${tot} %, bitte auf 100 % bringen (mindestens zwei Kategorien)`,5000); return; }
+    const rows=[...document.querySelectorAll("#srows .srow")].map(r=>({c:r.querySelector("select").value, a:Math.round(Math.abs(num(r.querySelector("input").value)||0)*100)/100})).filter(r=>r.c&&r.a>0);
+    const tot=Math.round(rows.reduce((a,r)=>a+r.a,0)*100)/100, need=Math.abs(t.a);
+    if (rows.length<2 || Math.abs(tot-need)>0.005){ e.preventDefault(); toast(rows.length<2 ? "Mindestens zwei Kategorien mit Betrag wählen" : `Beträge ergeben ${eur(tot)}, der Umsatz hat ${eur(need)}`,5000); return; }
     t.split=rows; delete t.c;
   } else delete t.split;
   const n=f.n.value.trim(); if (n) t.n=n; else delete t.n;
@@ -790,7 +801,7 @@ function exportCSV(p){
   const q = v => { v=String(v??""); return /[;"\n\r]/.test(v) ? '"'+v.replace(/"/g,'""')+'"' : v; };
   const rows=[["Datum","Empfänger / Sender","Verwendungszweck","Umsatzart","Kategorie","Anteil %","Betrag","Notiz"]];
   for (const t of perTx(p)) for (const x of parts(t))
-    rows.push([dDE(t.d), merchant(t), t.t, t.k, plain(x.c), t.split ? t.split.find(s=>s.c===x.c)?.p : 100, fnum(x.a), t.n||""]);
+    rows.push([dDE(t.d), merchant(t), t.t, t.k, plain(x.c), t.a ? Math.round(x.a/t.a*1000)/10 : 100, fnum(x.a), t.n||""]);
   return new Blob(["﻿"+rows.map(r=>r.map(q).join(";")).join("\r\n")], {type:"text/csv;charset=utf-8"});
 }
 function loadScript(src){ return new Promise((res,rej)=>{ const s=document.createElement("script"); s.src=src; s.onload=res; s.onerror=()=>rej(new Error("Bibliothek nicht geladen")); document.head.appendChild(s); }); }
@@ -824,7 +835,7 @@ async function exportPDF(p){
   }
   let ty=doc.lastAutoTable.finalY+8; if (ty>250){ doc.addPage(); ty=16; }
   doc.autoTable({...base, startY:ty, head:[["Datum","Empfänger / Sender","Verwendungszweck","Kategorie","Notiz",H("Betrag")]],
-    body:tx.flatMap(t=>parts(t).map(x=>[dDE(t.d), merchant(t), purpose(t), plain(x.c)+(t.split?` (${t.split.find(s=>s.c===x.c)?.p} %)`:""), t.n||"", eur(x.a)])),
+    body:tx.flatMap(t=>parts(t).map(x=>[dDE(t.d), merchant(t), purpose(t), plain(x.c)+(t.split?" (Teil)":""), t.n||"", eur(x.a)])),
     columnStyles:{0:{cellWidth:17},1:{cellWidth:38},2:{cellWidth:48},3:{cellWidth:28},4:{cellWidth:26},5:{...R,cellWidth:25}}, styles:{...base.styles,fontSize:7,overflow:"ellipsize"}});
   const n=doc.getNumberOfPages(); for (let i=1;i<=n;i++){ doc.setPage(i); doc.setFontSize(7); doc.setTextColor(140); doc.text(`${i} / ${n}`, 196, 290, {align:"right"}); }
   return doc.output("blob");
