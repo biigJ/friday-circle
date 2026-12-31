@@ -1,0 +1,531 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Moves · Meine Challenge</title>
+<meta name="robots" content="noindex, nofollow">
+<link rel="apple-touch-icon" href="/apple-touch-icon-fc.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Moves">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="theme-color" content="#1A237E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Lilita+One&family=Inter:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#f4f5fa,#0f1320);--card:light-dark(#fff,#181d2c);--ink:light-dark(#141824,#eef0f6);--mut:light-dark(#4f566a,#a9b0c3);--line:light-dark(#e1e4ec,#2a3043);--nav:#1A237E;--acc:#FF5A36;--gold:#F2B705;--q:#1565C0;--b:#F2B705;--t:#00796B;--k:#C62828;--pl:#2E7D32}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:'Lilita One',Inter,sans-serif;font-weight:400;line-height:1.05;margin:0}
+button,input,select,textarea{font:inherit;color:inherit}
+input,select,textarea{font-size:16px;width:100%;padding:11px 12px;border-radius:12px;border:1.5px solid var(--line);background:var(--card)}
+input:focus-visible,select:focus-visible,textarea:focus-visible,button:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+label{display:block;font-size:13px;font-weight:700;color:var(--mut);margin:10px 0 4px}
+.btn{min-height:46px;padding:10px 18px;border-radius:24px;border:0;background:var(--nav);color:#fff;font-weight:800;cursor:pointer}
+.btn.ghost{background:transparent;color:var(--ink);border:1.5px solid var(--line)}
+.btn.acc{background:var(--acc)}
+.btn.sm{min-height:38px;padding:6px 14px;font-size:14px}
+.wrap{max-width:640px;margin:0 auto;padding:0 16px}
+.top{background:var(--nav);color:#fff;padding:calc(env(safe-area-inset-top) + 18px) 0 18px}
+.top .wrap{display:flex;justify-content:space-between;align-items:center;gap:10px}
+.top h1{font-size:30px}
+.top a{color:#c9cdf7;font-size:14px}
+main{padding:18px 0 calc(env(safe-area-inset-bottom) + 96px)}
+.box{background:var(--card);border-radius:18px;padding:16px;margin-bottom:14px;border:1px solid var(--line)}
+.mut{color:var(--mut);font-size:14px}
+.err{color:#d32f2f;font-size:14px;min-height:20px;margin-top:8px}
+.tabs{position:fixed;left:0;right:0;bottom:0;z-index:20;background:var(--card);border-top:1px solid var(--line);display:flex;justify-content:space-around;padding:6px 6px calc(env(safe-area-inset-bottom) + 6px)}
+.tabs button{flex:1;border:0;background:none;padding:8px 4px;min-height:52px;border-radius:12px;font-size:13px;font-weight:700;color:var(--mut);cursor:pointer}
+.tabs button[aria-current=true]{color:var(--nav);background:light-dark(#e8eaff,#232a4a)}
+:root:has(.tabs) .tabs button[aria-current=true]{color:light-dark(#1A237E,#c9cdf7)}
+.hide{display:none!important}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<header class="top"><div class="wrap"><h1>Moves</h1><a href="/moves/">Anleitung</a></div></header>
+
+<style>
+.login{max-width:420px;margin:30px auto}
+.login h2{font-size:30px;margin-bottom:6px}
+</style>
+<main>
+<div class="wrap">
+
+<section id="vLogin" class="login hide">
+<div class="box">
+<h2>Anmelden</h2>
+<p class="mut">Nur für Milo und seine Familie.</p>
+<form id="fLogin">
+<label for="lu">Benutzername</label><input id="lu" autocomplete="username" autocapitalize="none" spellcheck="false" required>
+<label for="lp">Passwort</label><input id="lp" type="password" autocomplete="current-password" required>
+<div class="err" id="lerr"></div>
+<button class="btn" style="width:100%;margin-top:6px">Los gehts</button>
+</form>
+</div>
+</section>
+
+<style>
+.hero{--c:var(--q);--p:#EEF4FC;--d:#0D47A1;--tx:#fff;background:var(--c);border-radius:20px;padding:10px;margin-bottom:14px}
+.hero.boss{--c:var(--b);--p:#FFF8E1;--d:#7A4F00;--tx:#1a1a1a}
+.hero.team{--c:var(--t);--p:#E6F4F2;--d:#00564C}
+.hero.coach{--c:var(--k);--p:#FDECEA;--d:#8E1B1B}
+.hin{background:var(--p);border-radius:13px;padding:12px;color:#1a1a1a}
+.hhd{display:flex;justify-content:space-between;align-items:center;background:var(--c);color:var(--tx);border-radius:8px;padding:5px 10px;font:15px 'Lilita One',sans-serif}
+.hnm{font:30px/1.1 'Lilita One',sans-serif;color:var(--d);margin:12px 0 8px}
+.hrow{display:grid;grid-template-columns:86px minmax(0,1fr);gap:8px;padding:8px 0;border-top:1.5px solid rgba(0,0,0,.12);font-size:15px}
+.hrow b{font-size:11px;text-transform:uppercase;letter-spacing:.4px;padding-top:3px}
+.stats{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-bottom:14px}
+.stat{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:12px 14px}
+.stat b{display:block;font:30px/1.05 'Lilita One',sans-serif}
+.stat span{font-size:13px;color:var(--mut)}
+.stat.hot b{color:var(--acc)}
+.prog{height:12px;border-radius:6px;background:var(--line);overflow:hidden;margin:10px 0 4px}
+.prog i{display:block;height:100%;background:linear-gradient(90deg,var(--gold),var(--acc))}
+.days{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:6px;margin:12px 0 4px}
+.day{display:flex;flex-direction:column;align-items:center;gap:4px;font-size:12px;font-weight:700;color:var(--mut)}
+.dot{width:42px;height:42px;max-width:100%;aspect-ratio:1;border-radius:50%;border:2.5px solid var(--mut);background:transparent;cursor:pointer;display:grid;place-items:center;font-weight:800;color:#fff}
+.dot.on{background:var(--acc);border-color:var(--acc)}
+.dot.today{box-shadow:0 0 0 3px light-dark(#ffd8cf,#5a2a20)}
+.dot:disabled{cursor:default;opacity:.45}
+.wks{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
+.wk{width:40px;height:46px;border-radius:10px;border:1.5px solid var(--line);display:flex;flex-direction:column;align-items:center;justify-content:center;font-size:11px;font-weight:700;color:var(--mut)}
+.wk .s{font-size:16px;line-height:1;color:var(--line)}
+.wk.full .s{color:var(--gold)}
+.wk.now{border-color:var(--acc);color:var(--ink)}
+.wk.skip{opacity:.6}
+.lvl{display:flex;justify-content:space-between;align-items:baseline}
+.lvl b{font:34px 'Lilita One',sans-serif}
+.mini{display:flex;justify-content:space-between;gap:10px;padding:10px 0;border-top:1px solid var(--line);font-size:15px}
+.tag{font-size:12px;font-weight:800;padding:2px 9px;border-radius:12px;color:#fff;background:var(--q);white-space:nowrap}
+.tag.boss{background:var(--b);color:#1a1a1a}.tag.team{background:var(--t)}.tag.coach{background:var(--k)}
+</style>
+<section id="vHome" class="hide"></section>
+
+<style>
+.feed{display:flex;flex-direction:column;gap:14px}
+.post{background:#000;border-radius:18px;overflow:hidden;position:relative}
+.post img{display:block;width:100%;max-height:78vh;object-fit:contain;background:#000}
+.post .cap{position:absolute;left:0;right:0;bottom:0;padding:40px 14px 12px;background:linear-gradient(transparent,rgba(0,0,0,.75));color:#fff;font-size:15px}
+.post .cap b{display:block;font-size:13px;opacity:.85}
+.post .del{position:absolute;top:10px;right:10px;background:rgba(0,0,0,.55);color:#fff;border:0;border-radius:18px;min-height:36px;padding:4px 12px;font-size:13px;cursor:pointer}
+.fab{position:fixed;right:18px;bottom:calc(env(safe-area-inset-bottom) + 82px);z-index:21;width:60px;height:60px;border-radius:50%;border:0;background:var(--acc);color:#fff;font-size:32px;line-height:1;box-shadow:0 8px 20px rgba(0,0,0,.3);cursor:pointer}
+.sheet{position:fixed;inset:0;z-index:30;background:rgba(0,0,0,.5);display:flex;align-items:flex-end}
+.sheet .box{width:100%;max-width:640px;margin:0 auto;border-radius:22px 22px 0 0;padding-bottom:calc(env(safe-area-inset-bottom) + 18px)}
+.prev{width:100%;max-height:40vh;object-fit:contain;border-radius:12px;background:#000;margin-top:10px}
+</style>
+<section id="vFeed" class="hide">
+<div class="feed" id="feed"></div>
+</section>
+
+<style>
+.grid2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 10px}
+.chk{display:flex;align-items:center;gap:8px;font-size:15px;margin:10px 0}
+.chk input{width:22px;height:22px}
+.wtab{width:100%;border-collapse:collapse;font-size:14px;margin-top:6px}
+.wtab td,.wtab th{padding:4px;border-bottom:1px solid var(--line);text-align:start}
+.wtab input[type=number]{width:64px;padding:6px}
+.wtab input[type=checkbox]{width:22px;height:22px}
+.presets{display:flex;flex-wrap:wrap;gap:6px;margin:6px 0}
+.row{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+</style>
+<section id="vCoach" class="hide"></section>
+
+<section id="vMe" class="hide"></section>
+
+</div>
+</main>
+
+<nav class="tabs hide" id="tabs">
+<button type="button" data-v="Home" aria-current="true">Challenge</button>
+<button type="button" data-v="Feed">Fotos</button>
+<button type="button" data-v="Coach" id="tCoach" class="hide">Coach</button>
+<button type="button" data-v="Me">Ich</button>
+</nav>
+<button class="fab hide" id="fab" type="button" aria-label="Foto posten">+</button>
+<div class="sheet hide" id="sheet"><div class="box">
+<h2 style="font-size:24px">Foto posten</h2>
+<label for="pf">Foto</label><input id="pf" type="file" accept="image/*">
+<img id="pprev" class="prev hide" alt="Vorschau">
+<label for="pc">Text dazu</label><textarea id="pc" rows="2" maxlength="500"></textarea>
+<div class="err" id="perr"></div>
+<div class="row"><button class="btn acc" id="psend" type="button">Posten</button><button class="btn ghost" id="pcancel" type="button">Abbrechen</button></div>
+</div></div>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js"></script>
+<script>
+{
+const SB_URL = "https://eoyktusefikssktttjyb.supabase.co";
+const SB_KEY = "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImVveWt0dXNlZmlrc3NrdHR0anliIiwicm9sZSI6ImFub24iLCJpYXQiOjE3NDY3ODkxODcsImV4cCI6MjA2MjM2NTE4N30.-YSGCxehc8OlCBn0W2aGfJB06B-JIfJTkRYPAbStSmc";
+const DOMAIN = "@moves.fridaycircle.club";
+const sb = window.supabase.createClient(SB_URL, SB_KEY, { auth: { persistSession: true, autoRefreshToken: true, storageKey: "moves-auth" } });
+
+const $ = id => document.getElementById(id);
+const esc = s => String(s == null ? "" : s).replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+const DAY = 86400000;
+const pad = n => String(n).padStart(2, "0");
+const iso = d => d.getFullYear() + "-" + pad(d.getMonth() + 1) + "-" + pad(d.getDate());
+const parse = s => { const [y, m, d] = s.split("-").map(Number); return new Date(y, m - 1, d); };
+const today = () => { const d = new Date(); d.setHours(0, 0, 0, 0); return d; };
+const addDays = (d, n) => { const x = new Date(d); x.setDate(x.getDate() + n); return x; };
+const diff = (a, b) => Math.round((b - a) / DAY);
+const fmt = d => d.toLocaleDateString("de-DE", { weekday: "short", day: "numeric", month: "short" });
+const WD = ["So", "Mo", "Di", "Mi", "Do", "Fr", "Sa"];
+const KIND = { quest: "Quest ★", boss: "Boss ★★★", team: "Team Boss ★★★", coach: "Coach Karte" };
+const KCLS = { quest: "", boss: "boss", team: "team", coach: "coach" };
+const LEVELS = [0, 100, 250, 450, 700];
+
+const S = { me: null, members: [], cards: [], weeks: [], trainings: [], xp: [], posts: [], view: "Home", edit: null };
+
+/* ---------- auth ---------- */
+async function boot() {
+  const { data } = await sb.auth.getSession();
+  if (data.session) await enter(); else showLogin();
+}
+function showLogin() {
+  ["vHome", "vFeed", "vCoach", "vMe"].forEach(v => $(v).classList.add("hide"));
+  $("tabs").classList.add("hide"); $("fab").classList.add("hide");
+  $("vLogin").classList.remove("hide");
+}
+$("fLogin").addEventListener("submit", async e => {
+  e.preventDefault();
+  $("lerr").textContent = "";
+  const u = $("lu").value.trim().toLowerCase();
+  const { error } = await sb.auth.signInWithPassword({ email: u + DOMAIN, password: $("lp").value });
+  if (error) { $("lerr").textContent = "Benutzername oder Passwort stimmt nicht."; return; }
+  $("lp").value = "";
+  await enter();
+});
+async function enter() {
+  const uid = (await sb.auth.getUser()).data.user?.id;
+  const { data: me } = await sb.from("mv_members").select("*").eq("user_id", uid).maybeSingle();
+  if (!me) { await sb.auth.signOut(); showLogin(); $("lerr").textContent = "Dieses Konto gehört nicht zu Moves."; return; }
+  S.me = me;
+  $("vLogin").classList.add("hide");
+  $("tabs").classList.remove("hide");
+  $("tCoach").classList.toggle("hide", me.role !== "coach");
+  await load();
+  show(S.view);
+}
+
+/* ---------- data ---------- */
+async function load() {
+  const [m, c, w, t, x, p] = await Promise.all([
+    sb.from("mv_members").select("user_id,username,display_name,role"),
+    sb.from("mv_cards").select("*").order("created_at", { ascending: false }),
+    sb.from("mv_weeks").select("*"),
+    sb.from("mv_trainings").select("*"),
+    sb.from("mv_xp").select("*").order("created_at", { ascending: false }),
+    sb.from("mv_posts").select("*").order("created_at", { ascending: false }).limit(60)
+  ]);
+  S.members = m.data || []; S.cards = c.data || []; S.weeks = w.data || []; S.trainings = t.data || []; S.xp = x.data || []; S.posts = p.data || [];
+}
+const nameOf = uid => (S.members.find(m => m.user_id === uid) || {}).display_name || "";
+
+/* ---------- game logic ---------- */
+function reward(c) {
+  const big = c.kind === "boss" || c.kind === "team" || (c.kind === "coach" && c.weeks === 12);
+  return { goal: c.kind === "team" ? 150 : big ? 120 : 40, bonus: big ? 30 : 10 };
+}
+function plan(c) {
+  // weeks of the card, joker or sick weeks are appended
+  const ws = S.weeks.filter(w => w.card_id === c.id);
+  const skips = ws.filter(w => w.joker || w.sick).length;
+  const total = c.weeks + skips;
+  const start = c.start_date ? parse(c.start_date) : null;
+  const tr = S.trainings.filter(t => t.card_id === c.id);
+  const t0 = today();
+  const list = [];
+  for (let i = 1; i <= total; i++) {
+    const w = ws.find(x => x.week === i) || { week: i, target: 0, joker: false, sick: false };
+    const from = start ? addDays(start, (i - 1) * 7) : null;
+    const to = from ? addDays(from, 6) : null;
+    const done = from ? tr.filter(t => { const d = parse(t.day); return d >= from && d <= to; }).length : 0;
+    const skip = w.joker || w.sick;
+    list.push({ i, from, to, target: w.target, done, skip, joker: w.joker, sick: w.sick, full: !skip && w.target > 0 && done >= w.target, past: to ? to < t0 : false, now: from ? (from <= t0 && t0 <= to) : false });
+  }
+  const end = start ? addDays(start, total * 7 - 1) : null;
+  const dayNo = start ? diff(start, t0) + 1 : 0;
+  const cur = list.find(w => w.now) || null;
+  let streak = 0;
+  for (const w of list.filter(w => w.past || w.now).reverse()) {
+    if (w.skip) continue;
+    if (w.full) streak++; else if (w.past) break;
+  }
+  let next = null;
+  if (start) { for (let k = 1; k <= 20; k++) { const d = addDays(start, 14 * k); if (d >= t0) { next = d; break; } } if (next && end && next > addDays(end, 1)) next = end; }
+  const stars = list.filter(w => w.full).length;
+  const r = reward(c);
+  const xp = stars * 5 + (c.goal_done ? r.goal : 0) + (c.bonus_done ? r.bonus : 0);
+  return { list, total, start, end, dayNo, cur, streak, next, stars, xp, r, tr };
+}
+function totals(player) {
+  let xp = 0;
+  S.cards.filter(c => c.player === player || c.player === "team").forEach(c => { xp += plan(c).xp; });
+  S.xp.filter(x => x.player === player).forEach(x => { xp += x.amount; });
+  let lvl = 1; LEVELS.forEach((v, i) => { if (xp >= v) lvl = i + 1; });
+  const nextAt = LEVELS[lvl] ?? null;
+  const prevAt = LEVELS[lvl - 1];
+  return { xp, lvl, nextAt, pct: nextAt ? Math.min(100, Math.round((xp - prevAt) / (nextAt - prevAt) * 100)) : 100 };
+}
+
+/* ---------- views ---------- */
+function show(v) {
+  S.view = v;
+  ["Home", "Feed", "Coach", "Me"].forEach(x => $("v" + x).classList.toggle("hide", x !== v));
+  document.querySelectorAll("#tabs button").forEach(b => b.setAttribute("aria-current", String(b.dataset.v === v)));
+  $("fab").classList.toggle("hide", !(v === "Feed" && ["coach", "player"].includes(S.me.role)));
+  ({ Home: renderHome, Feed: renderFeed, Coach: renderCoach, Me: renderMe })[v]();
+  scrollTo(0, 0);
+}
+document.querySelectorAll("#tabs button").forEach(b => b.addEventListener("click", () => show(b.dataset.v)));
+
+function cardHero(c, P) {
+  const canTick = ["coach", "player"].includes(S.me.role) && c.player !== "joscha" || S.me.role === "coach";
+  const t0 = today();
+  let week = "";
+  if (P.cur && !P.cur.skip) {
+    const days = [];
+    for (let k = 0; k < 7; k++) {
+      const d = addDays(P.cur.from, k), ds = iso(d);
+      const on = P.tr.some(t => t.day === ds && (c.player !== "team" || t.created_by === S.me.user_id));
+      days.push(`<div class="day"><span>${WD[d.getDay()]}</span><button type="button" class="dot${on ? " on" : ""}${+d === +t0 ? " today" : ""}" data-card="${c.id}" data-day="${ds}" ${d > t0 || !canTick ? "disabled" : ""} aria-pressed="${on}" aria-label="${fmt(d)} ${on ? "trainiert" : "nicht trainiert"}">${on ? "✓" : ""}</button></div>`);
+    }
+    week = `<div class="box"><div class="lvl"><h3 style="font-size:22px">Woche ${P.cur.i} von ${P.total}</h3><span class="mut">${P.cur.done} von ${P.cur.target || "?"} Trainings</span></div>
+      <div class="prog"><i style="width:${P.cur.target ? Math.min(100, P.cur.done / P.cur.target * 100) : 0}%"></i></div>
+      <div class="days">${days.join("")}</div>
+      <p class="mut" style="margin:6px 0 0">${P.cur.full ? "Woche voll, der Stern ist dir sicher. +5 XP" : canTick ? (c.player === "team" ? "Tipp auf einen Tag, an dem du trainiert hast. Die Trainings von euch beiden zählen zusammen." : "Tipp auf einen Tag, an dem du trainiert hast.") : "Milo hakt hier seine Trainings ab."}</p></div>`;
+  } else if (P.cur && P.cur.skip) {
+    week = `<div class="box"><h3 style="font-size:22px">Woche ${P.cur.i}: ${P.cur.sick ? "Krankheitswoche" : "Joker Woche"}</h3><p class="mut" style="margin:6px 0 0">Diese Woche zählt nicht und wird hinten angehängt. Dein Streak bleibt.</p></div>`;
+  }
+  const left = P.end ? Math.max(0, diff(t0, P.end)) : null;
+  const started = P.start && P.start <= t0;
+  const stats = P.start ? `<div class="stats">
+    <div class="stat hot"><b>${started ? (left > 0 ? left : "Ziel") : diff(t0, P.start)}</b><span>${started ? (left > 0 ? (left === 1 ? "Tag noch" : "Tage noch") : "Letzter Tag, Zeit für den Test") : "Tage bis zum Start"}</span></div>
+    <div class="stat"><b>${started ? Math.min(P.dayNo, P.total * 7) : 0}<small style="font-size:16px"> / ${P.total * 7}</small></b><span>Tag</span></div>
+    <div class="stat"><b>${P.next ? (diff(t0, P.next) === 0 ? "Heute" : diff(t0, P.next)) : "–"}</b><span>${P.next ? (diff(t0, P.next) === 0 ? "Check-in" : "Tage bis Check-in, " + fmt(P.next)) : "Check-in"}</span></div>
+    <div class="stat"><b>${P.streak}</b><span>${P.streak === 1 ? "volle Woche in Folge" : "volle Wochen in Folge"}</span></div>
+  </div>` : `<p class="mut">Startdatum fehlt noch.</p>`;
+  const wks = P.list.map(w => `<div class="wk${w.full ? " full" : ""}${w.now ? " now" : ""}${w.skip ? " skip" : ""}" title="Woche ${w.i}"><span class="s">${w.skip ? (w.sick ? "+" : "J") : "★"}</span>W${w.i}</div>`).join("");
+  return `<div class="hero ${KCLS[c.kind]}"><div class="hin">
+      <div class="hhd"><span>${KIND[c.kind]}</span><span>${P.r.goal} XP</span></div>
+      <div class="hnm">${esc(c.name || "Ohne Namen")}</div>
+      <div class="hrow"><b>Ziel</b><span>${esc(c.ziel || "noch offen")}</span></div>
+      <div class="hrow"><b>Bonus</b><span>${esc(c.bonus || "noch offen")} <span class="mut">+${P.r.bonus} XP</span></span></div>
+      ${c.start_value ? `<div class="hrow"><b>Startwert</b><span>${esc(c.start_value)}</span></div>` : ""}
+      <div class="hrow"><b>Belohnung</b><span>${esc(c.belohnung || "noch offen")}</span></div>
+      <div class="hrow"><b>Zeitraum</b><span>${P.start ? fmt(P.start) + " bis " + fmt(P.end) + " · " + c.weeks + " Wochen" : "Startdatum fehlt"}</span></div>
+    </div></div>
+    ${stats}${week}
+    <div class="box"><h3 style="font-size:20px">Alle Wochen</h3><div class="wks">${wks}</div><p class="mut" style="margin:8px 0 0">★ gelb = Woche voll · J = Joker · + = krank</p></div>`;
+}
+
+function renderHome() {
+  const mine = S.cards.filter(c => c.status === "active" && (c.player === "milo" || c.player === "team"));
+  const T = totals("milo");
+  let h = mine.length ? mine.map(c => cardHero(c, plan(c))).join("") : `<div class="box"><h2 style="font-size:26px">Noch keine Challenge</h2><p class="mut">Sobald Joscha eure Karte einträgt, siehst du hier Ziel, Belohnung und den Countdown.</p></div>`;
+  h += `<div class="box"><div class="lvl"><span><b>Level ${T.lvl}</b></span><span class="mut">${T.xp} XP</span></div>
+    <div class="prog"><i style="width:${T.pct}%"></i></div>
+    <p class="mut" style="margin:0">${T.nextAt ? "Noch " + (T.nextAt - T.xp) + " XP bis Level " + (T.lvl + 1) : "Höchstes Level erreicht"}</p></div>`;
+  const jo = S.cards.filter(c => c.status === "active" && c.player === "joscha");
+  if (jo.length) {
+    const J = totals("joscha");
+    h += `<div class="box"><div class="lvl"><h3 style="font-size:22px">Joscha</h3><span class="mut">Level ${J.lvl} · ${J.xp} XP</span></div>` +
+      jo.map(c => { const P = plan(c); return `<div class="mini"><span><span class="tag coach">${c.weeks} Wo</span> ${esc(c.name)}</span><span class="mut">${P.cur ? "W" + P.cur.i + ": " + P.cur.done + "/" + (P.cur.target || "?") : ""}</span></div>`; }).join("") + `</div>`;
+  }
+  const doneC = S.cards.filter(c => c.status === "done" && c.player !== "joscha");
+  if (doneC.length) h += `<div class="box"><h3 style="font-size:22px">Geschafft</h3>` + doneC.map(c => `<div class="mini"><span><span class="tag ${KCLS[c.kind]}">${KIND[c.kind]}</span> ${esc(c.name)}</span><b>${plan(c).xp} XP</b></div>`).join("") + `</div>`;
+  $("vHome").innerHTML = h;
+}
+$("vHome").addEventListener("click", async e => {
+  const b = e.target.closest(".dot"); if (!b || b.disabled) return;
+  b.disabled = true;
+  const card = b.dataset.card, day = b.dataset.day;
+  const cd = S.cards.find(c => c.id === card);
+  const ex = S.trainings.find(t => t.card_id === card && t.day === day && (cd.player !== "team" || t.created_by === S.me.user_id));
+  if (ex) {
+    const { error } = await sb.from("mv_trainings").delete().eq("id", ex.id);
+    if (!error) S.trainings = S.trainings.filter(t => t.id !== ex.id); else alertBox("Konnte nicht entfernt werden. Nur wer es eingetragen hat, kann es löschen.");
+  } else {
+    const { data, error } = await sb.from("mv_trainings").insert({ card_id: card, day }).select().single();
+    if (data) S.trainings.push(data); else if (error) alertBox("Konnte nicht gespeichert werden.");
+  }
+  renderHome();
+});
+function alertBox(msg) { const d = document.createElement("div"); d.className = "box err"; d.textContent = msg; $("v" + S.view).prepend(d); setTimeout(() => d.remove(), 4000); }
+
+/* ---------- feed ---------- */
+async function renderFeed() {
+  const f = $("feed");
+  if (!S.posts.length) { f.innerHTML = `<div class="box"><h2 style="font-size:26px">Noch keine Fotos</h2><p class="mut">${S.me.role === "family" ? "Hier erscheinen die Fotos von Milo und Joscha." : "Tipp auf + und poste das erste Foto vom Training."}</p></div>`; return; }
+  const paths = S.posts.map(p => p.path);
+  const { data } = await sb.storage.from("mv-media").createSignedUrls(paths, 3600);
+  const url = {}; (data || []).forEach(d => { url[d.path] = d.signedUrl; });
+  f.innerHTML = S.posts.map(p => `<article class="post">
+    <img src="${esc(url[p.path] || "")}" alt="${esc(p.caption || "Foto")}" loading="lazy">
+    <div class="cap"><b>${esc(nameOf(p.author))} · ${esc(new Date(p.created_at).toLocaleDateString("de-DE", { day: "numeric", month: "short" }))}</b>${esc(p.caption)}</div>
+    ${S.me.role === "coach" || p.author === S.me.user_id ? `<button class="del" type="button" data-id="${p.id}">Löschen</button>` : ""}
+  </article>`).join("");
+}
+$("feed").addEventListener("click", async e => {
+  const b = e.target.closest(".del"); if (!b) return;
+  if (b.dataset.sure !== "1") { b.dataset.sure = "1"; b.textContent = "Wirklich löschen?"; return; }
+  const p = S.posts.find(x => x.id === b.dataset.id);
+  await sb.storage.from("mv-media").remove([p.path]);
+  await sb.from("mv_posts").delete().eq("id", p.id);
+  S.posts = S.posts.filter(x => x.id !== p.id);
+  renderFeed();
+});
+let blob = null;
+$("fab").addEventListener("click", () => { $("sheet").classList.remove("hide"); $("perr").textContent = ""; });
+$("pcancel").addEventListener("click", closeSheet);
+function closeSheet() { $("sheet").classList.add("hide"); $("pf").value = ""; $("pc").value = ""; $("pprev").classList.add("hide"); blob = null; }
+$("pf").addEventListener("change", async () => {
+  const file = $("pf").files[0]; if (!file) return;
+  try {
+    const bmp = await createImageBitmap(file);
+    const k = Math.min(1, 1600 / Math.max(bmp.width, bmp.height));
+    const cv = document.createElement("canvas"); cv.width = Math.round(bmp.width * k); cv.height = Math.round(bmp.height * k);
+    cv.getContext("2d").drawImage(bmp, 0, 0, cv.width, cv.height);
+    blob = await new Promise(r => cv.toBlob(r, "image/jpeg", 0.82));
+    $("pprev").src = URL.createObjectURL(blob); $("pprev").classList.remove("hide");
+  } catch (e) { $("perr").textContent = "Dieses Bild kann ich nicht lesen. Versuch ein anderes."; }
+});
+$("psend").addEventListener("click", async () => {
+  if (!blob) { $("perr").textContent = "Bitte zuerst ein Foto wählen."; return; }
+  $("psend").disabled = true; $("perr").textContent = "Wird hochgeladen …";
+  const path = S.me.user_id + "/" + crypto.randomUUID() + ".jpg";
+  const up = await sb.storage.from("mv-media").upload(path, blob, { contentType: "image/jpeg" });
+  if (up.error) { $("perr").textContent = "Upload hat nicht geklappt."; $("psend").disabled = false; return; }
+  const { data, error } = await sb.from("mv_posts").insert({ path, caption: $("pc").value.trim() }).select().single();
+  $("psend").disabled = false;
+  if (error) { $("perr").textContent = "Speichern hat nicht geklappt."; return; }
+  S.posts.unshift(data); closeSheet(); renderFeed();
+});
+
+/* ---------- coach ---------- */
+const PRESETS = [
+  { kind: "quest", weeks: 4, name: "Hang Time", ziel: "30 s Dead Hang an der Stange", bonus: "45 s" },
+  { kind: "quest", weeks: 4, name: "Plank Pro", ziel: "60 s Unterarmstütz", bonus: "90 s" },
+  { kind: "quest", weeks: 4, name: "Schritte Sammler", ziel: "8.000 Schritte an 5 Tagen pro Woche", bonus: "10.000 Schritte" },
+  { kind: "quest", weeks: 4, name: "Boulder Scout", ziel: "3 neue Routen geschafft", bonus: "Eine Stufe schwerer" },
+  { kind: "boss", weeks: 12, name: "Erster Klimmzug", ziel: "1 sauberer Klimmzug", bonus: "3 Klimmzüge" },
+  { kind: "boss", weeks: 12, name: "Ausdauer Schwimmer", ziel: "400 m am Stück kraulen", bonus: "600 m" },
+  { kind: "boss", weeks: 12, name: "Boulder Level Up", ziel: "2 Grade höher als beim Start", bonus: "3 Grade höher" },
+  { kind: "boss", weeks: 12, name: "Liegestütz Meister", ziel: "20 saubere Liegestütze am Stück", bonus: "30 am Stück" },
+  { kind: "team", weeks: 12, player: "team", name: "Team 40", ziel: "40 Trainings zusammen gezählt", bonus: "50 Trainings" }
+];
+function renderCoach() {
+  if (S.me.role !== "coach") return;
+  if (S.edit) return renderEdit();
+  const list = S.cards.map(c => { const P = plan(c); return `<div class="mini"><span><span class="tag ${KCLS[c.kind]}">${c.player === "joscha" ? "Joscha" : c.player === "team" ? "Team" : "Milo"} · ${c.weeks} Wo</span> ${esc(c.name)} <span class="mut">${{ planned: "geplant", active: "läuft", done: "geschafft", failed: "nicht geschafft" }[c.status]}</span></span><button class="btn ghost sm" type="button" data-edit="${c.id}">Bearbeiten</button></div>`; }).join("");
+  const xpl = S.xp.slice(0, 10).map(x => `<div class="mini"><span>${x.player === "joscha" ? "Joscha" : "Milo"}: ${esc(x.reason)}</span><span><b>${x.amount > 0 ? "+" : ""}${x.amount}</b> <button class="btn ghost sm" type="button" data-delxp="${x.id}" aria-label="Eintrag löschen">×</button></span></div>`).join("");
+  $("vCoach").innerHTML = `<div class="box"><div class="lvl"><h2 style="font-size:26px">Karten</h2><button class="btn sm" type="button" id="newCard">Neue Karte</button></div>${list || '<p class="mut">Noch keine Karten.</p>'}</div>
+  <div class="box"><h2 style="font-size:22px">Extra XP</h2><p class="mut">Für Sonderkarten wie Team Bonus oder Doppel XP.</p>
+  <div class="grid2"><div><label for="xpP">Für</label><select id="xpP"><option value="milo">Milo</option><option value="joscha">Joscha</option></select></div><div><label for="xpA">XP</label><input id="xpA" type="number" value="10" inputmode="numeric"></div></div>
+  <label for="xpR">Wofür</label><input id="xpR" placeholder="Team Bonus mit Freund">
+  <div class="row"><button class="btn sm" type="button" id="xpAdd">Eintragen</button></div>${xpl}</div>`;
+}
+$("vCoach").addEventListener("click", async e => {
+  const t = e.target;
+  if (t.id === "newCard") { S.edit = { id: null, player: "milo", kind: "quest", weeks: 4, name: "", ziel: "", bonus: "", belohnung: "", start_value: "", start_date: iso(today()), status: "active", goal_done: false, bonus_done: false }; renderCoach(); }
+  else if (t.dataset.edit) { S.edit = { ...S.cards.find(c => c.id === t.dataset.edit) }; renderCoach(); }
+  else if (t.id === "xpAdd") {
+    const amount = parseInt($("xpA").value, 10); if (!amount) return;
+    const { data } = await sb.from("mv_xp").insert({ player: $("xpP").value, amount, reason: $("xpR").value.trim() }).select().single();
+    if (data) S.xp.unshift(data); renderCoach();
+  } else if (t.dataset.delxp) { await sb.from("mv_xp").delete().eq("id", t.dataset.delxp); S.xp = S.xp.filter(x => x.id !== t.dataset.delxp); renderCoach(); }
+});
+function renderEdit() {
+  const c = S.edit;
+  const ws = c.id ? S.weeks.filter(w => w.card_id === c.id) : [];
+  const skips = ws.filter(w => w.joker || w.sick).length;
+  const rows = [];
+  for (let i = 1; i <= c.weeks + skips + 1 && i <= 20; i++) {
+    const w = ws.find(x => x.week === i) || { target: i <= c.weeks + skips ? 2 : "", joker: false, sick: false };
+    if (i > c.weeks + skips && !ws.find(x => x.week === i)) break;
+    rows.push(`<tr><td>W${i}</td><td><input type="number" min="0" max="7" inputmode="numeric" data-w="${i}" data-f="target" value="${esc(w.target)}" aria-label="Ziel Woche ${i}"></td><td><input type="checkbox" data-w="${i}" data-f="joker" ${w.joker ? "checked" : ""} aria-label="Joker Woche ${i}"></td><td><input type="checkbox" data-w="${i}" data-f="sick" ${w.sick ? "checked" : ""} aria-label="Krank Woche ${i}"></td></tr>`);
+  }
+  const opt = (v, cur, l) => `<option value="${v}" ${v === cur ? "selected" : ""}>${l}</option>`;
+  $("vCoach").innerHTML = `<div class="box">
+  <div class="lvl"><h2 style="font-size:26px">${c.id ? "Karte bearbeiten" : "Neue Karte"}</h2><button class="btn ghost sm" type="button" id="eBack">Zurück</button></div>
+  ${c.id ? "" : `<label>Vorschlag übernehmen</label><div class="presets">${PRESETS.map((p, i) => `<button class="btn ghost sm" type="button" data-pre="${i}">${esc(p.name)}</button>`).join("")}</div>`}
+  <div class="grid2">
+  <div><label for="eP">Spieler</label><select id="eP">${opt("milo", c.player, "Milo")}${opt("joscha", c.player, "Joscha")}${opt("team", c.player, "Team")}</select></div>
+  <div><label for="eK">Typ</label><select id="eK">${opt("quest", c.kind, "Quest")}${opt("boss", c.kind, "Boss")}${opt("team", c.kind, "Team Boss")}${opt("coach", c.kind, "Coach Karte")}</select></div>
+  <div><label for="eW">Wochen</label><select id="eW">${opt("4", String(c.weeks), "4")}${opt("12", String(c.weeks), "12")}</select></div>
+  <div><label for="eD">Start</label><input id="eD" type="date" value="${esc(c.start_date || "")}"></div>
+  </div>
+  <label for="eN">Name</label><input id="eN" value="${esc(c.name)}">
+  <label for="eZ">Ziel</label><input id="eZ" value="${esc(c.ziel)}">
+  <label for="eB">Bonusziel</label><input id="eB" value="${esc(c.bonus)}">
+  <label for="eV">Startwert</label><input id="eV" value="${esc(c.start_value)}" placeholder="z. B. 12 s Dead Hang">
+  <label for="eR">Belohnung</label><input id="eR" value="${esc(c.belohnung)}">
+  <label for="eS">Status</label><select id="eS">${opt("planned", c.status, "geplant")}${opt("active", c.status, "läuft")}${opt("done", c.status, "geschafft")}${opt("failed", c.status, "nicht geschafft")}</select>
+  <label class="chk"><input type="checkbox" id="eG" ${c.goal_done ? "checked" : ""}> Ziel geschafft</label>
+  <label class="chk"><input type="checkbox" id="eX" ${c.bonus_done ? "checked" : ""}> Bonusziel geschafft</label>
+  ${c.id ? `<h3 style="font-size:20px;margin-top:14px">Wochenziele</h3><p class="mut">Trainings pro Woche. Joker oder krank hängt eine Woche hinten an.</p><table class="wtab"><tr><th>Woche</th><th>Ziel ×</th><th>Joker</th><th>Krank</th></tr>${rows.join("")}</table>` : `<p class="mut">Wochenziele legst du nach dem ersten Speichern fest.</p>`}
+  <div class="err" id="eErr"></div>
+  <div class="row"><button class="btn" type="button" id="eSave">Speichern</button>${c.id ? `<button class="btn ghost" type="button" id="eDel">Karte löschen</button>` : ""}</div>
+  </div>`;
+}
+$("vCoach").addEventListener("click", async e => {
+  if (!S.edit) return;
+  const t = e.target;
+  if (t.id === "eBack") { S.edit = null; renderCoach(); }
+  else if (t.dataset.pre) {
+    const p = PRESETS[+t.dataset.pre];
+    Object.assign(S.edit, { player: p.player || "milo", kind: p.kind, weeks: p.weeks, name: p.name, ziel: p.ziel, bonus: p.bonus });
+    renderEdit();
+  } else if (t.id === "eDel") {
+    if (t.dataset.sure !== "1") { t.dataset.sure = "1"; t.textContent = "Wirklich löschen?"; return; }
+    await sb.from("mv_cards").delete().eq("id", S.edit.id);
+    await load(); S.edit = null; renderCoach();
+  } else if (t.id === "eSave") {
+    const row = { player: $("eP").value, kind: $("eK").value, weeks: +$("eW").value, start_date: $("eD").value || null, name: $("eN").value.trim(), ziel: $("eZ").value.trim(), bonus: $("eB").value.trim(), start_value: $("eV").value.trim(), belohnung: $("eR").value.trim(), status: $("eS").value, goal_done: $("eG").checked, bonus_done: $("eX").checked, updated_at: new Date().toISOString() };
+    const q = S.edit.id ? sb.from("mv_cards").update(row).eq("id", S.edit.id).select().single() : sb.from("mv_cards").insert(row).select().single();
+    const { data, error } = await q;
+    if (error) { $("eErr").textContent = "Speichern hat nicht geklappt."; return; }
+    const wrows = [...document.querySelectorAll('.wtab input[data-f="target"]')].filter(i => i.value !== "").map(i => {
+      const n = +i.dataset.w;
+      return { card_id: data.id, week: n, target: Math.max(0, Math.min(7, +i.value)), joker: document.querySelector(`.wtab input[data-w="${n}"][data-f="joker"]`).checked, sick: document.querySelector(`.wtab input[data-w="${n}"][data-f="sick"]`).checked };
+    });
+    if (!S.edit.id) { for (let i = 1; i <= row.weeks; i++) wrows.push({ card_id: data.id, week: i, target: 2, joker: false, sick: false }); }
+    if (wrows.length) await sb.from("mv_weeks").upsert(wrows);
+    await load();
+    S.edit = { ...data };
+    renderEdit();
+    $("eErr").style.color = "var(--pl)"; $("eErr").textContent = "Gespeichert.";
+  }
+});
+
+/* ---------- me ---------- */
+function renderMe() {
+  $("vMe").innerHTML = `<div class="box"><h2 style="font-size:26px">${esc(S.me.display_name)}</h2><p class="mut">Angemeldet als ${esc(S.me.username)}</p>
+  <h3 style="font-size:20px;margin-top:14px">Passwort ändern</h3>
+  <label for="np">Neues Passwort</label><input id="np" type="password" autocomplete="new-password" minlength="8">
+  <div class="err" id="npErr"></div>
+  <div class="row"><button class="btn sm" type="button" id="npSave">Ändern</button></div></div>
+  <div class="box"><p style="margin:0 0 10px">Tipp: In Safari auf Teilen und „Zum Home-Bildschirm“, dann ist Moves wie eine App auf dem Handy.</p>
+  <div class="row"><a class="btn ghost sm" href="/moves/" style="text-decoration:none;display:inline-flex;align-items:center">Anleitung</a><button class="btn ghost sm" type="button" id="out">Abmelden</button></div></div>`;
+}
+$("vMe").addEventListener("click", async e => {
+  if (e.target.id === "out") { await sb.auth.signOut(); location.reload(); }
+  if (e.target.id === "npSave") {
+    const pw = $("np").value;
+    if (pw.length < 8) { $("npErr").textContent = "Mindestens 8 Zeichen."; return; }
+    const { error } = await sb.auth.updateUser({ password: pw });
+    $("npErr").style.color = error ? "" : "var(--pl)";
+    $("npErr").textContent = error ? "Hat nicht geklappt." : "Passwort geändert.";
+    $("np").value = "";
+  }
+});
+
+sb.auth.onAuthStateChange(ev => { if (ev === "SIGNED_OUT") showLogin(); });
+document.addEventListener("visibilitychange", async () => { if (!document.hidden && S.me) { await load(); show(S.view); } });
+boot();
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,465 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Moves Anleitung</title>
+<link rel="apple-touch-icon" href="/apple-touch-icon-fc.png">
+<meta name="apple-mobile-web-app-title" content="Moves">
+<meta name="claude:search" content="Interaktive Spielanleitung für ein Trainingskartenspiel mit Quest, Boss, Sonder und Team Karten. Man tippt auf nummerierte Punkte auf den abgebildeten Karten und liest, was jedes Feld bedeutet, rechnet XP aus und hakt eine Check-in Liste ab. Bunte Sammelkarten Optik, für das Handy gebaut, ähnlich einem Regelheft für ein Kartenspiel.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Lilita+One&family=Inter:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0f1320);--ink:light-dark(#141824,#eef0f6);--mut:light-dark(#4a5163,#aab1c4);--line:light-dark(#e3e6ee,#262c3d);--soft:light-dark(#f3f5fa,#171c2b);--nav:#1A237E;--acc:#FF5A36;--gold:#F2B705}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:'Lilita One',Inter,sans-serif;font-weight:400;line-height:1.05;margin:0}
+h2{font-size:32px;margin-bottom:10px}h3{font-size:20px;margin:18px 0 6px}
+p{margin:0 0 12px}a{color:inherit}
+section{padding:36px 18px;max-width:760px;margin:0 auto}
+html{scroll-padding-top:64px;scroll-behavior:smooth}
+button{font:inherit;color:inherit}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+
+<style>
+.top{background:var(--nav);color:#fff;padding:28px 18px 34px;overflow:hidden}
+.top .in{max-width:760px;margin:0 auto}
+.top h1{font-size:48px;color:#fff}
+.top p{color:#e3e6ff;max-width:34em;margin-top:10px}
+.fan{display:flex;justify-content:center;margin:26px 0 6px;height:300px}
+.fan .card{width:170px;margin:0 -34px;transform-origin:50% 100%}
+.fan .card:nth-child(1){transform:rotate(-9deg) translateY(12px)}
+.fan .card:nth-child(3){transform:rotate(9deg) translateY(12px)}
+.fan .card:nth-child(2){z-index:1}
+.fanl{font-size:13px;color:#c5caf5;text-align:center}
+/* cards */
+.card{--c:#1565C0;--p:#EEF4FC;--a:#D9E7F8;--d:#0D47A1;--t:#fff;width:min(232px,64vw);aspect-ratio:63/88;background:var(--c);border-radius:14px;padding:8px;flex:none;box-shadow:0 10px 24px rgba(0,0,0,.25);position:relative}
+.cin{background:var(--p);border-radius:9px;height:100%;padding:6px;display:flex;flex-direction:column;gap:5px;color:#1a1a1a;font-size:10px;line-height:1.25}
+.hd{background:var(--c);color:var(--t);border-radius:5px;display:flex;justify-content:space-between;align-items:center;padding:3px 6px;font:12px 'Lilita One',sans-serif;letter-spacing:.3px}
+.nm{font:17px/1.2 'Lilita One',sans-serif;color:var(--d);border-bottom:1.5px solid rgba(0,0,0,.35);min-height:22px}
+.art{flex:1;background:var(--a);border-radius:6px;border:1.5px solid rgba(0,0,0,.18);display:grid;place-items:center;color:#555;text-align:center;font-size:10px}
+.gl{font:46px 'Lilita One',sans-serif;color:var(--c)}
+.wr{display:flex;justify-content:space-between;align-items:center}
+.wk{background:var(--c);color:var(--t);border-radius:20px;padding:1px 9px;font:12px 'Lilita One',sans-serif}
+.mv{display:flex;gap:5px;align-items:flex-end;border-bottom:1.5px solid rgba(0,0,0,.35);min-height:22px;padding-bottom:2px}
+.lb{font-size:8.5px;font-weight:800;text-transform:uppercase;letter-spacing:.3px}
+.tx{flex:1;font-weight:600}
+.xp{font:11px 'Lilita One',sans-serif}
+.ft{display:flex;justify-content:space-between;font-size:8px;font-weight:600;color:#444}
+.q{--c:#1565C0;--p:#EEF4FC;--a:#D9E7F8;--d:#0D47A1}
+.b{--c:#F2B705;--p:#FFF8E1;--a:#FDECB2;--d:#7A4F00;--t:#1a1a1a}
+.s{--c:#6A1B9A;--p:#F5EEF8;--a:#E9D8F2;--d:#4A148C}
+.k{--c:#C62828;--p:#FDECEA;--a:#F8D3CF;--d:#8E1B1B}
+.t{--c:#00796B;--p:#E6F4F2;--a:#C8E8E3;--d:#00564C}
+.pl{--c:#2E7D32;--p:#EEF7EE;--a:#D7EBD8;--d:#1B5E20}
+.rg{--c:#37474F;--p:#F1F3F4;--a:#E0E4E6;--d:#263238}
+.gb{--c:#1A237E;--p:#283593}
+.gb .cin{border:2px solid #FFD54F;color:#fff;justify-content:center;align-items:center;text-align:center;gap:8px}
+/* back */
+.gr{display:grid;grid-template-columns:20px 22px repeat(7,minmax(0,1fr)) 13px;gap:2px;align-items:center}
+.gr.h{font-size:8px;font-weight:800;color:#444;text-align:center}
+.row{background:#fff;border-radius:4px;padding:2px}
+.dc{width:11px;height:11px;border:1.3px solid #444;border-radius:50%;justify-self:center}
+.dc.x{background:radial-gradient(circle,#444 0 35%,transparent 36%)}
+.zl{border-bottom:1px solid #444;font-size:8px;text-align:right}
+.st{font-size:11px;color:#aaa;text-align:center}.st.on{color:var(--gold)}
+.tb{width:100%;border-collapse:collapse}.tb td,.tb th{border-bottom:1px solid #999;font-size:8.5px;padding:1px 2px;text-align:start}
+.lv{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:2px}.lv span{border:1.2px solid var(--c);border-radius:3px;background:#fff;text-align:center;font-size:7.5px;line-height:1.15;padding:1px 0}
+/* hotspots */
+.pt{position:relative}
+.hs{position:absolute;top:-7px;right:-7px;width:22px;height:22px;border-radius:50%;border:2px solid #fff;background:var(--acc);color:#fff;font:800 11px/1 Inter,sans-serif;display:grid;place-items:center;cursor:pointer;z-index:2;padding:0}
+.hs::after{content:"";position:absolute;inset:-11px}
+.hs.on{background:#111;transform:scale(1.2)}
+.hs:focus-visible,.chip:focus-visible,.opt:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+</style>
+
+<header class="top">
+<div class="in">
+<h1>Moves</h1>
+<p>Die Anleitung zu den Challenge Karten. Tipp auf die roten Punkte auf den Karten, dann siehst du, wofür jedes Feld da ist.</p>
+<div class="fan" aria-hidden="true">
+<div class="card q"><div class="cin"><div class="hd"><span>QUEST ★</span><span>40 XP</span></div><div class="nm">Hang Time</div><div class="art">Bild</div><div class="wr"><span class="wk">4 WOCHEN</span></div><div class="mv"><span class="lb">Ziel</span><span class="tx">30 s Dead Hang</span></div><div class="mv"><span class="lb">Bonus</span><span class="tx">45 s</span><span class="xp">+10 XP</span></div></div></div>
+<div class="card b"><div class="cin"><div class="hd"><span>BOSS ★★★</span><span>120 XP</span></div><div class="nm">Erster Klimmzug</div><div class="art">Bild</div><div class="wr"><span class="wk">12 WOCHEN</span></div><div class="mv"><span class="lb">Ziel</span><span class="tx">1 sauberer Klimmzug</span></div><div class="mv"><span class="lb">Bonus</span><span class="tx">3 Klimmzüge</span><span class="xp">+30 XP</span></div></div></div>
+<div class="card s"><div class="cin"><div class="hd"><span>SONDERKARTE</span><span>JOKER</span></div><div class="nm">Joker</div><div class="art"><span class="gl">J</span></div><div class="tx">Eine Woche aussetzen. Dein Streak bleibt.</div></div></div>
+</div>
+<div class="fanl">Quest, Boss und Sonderkarte</div>
+<p style="text-align:center;margin-top:16px"><a href="/moves/app/" style="display:inline-flex;align-items:center;min-height:44px;padding:8px 18px;border-radius:22px;background:#fff;color:#1A237E;font-weight:800;text-decoration:none">Zu meiner Challenge</a></p>
+</div>
+</header>
+
+<style>
+.nv{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line)}
+.scroll{display:flex;gap:8px;overflow-x:auto;padding:10px 14px;scrollbar-width:none}
+.chip{flex:none;text-decoration:none;border:1.5px solid var(--line);border-radius:20px;padding:8px 14px;font-size:14px;font-weight:600;min-height:40px;display:flex;align-items:center}
+</style>
+<nav class="nv" aria-label="Abschnitte"><div class="scroll">
+<a class="chip" href="#ziel">Worum es geht</a><a class="chip" href="#set">Das Set</a><a class="chip" href="#start">Start</a><a class="chip" href="#spielen">Spielen</a><a class="chip" href="#xp">XP und Level</a><a class="chip" href="#pausen">Pausen</a><a class="chip" href="#sonder">Sonderkarten</a><a class="chip" href="#coach">Coach spielt mit</a><a class="chip" href="#checkin">Check-in</a><a class="chip" href="#fair">Fair und sicher</a>
+</div></nav>
+
+<style>
+.lead{font-size:18px}
+.big{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:14px}
+.big div{background:var(--soft);border-radius:12px;padding:14px}
+.big b{display:block;font:28px 'Lilita One',sans-serif;color:var(--acc)}
+</style>
+<section id="ziel">
+<h2>Worum es geht</h2>
+<p class="lead">Du spielst Challenge Karten über 4 oder 12 Wochen, kreuzt jedes Training an, sammelst XP und steigst im Level auf. Ein Erwachsener ist dein Coach und spielt selbst mit.</p>
+<p>Du misst dich immer nur an dir selbst. Am Anfang testest du, was du kannst, am Ende testest du noch einmal. Gewonnen hat, wer sich verbessert.</p>
+<div class="big"><div><b>4 Wochen</b>Quest, kurz und schnell</div><div><b>12 Wochen</b>Boss, das große Ziel</div></div>
+</section>
+
+<style>
+.shelf{display:flex;gap:16px;overflow-x:auto;scroll-snap-type:x mandatory;padding:14px 4px 18px;margin:0 -18px;padding-inline:18px}
+.shelf>figure{scroll-snap-align:start;margin:0;flex:none;width:min(232px,64vw)}
+.shelf figcaption{font-size:14px;margin-top:10px;color:var(--mut)}
+.shelf figcaption b{color:var(--ink);display:block;font-size:15px}
+.nb{display:flex;gap:8px;justify-content:flex-end}
+.nb button{width:44px;height:44px;border-radius:50%;border:1.5px solid var(--line);background:var(--soft);font-size:18px;cursor:pointer}
+.two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:6px}
+.two div{border:1.5px solid var(--line);border-radius:12px;padding:12px;font-size:15px}
+.two b{display:block}
+</style>
+<section id="set">
+<h2>Das Set</h2>
+<p>Wisch durch alle Kartentypen. Jede Challenge Karte hat zwei Seiten.</p>
+<div class="nb"><button type="button" data-sh="-1" aria-label="Zurück">‹</button><button type="button" data-sh="1" aria-label="Weiter">›</button></div>
+<div class="shelf" id="shelf">
+<figure><div class="card pl"><div class="cin"><div class="hd"><span>SPIELERKARTE</span><span>LVL</span></div><div class="nm" style="text-align:center;border:0;font-size:18px">DEIN NAME</div><div class="art">Foto oder Avatar</div><table class="tb"><tr><th>Test</th><th>Start</th><th>Wo 12</th></tr><tr><td>Dead Hang</td><td></td><td></td></tr><tr><td>Plank</td><td></td><td></td></tr><tr><td>Klimmzüge</td><td></td><td></td></tr></table><div class="lv"><span><b>L1</b><br>0</span><span><b>L2</b><br>100</span><span><b>L3</b><br>250</span><span><b>L4</b><br>450</span><span><b>L5</b><br>700</span></div></div></div><figcaption><b>Spielerkarte · 1×</b>Deine Startwerte, XP und Level</figcaption></figure>
+<figure><div class="card q"><div class="cin"><div class="hd"><span>QUEST ★</span><span>40 XP</span></div><div class="nm">Plank Pro</div><div class="art">Bild</div><div class="wr"><span class="wk">4 WOCHEN</span></div><div class="mv"><span class="lb">Ziel</span><span class="tx">60 s Unterarmstütz</span></div><div class="mv"><span class="lb">Bonus</span><span class="tx">90 s</span><span class="xp">+10 XP</span></div></div></div><figcaption><b>Quest · 6×</b>4 mit Vorschlag, 2 leer. 4 Wochen, 40 XP</figcaption></figure>
+<figure><div class="card b"><div class="cin"><div class="hd"><span>BOSS ★★★</span><span>120 XP</span></div><div class="nm">Ausdauer Schwimmer</div><div class="art">Bild</div><div class="wr"><span class="wk">12 WOCHEN</span></div><div class="mv"><span class="lb">Ziel</span><span class="tx">400 m am Stück kraulen</span></div><div class="mv"><span class="lb">Bonus</span><span class="tx">600 m</span><span class="xp">+30 XP</span></div></div></div><figcaption><b>Boss · 6×</b>4 mit Vorschlag, 2 leer. 12 Wochen, 120 XP</figcaption></figure>
+<figure><div class="card s"><div class="cin"><div class="hd"><span>SONDERKARTE ★★</span><span>POWER UP</span></div><div class="nm">Doppel XP</div><div class="art"><span class="gl">2×</span></div><div class="tx">Eine Woche zählt doppelt.</div></div></div><figcaption><b>Sonderkarten · 4×</b>Joker, Doppel XP, Duell, Team Bonus</figcaption></figure>
+<figure><div class="card rg"><div class="cin"><div class="hd"><span>SO GEHT'S</span><span>REGELN</span></div><div class="tx" style="font-weight:400">1. Challenge wählen, Startwert testen<br>2. Wochenziel festlegen<br>3. Jedes Training ankreuzen<br>4. Woche voll: ★ und +5 XP<br>…</div><div style="margin-top:auto" class="mv"><span class="lb">Du</span><span class="tx"></span><span class="lb">Coach</span><span class="tx"></span></div></div></div><figcaption><b>Regelkarte · 1×</b>Die Kurzfassung, mit euren Unterschriften</figcaption></figure>
+<figure><div class="card k"><div class="cin"><div class="hd"><span>COACH · BOSS ★★★</span><span>120 XP</span></div><div class="nm">Muscle Up</div><div class="art">Bild</div><div class="wr"><span class="wk">12 WOCHEN</span><span class="lb" style="color:var(--d)">Coach Karte</span></div><div class="mv"><span class="lb">Ziel</span><span class="tx">1 sauberer Muscle Up</span></div><div class="mv"><span class="lb">Bonus</span><span class="tx">3 am Stück</span><span class="xp">+30 XP</span></div></div></div><figcaption><b>Coach Karten · 6× und Coachkarte · 1×</b>Die Challenges deines Coaches, 2 davon Deal Karten</figcaption></figure>
+<figure><div class="card t"><div class="cin"><div class="hd"><span>TEAM BOSS ★★★</span><span>150 XP</span></div><div class="nm">Team 40</div><div class="art">Bild</div><div class="wr"><span class="wk">12 WOCHEN</span><span class="lb" style="color:var(--d)">Du + Coach</span></div><div class="mv"><span class="lb">Ziel</span><span class="tx">40 Trainings zusammen</span></div><div class="mv"><span class="lb">Bonus</span><span class="tx">50 Trainings</span><span class="xp">+30 XP</span></div></div></div><figcaption><b>Team Boss · 4×</b>Nur zusammen zu schaffen, 150 XP</figcaption></figure>
+<figure><div class="card gb"><div class="cin"><div style="color:#FFD54F;letter-spacing:5px">★ ★ ★</div><div style="font:34px/1 'Lilita One',sans-serif">MOVES</div><div style="font-size:9px;letter-spacing:1px">TRAIN · LEVEL UP · REPEAT</div></div></div><figcaption><b>Kartenrücken</b>Rückseite von Spieler, Regel und Sonderkarten. Dazu eine Spielerkarte für einen Freund.</figcaption></figure>
+</div>
+<div class="two"><div><b>Vorderseite</b>Name, Bild, Dauer, Ziel und Bonusziel</div><div><b>Rückseite</b>Der Wochenplan zum Ankreuzen</div></div>
+</section>
+
+<style>
+.ex{display:grid;gap:18px;align-items:start;margin:14px 0}
+@media(min-width:620px){.ex{grid-template-columns:auto minmax(0,1fr)}}
+.ex .card{margin:6px auto 0}
+.leg{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+.leg li{display:grid;grid-template-columns:28px minmax(0,1fr);gap:10px;padding:10px 12px;border-radius:12px;background:var(--soft);border:2px solid transparent;cursor:pointer;font-size:15px}
+.leg li.on{border-color:var(--acc)}
+.leg i{font-style:normal;width:26px;height:26px;border-radius:50%;background:var(--acc);color:#fff;display:grid;place-items:center;font-weight:800;font-size:13px}
+.leg b{display:block}
+details{border-bottom:1px solid var(--line)}
+summary{cursor:pointer;padding:14px 0;font-weight:700;list-style:none;display:flex;justify-content:space-between;gap:12px;min-height:44px}
+summary::after{content:"+";font-size:22px;line-height:1;color:var(--acc)}
+details[open] summary::after{content:"–"}
+details>div{padding:0 0 14px;color:var(--mut)}
+details>div b{color:var(--ink)}
+</style>
+<section id="start">
+<h2>Start: Spielerkarte und Starttest</h2>
+<p>Bevor die erste Karte startet, macht ihr zusammen den Starttest. Nach 12 Wochen testet ihr noch einmal genauso.</p>
+<div class="ex">
+<div class="card pl" data-g="p"><div class="cin">
+<div class="hd pt"><span>SPIELERKARTE</span><span>LVL ___</span><button class="hs" data-k="p1" aria-label="Punkt 1">1</button></div>
+<div class="nm" style="text-align:center;border:0;font-size:18px">DEIN NAME</div>
+<div class="art">Foto oder Avatar</div>
+<div class="pt"><table class="tb"><tr><th>Test</th><th>Start</th><th>Woche 12</th></tr><tr><td>Dead Hang (s)</td><td></td><td></td></tr><tr><td>Plank (s)</td><td></td><td></td></tr><tr><td>Liegestütze</td><td></td><td></td></tr><tr><td>Klimmzüge</td><td></td><td></td></tr><tr><td>25 m Kraul (s)</td><td></td><td></td></tr><tr><td>Boulder Grad</td><td></td><td></td></tr></table><button class="hs" data-k="p2" aria-label="Punkt 2" style="top:4px">2</button></div>
+<div class="pt"><div class="lb">Level · XP gesamt ____</div><div class="lv"><span><b>L1</b><br>0 XP</span><span><b>L2</b><br>100 XP</span><span><b>L3</b><br>250 XP</span><span><b>L4</b><br>450 XP</span><span><b>L5</b><br>700 XP</span></div><button class="hs" data-k="p3" aria-label="Punkt 3">3</button></div>
+</div></div>
+<ol class="leg" data-g="p">
+<li data-k="p1"><i>1</i><span><b>Dein Level</b>Hier steht, auf welchem Level du gerade bist.</span></li>
+<li data-k="p2"><i>2</i><span><b>Startwerte</b>Beim Starttest trägst du die Werte unter „Start“ ein, nach 12 Wochen unter „Woche 12“. Schreib das Testdatum dazu.</span></li>
+<li data-k="p3"><i>3</i><span><b>XP und Level</b>Nach jeder Karte zählst du deine XP unter „XP gesamt“ dazu. Ab 100 XP bist du Level 2 und so weiter.</span></li>
+</ol>
+</div>
+<h3>So wird getestet</h3>
+<p>Immer gut aufgewärmt und mit deinem Coach als Schiedsrichter. Der zweite Test läuft genauso ab wie der erste, sonst kannst du die Zahlen nicht vergleichen.</p>
+<details><summary>Dead Hang</summary><div>An der Stange hängen, Arme gestreckt. <b>Eintragen:</b> Sekunden bis zum Loslassen.</div></details>
+<details><summary>Plank</summary><div>Unterarmstütz, Körper gerade wie ein Brett. <b>Eintragen:</b> Sekunden, bis die Hüfte durchhängt.</div></details>
+<details><summary>Liegestütze</summary><div>Brust fast am Boden, Körper bleibt gerade. <b>Eintragen:</b> saubere Wiederholungen am Stück. Gehen keine, mit Knien am Boden und ein K dazuschreiben.</div></details>
+<details><summary>Klimmzüge</summary><div>Aus gestrecktem Hang, Kinn über die Stange. <b>Eintragen:</b> saubere Wiederholungen am Stück. 0 ist ein guter Start.</div></details>
+<details><summary>25 m Kraul</summary><div>Start im Wasser, eine Bahn. <b>Eintragen:</b> Zeit in Sekunden.</div></details>
+<details><summary>Boulder Grad</summary><div>In eurer Halle. <b>Eintragen:</b> die schwierigste Farbe oder der schwierigste Grad, den du an dem Tag sauber schaffst.</div></details>
+</section>
+
+<section id="spielen">
+<h2>Eine Challenge spielen</h2>
+<p>Du spielst höchstens eine Quest und einen Boss gleichzeitig. Für den Anfang ist eine Quest allein der beste Start.</p>
+<h3>Die Vorderseite</h3>
+<div class="ex">
+<div class="card q" data-g="f"><div class="cin">
+<div class="hd pt"><span>QUEST ★</span><span>40 XP</span><button class="hs" data-k="f1" aria-label="Punkt 1">1</button></div>
+<div class="nm pt">Hang Time<button class="hs" data-k="f2" aria-label="Punkt 2">2</button></div>
+<div class="art pt">Bild malen oder kleben<button class="hs" data-k="f3" aria-label="Punkt 3">3</button></div>
+<div class="wr pt"><span class="wk">4 WOCHEN</span><button class="hs" data-k="f4" aria-label="Punkt 4" style="right:auto;left:78px">4</button></div>
+<div class="mv pt"><span class="lb">Ziel</span><span class="tx">30 s Dead Hang an der Stange</span><button class="hs" data-k="f5" aria-label="Punkt 5">5</button></div>
+<div class="mv pt"><span class="lb">Bonus</span><span class="tx">45 s</span><span class="xp">+10 XP</span><button class="hs" data-k="f6" aria-label="Punkt 6">6</button></div>
+<div class="ft"><span>MOVES</span><span>Quest 1 / 6</span></div>
+</div></div>
+<ol class="leg" data-g="f">
+<li data-k="f1"><i>1</i><span><b>Typ und XP</b>Quest ★ bringt 40 XP, Boss ★★★ bringt 120 XP, wenn du das Ziel schaffst.</span></li>
+<li data-k="f2"><i>2</i><span><b>Name</b>Bei leeren Karten denkst du dir selbst einen Namen aus.</span></li>
+<li data-k="f3"><i>3</i><span><b>Dein Bild</b>Das Feld gehört dir: malen, kleben, Foto.</span></li>
+<li data-k="f4"><i>4</i><span><b>Dauer</b>4 Wochen bei einer Quest, 12 Wochen bei einem Boss.</span></li>
+<li data-k="f5"><i>5</i><span><b>Ziel</b>Muss messbar sein: eine Zahl, eine Zeit oder ein Grad. Bei Vorschlägen passt ihr es an deinen Starttest an. Schwer, aber machbar.</span></li>
+<li data-k="f6"><i>6</i><span><b>Bonusziel</b>Das Extra für Profis. Schaffst du es auch, gibt es die XP rechts dazu.</span></li>
+</ol>
+</div>
+
+<h3>Die Rückseite: dein Wochenplan</h3>
+<div class="ex">
+<div class="card q" data-g="r"><div class="cin" style="gap:4px">
+<div class="hd"><span>WOCHENPLAN</span><span>4 WOCHEN</span></div>
+<div class="gr h"><span></span><span>Ziel</span><span>M</span><span>D</span><span>M</span><span>D</span><span>F</span><span>S</span><span>S</span><span>★</span></div>
+<div class="gr row pt" style="height:30px"><span class="lb">W1</span><span class="zl">2 ×</span><span class="dc x"></span><span class="dc"></span><span class="dc"></span><span class="dc x"></span><span class="dc"></span><span class="dc"></span><span class="dc"></span><span class="st on">★</span><button class="hs" data-k="r1" aria-label="Punkt 1" style="right:auto;left:-7px">1</button></div>
+<div class="gr row pt" style="height:30px"><span class="lb">W2</span><span class="zl">3 ×</span><span class="dc x"></span><span class="dc"></span><span class="dc x"></span><span class="dc"></span><span class="dc"></span><span class="dc"></span><span class="dc"></span><span class="st">★</span><button class="hs" data-k="r3" aria-label="Punkt 3">3</button></div>
+<div class="gr row" style="height:30px"><span class="lb">W3</span><span class="zl">×</span><span class="dc"></span><span class="dc"></span><span class="dc"></span><span class="dc"></span><span class="dc"></span><span class="dc"></span><span class="dc"></span><span class="st">★</span></div>
+<div class="gr row pt" style="height:30px"><span class="lb">W4</span><span class="zl">×</span><span class="dc"></span><span class="dc"></span><span class="dc"></span><span class="dc"></span><span class="dc"></span><span class="dc"></span><span class="dc"></span><span class="st">★</span><button class="hs" data-k="r2" aria-label="Punkt 2" style="right:50%">2</button></div>
+<div style="font-size:8.5px;color:#333">Ziel × = Trainings pro Woche. Nach jedem Training einen Kreis ankreuzen. Woche voll: ★ ausmalen, +5 XP.</div>
+<div class="wr pt" style="margin-top:auto;font-weight:800;font-size:9.5px"><span>XP ____ / 40</span><span>Joker ☐</span><button class="hs" data-k="r4" aria-label="Punkt 4" style="right:auto;left:40px">4</button><button class="hs" data-k="r5" aria-label="Punkt 5">5</button></div>
+</div></div>
+<ol class="leg" data-g="r">
+<li data-k="r1"><i>1</i><span><b>Wochenziel</b>Am Anfang jeder Woche schreibt ihr in „Ziel ×“, wie oft du trainierst. Fang klein an, zum Beispiel 2 ×. Neben W1 notierst du das Startdatum.</span></li>
+<li data-k="r2"><i>2</i><span><b>Ankreuzen</b>Nach jedem Training kreuzt du den Kreis des Tages an. Pro Tag zählt höchstens ein Kreuz.</span></li>
+<li data-k="r3"><i>3</i><span><b>Stern</b>Woche geschafft? Stern ausmalen, das gibt +5 XP. Im Beispiel ist Woche 1 voll, Woche 2 läuft noch.</span></li>
+<li data-k="r4"><i>4</i><span><b>XP der Karte</b>Hier trägst du am Ende alles ein, was die Karte gebracht hat. Die Zahl hinter dem Schrägstrich ist die Belohnung fürs Ziel.</span></li>
+<li data-k="r5"><i>5</i><span><b>Joker</b>Einmal pro Karte eine Woche aussetzen. Mehr dazu unter <a href="#pausen">Pausen</a>.</span></li>
+</ol>
+</div>
+
+<h3>Was als Training zählt</h3>
+<details open><summary>Zählt</summary><div>Mindestens 20 Minuten, in denen du wirklich aktiv bist: Bouldern, Schwimmen, Training mit deinem Coach, Vereinssport oder deine Übungen zu Hause.</div></details>
+<details><summary>Zählt nicht</summary><div>Schulsport, der findet sowieso statt. Schritte zählen nur bei der Karte Schritte Sammler.</div></details>
+</section>
+
+<style>
+.tbl{display:grid;gap:6px;margin:10px 0 16px}
+.tbl div{display:flex;justify-content:space-between;gap:12px;padding:10px 12px;background:var(--soft);border-radius:10px;font-size:15px}
+.tbl b{font:18px 'Lilita One',sans-serif;color:var(--acc);white-space:nowrap}
+.calc{border:2px solid var(--line);border-radius:16px;padding:16px;margin:16px 0}
+.opts{display:flex;flex-wrap:wrap;gap:8px;margin:6px 0 12px}
+.opt{min-height:44px;padding:8px 14px;border-radius:22px;border:1.5px solid var(--line);background:var(--soft);cursor:pointer;font-weight:600;font-size:15px}
+.opt[aria-pressed=true]{background:var(--nav);border-color:var(--nav);color:#fff}
+.stp{display:flex;align-items:center;gap:12px;margin:6px 0 12px}
+.stp button{width:44px;height:44px;border-radius:50%;border:1.5px solid var(--line);background:var(--soft);font-size:22px;cursor:pointer}
+.stp output{font:24px 'Lilita One',sans-serif;min-width:3ch;text-align:center}
+.res{display:flex;align-items:baseline;justify-content:space-between;gap:10px;border-top:1px solid var(--line);padding-top:12px}
+.res b{font:44px/1 'Lilita One',sans-serif;color:var(--acc)}
+.lad{display:grid;gap:6px;margin-top:10px}
+.lad div{display:grid;grid-template-columns:40px minmax(0,1fr) 64px;gap:10px;align-items:center;font-size:14px}
+.lad i{display:block;height:14px;border-radius:7px;background:linear-gradient(90deg,var(--gold),var(--acc));min-width:6px}
+.lab{font-size:13px;color:var(--mut)}
+</style>
+<section id="xp">
+<h2>XP, Sterne und Level</h2>
+<p>XP steht für Experience Points, also Erfahrungspunkte, wie in Videospielen. Du bekommst sie für volle Wochen, geschaffte Ziele und Bonusziele.</p>
+<div class="tbl">
+<div>Woche voll, Stern ausmalen<b>+5</b></div>
+<div>Quest Ziel geschafft<b>+40</b></div>
+<div>Boss Ziel geschafft<b>+120</b></div>
+<div>Team Boss geschafft, für jeden<b>+150</b></div>
+<div>Bonusziel Quest<b>+10</b></div>
+<div>Bonusziel Boss oder Team Boss<b>+30</b></div>
+</div>
+
+<div class="calc">
+<h3 style="margin-top:0">XP Rechner</h3>
+<div class="lab">Karte</div>
+<div class="opts" id="ctype"><button type="button" class="opt" data-v="q" aria-pressed="true">Quest</button><button type="button" class="opt" data-v="b" aria-pressed="false">Boss</button><button type="button" class="opt" data-v="t" aria-pressed="false">Team Boss</button></div>
+<div class="lab">Volle Wochen</div>
+<div class="stp"><button type="button" id="wm" aria-label="Eine Woche weniger">−</button><output id="wn">4</output><button type="button" id="wp" aria-label="Eine Woche mehr">+</button><span class="lab" id="wmax">von 4</span></div>
+<div class="opts"><button type="button" class="opt" id="tz" aria-pressed="true">Ziel geschafft</button><button type="button" class="opt" id="tb" aria-pressed="true">Bonusziel geschafft</button></div>
+<div class="res"><span id="rtx">4 × 5 + 40 + 10</span><b id="rxp">70 XP</b></div>
+</div>
+
+<h3>Level</h3>
+<div class="lad">
+<div><b>L1</b><i style="width:1%"></i><span>0 XP</span></div>
+<div><b>L2</b><i style="width:14%"></i><span>100 XP</span></div>
+<div><b>L3</b><i style="width:36%"></i><span>250 XP</span></div>
+<div><b>L4</b><i style="width:64%"></i><span>450 XP</span></div>
+<div><b>L5</b><i style="width:100%"></i><span>700 XP</span></div>
+</div>
+<h3>Belohnungen</h3>
+<p>Legt vor dem Start fest, was es bei jedem neuen Level gibt. Am besten etwas, das wieder mit Bewegung zu tun hat: ein Boulder Date, eine neue Sportart zum Ausprobieren oder ein Stück Ausrüstung.</p>
+</section>
+
+<section id="pausen">
+<h2>Geschafft, nicht geschafft, Pausen</h2>
+<details open><summary>Geschafft</summary><div>Am Ende der Karte testet ihr das Ziel genauso wie beim Starttest. Schaffst du es schon früher, bekommst du die XP sofort und nutzt die restlichen Wochen für das Bonusziel.</div></details>
+<details><summary>Nicht geschafft</summary><div>Deine Sterne XP behältst du. Wisch die Karte ab und spiel sie als Revanche noch einmal, wenn nötig mit angepasstem Ziel. Du hast nur den Startwert verschoben.</div></details>
+<details><summary>Krank oder verletzt</summary><div>Die Woche wird durchgestrichen und hinten angehängt. Dafür brauchst du keinen Joker.</div></details>
+<details><summary>Joker Kästchen</summary><div>Jede Karte hat auf der Rückseite ein Joker Kästchen. Damit darfst du einmal pro Karte eine Woche aussetzen, egal warum, zum Beispiel in den Ferien. Kästchen ankreuzen, Woche durchstreichen, die Karte verlängert sich um eine Woche.</div></details>
+<details><summary>Streak</summary><div>Volle Wochen hintereinander sind dein Streak. Ein Joker oder eine Krankheitswoche unterbricht ihn nicht. <b>Bei 4 vollen Wochen in Folge ziehst du eine Sonderkarte.</b></div></details>
+</section>
+
+<style>
+.flip{display:flex;gap:16px;overflow-x:auto;scroll-snap-type:x mandatory;padding:14px 18px 18px;margin:0 -18px}
+.flip>button{scroll-snap-align:start;flex:none;width:min(200px,56vw);border:0;padding:0;background:none;cursor:pointer;text-align:start}
+.flip .card{width:100%}
+.flip .back{display:none}
+.flip button[aria-expanded=true] .front{display:none}
+.flip button[aria-expanded=true] .back{display:block}
+.flip .back .cin{font-size:12px;line-height:1.4;justify-content:center;padding:12px}
+.duel{background:var(--soft);border-radius:14px;padding:14px;margin-top:6px}
+.duel div{display:grid;grid-template-columns:60px minmax(0,1fr) 52px;gap:10px;align-items:center;margin:8px 0;font-size:14px}
+.duel i{display:block;height:16px;border-radius:8px;background:#6A1B9A}
+</style>
+<section id="sonder">
+<h2>Sonderkarten</h2>
+<p>Dein Coach verwahrt die Sonderkarten als verdeckten Stapel. Du ziehst eine, wenn du eine Quest geschafft hast oder 4 volle Wochen in Folge hast. Pro Challenge Karte setzt du höchstens eine ein. Danach „Eingesetzt am“ eintragen und zurück in den Stapel.</p>
+<p class="lab">Tipp auf eine Karte, um sie umzudrehen.</p>
+<div class="flip">
+<button type="button" aria-expanded="false"><div class="card s front"><div class="cin"><div class="hd"><span>SONDERKARTE ★★</span><span>JOKER</span></div><div class="nm">Joker</div><div class="art"><span class="gl">J</span></div><div class="tx">Eine Woche aussetzen. Dein Streak bleibt bestehen.</div></div></div><div class="card s back"><div class="cin"><b>Joker</b>Eine Woche aussetzen, dein Streak bleibt. Gilt zusätzlich zum Joker Kästchen auf der Rückseite deiner Challenge Karte.</div></div></button>
+<button type="button" aria-expanded="false"><div class="card s front"><div class="cin"><div class="hd"><span>SONDERKARTE ★★</span><span>POWER UP</span></div><div class="nm">Doppel XP</div><div class="art"><span class="gl">2×</span></div><div class="tx">Eine Woche zählt doppelt.</div></div></div><div class="card s back"><div class="cin"><b>Doppel XP</b>Der Stern einer Woche bringt +10 statt +5. Gilt nur, wenn du in dieser Woche etwas Neues ausprobierst: neue Sportart, neue Halle oder neue Übung.</div></div></button>
+<button type="button" aria-expanded="false"><div class="card s front"><div class="cin"><div class="hd"><span>SONDERKARTE ★★</span><span>DUELL</span></div><div class="nm">Du vs. Coach</div><div class="art"><span class="gl">VS</span></div><div class="tx">Gleiche Übung, gleicher Tag.</div></div></div><div class="card s back"><div class="cin"><b>Duell</b>Du gegen deinen Coach in einer Übung von euren Spielerkarten, am selben Tag getestet. Es gewinnt, wer sich gegenüber dem eigenen Startwert prozentual mehr gesteigert hat. Der Sieger sucht die nächste Challenge für den anderen aus.</div></div></button>
+<button type="button" aria-expanded="false"><div class="card s front"><div class="cin"><div class="hd"><span>SONDERKARTE ★★</span><span>TEAM</span></div><div class="nm">Team Bonus</div><div class="art"><span class="gl">+10</span></div><div class="tx">Training mit einem Freund.</div></div></div><div class="card s back"><div class="cin"><b>Team Bonus</b>Gilt eine ganze Challenge Karte lang: Jedes Training mit einem Freund bringt +10 XP, höchstens einmal pro Woche.</div></div></button>
+</div>
+<h3>So wird das Duell fair</h3>
+<div class="duel">
+<div><b>Du</b><i style="width:100%"></i><span>+50 %</span></div>
+<div><b>Coach</b><i style="width:50%;opacity:.55"></i><span>+25 %</span></div>
+<p style="margin:6px 0 0;font-size:14px">Du: Plank 30 s am Start, 45 s am Duelltag. Coach: 120 s, dann 150 s. Du gewinnst, obwohl dein Coach länger hält.</p>
+</div>
+</section>
+
+<style>
+.steps{counter-reset:s;list-style:none;padding:0;margin:8px 0 16px;display:grid;gap:8px}
+.steps li{counter-increment:s;display:grid;grid-template-columns:34px minmax(0,1fr);gap:10px;align-items:start;font-size:15px}
+.steps li::before{content:counter(s);width:34px;height:34px;border-radius:50%;background:#C62828;color:#fff;display:grid;place-items:center;font:16px 'Lilita One',sans-serif}
+</style>
+<section id="coach">
+<h2>Dein Coach spielt mit</h2>
+<p><b>Coach Karten:</b> Dein Coach spielt die roten Karten nach denselben Regeln, mit Wochenplan, Sternen, XP und Level auf der Coachkarte. Auch der Coach misst sich nur an den eigenen Startwerten. Auf der Coachkarte gibt es zwei Zeilen, in die du Tests einträgst, die du für deinen Coach aussuchst.</p>
+<h3>Deal Karten: du bestimmst</h3>
+<ol class="steps">
+<li>Du schlägst deinem Coach eine Challenge mit messbarem Ziel vor, am besten etwas, das schwerfällt.</li>
+<li>Dein Coach darf einmal einen Gegenvorschlag machen.</li>
+<li>Du entscheidest, welcher Vorschlag gilt. Dann gebt ihr euch die Hand.</li>
+</ol>
+<h3>Team Boss und Team Konto</h3>
+<div class="ex">
+<div class="card t" data-g="t"><div class="cin" style="gap:4px">
+<div class="hd"><span>TEAM KONTO</span><span>12 WOCHEN</span></div>
+<div class="gr h" style="grid-template-columns:22px repeat(3,minmax(0,1fr)) 13px"><span></span><span>Du</span><span>Coach</span><span>Team</span><span>★</span></div>
+<div class="gr row pt" style="grid-template-columns:22px repeat(3,minmax(0,1fr)) 13px;height:20px"><span class="lb">W1</span><span class="zl" style="text-align:center">2</span><span class="zl" style="text-align:center">3</span><span class="zl" style="text-align:center">5</span><span class="st on">★</span><button class="hs" data-k="t1" aria-label="Punkt 1" style="right:auto;left:30%">1</button><button class="hs" data-k="t2" aria-label="Punkt 2" style="right:14px">2</button></div>
+<div class="gr row" style="grid-template-columns:22px repeat(3,minmax(0,1fr)) 13px;height:20px"><span class="lb">W2</span><span class="zl"></span><span class="zl"></span><span class="zl"></span><span class="st">★</span></div>
+<div class="gr row" style="grid-template-columns:22px repeat(3,minmax(0,1fr)) 13px;height:20px"><span class="lb">W3</span><span class="zl"></span><span class="zl"></span><span class="zl"></span><span class="st">★</span></div>
+<div class="gr row" style="grid-template-columns:22px repeat(3,minmax(0,1fr)) 13px;height:20px"><span class="lb">…</span><span></span><span></span><span></span><span></span></div>
+<div class="pt" style="font-size:8.5px;color:#333">Team Ziel pro Woche: <b>4 ×</b>. Geschafft: ★ ausmalen, +5 XP.<button class="hs" data-k="t3" aria-label="Punkt 3">3</button></div>
+<div class="wr" style="margin-top:auto;font-weight:800;font-size:9.5px"><span>Team XP ____ / 150</span><span>Joker ☐</span></div>
+</div></div>
+<ol class="leg" data-g="t">
+<li data-k="t1"><i>1</i><span><b>Wer hat trainiert</b>Für jede Woche tragt ihr ein, wie oft du und wie oft dein Coach trainiert hat.</span></li>
+<li data-k="t2"><i>2</i><span><b>Team Summe</b>Beide Zahlen zusammen. Bei Wasser Duo und Boulder Crew zählen nur Einheiten, die ihr zusammen macht.</span></li>
+<li data-k="t3"><i>3</i><span><b>Team Ziel</b>Legt am Anfang fest, wie viel ihr pro Woche zusammen schaffen wollt. Erreicht ihr es, gibt es +5 XP für jeden. Die 150 XP fürs Ziel bekommt auch jeder von euch.</span></li>
+</ol>
+</div>
+<p>Ein Training darf gleichzeitig auf deiner eigenen Karte und auf dem Team Boss zählen. Will ein Freund mitmachen, bekommt er die grüne Spielerkarte Freund und spielt nach denselben Regeln.</p>
+</section>
+
+<style>
+.chk{list-style:none;padding:0;margin:10px 0;display:grid;gap:8px}
+.chk button{width:100%;display:flex;gap:12px;align-items:center;text-align:start;min-height:52px;padding:10px 14px;border-radius:12px;border:1.5px solid var(--line);background:var(--soft);cursor:pointer;font-size:15px}
+.chk button::before{content:"";flex:none;width:24px;height:24px;border-radius:6px;border:2px solid var(--mut)}
+.chk button[aria-pressed=true]{color:var(--mut);text-decoration:line-through}
+.chk button[aria-pressed=true]::before{background:var(--acc);border-color:var(--acc);box-shadow:inset 0 0 0 4px var(--soft)}
+</style>
+<section id="checkin">
+<h2>Check-in alle zwei Wochen</h2>
+<p>10 Minuten reichen. Jeder zeigt dem anderen seine Rückseiten: Du hakst die Karten deines Coaches ab und er deine.</p>
+<ul class="chk">
+<li><button type="button" aria-pressed="false">Kreuze und Sterne der letzten zwei Wochen prüfen</button></li>
+<li><button type="button" aria-pressed="false">XP eintragen, auch im Team Konto</button></li>
+<li><button type="button" aria-pressed="false">Wochenziel für die nächsten zwei Wochen festlegen</button></li>
+<li><button type="button" aria-pressed="false">Kurz testen, wie nah du am Ziel bist</button></li>
+<li><button type="button" aria-pressed="false">Sonderkarte ziehen, wenn du eine verdient hast</button></li>
+</ul>
+</section>
+
+<style>
+.rules{display:grid;gap:10px;margin:10px 0 18px}
+.rules div{border-left:0;background:var(--soft);border-radius:12px;padding:12px 14px;font-size:15px}
+.rules b{display:block;font:18px 'Lilita One',sans-serif}
+.end{background:var(--nav);color:#e3e6ff;text-align:center;padding:30px 18px 40px}
+.end b{display:block;font:30px 'Lilita One',sans-serif;color:#fff}
+</style>
+<section id="fair">
+<h2>Fair und sicher spielen</h2>
+<div class="rules">
+<div><b>Ehrlich ankreuzen</b>Ein Kreuz gibt es nur für ein echtes Training.</div>
+<div><b>Technik vor Zahl</b>Es zählen nur saubere Wiederholungen. Dein Coach entscheidet, ob eine sauber war.</div>
+<div><b>Schmerz heißt Stopp</b>Muskelkater ist normal. Stechender Schmerz oder Schmerz im Gelenk heißt: sofort aufhören und deinem Coach Bescheid sagen.</div>
+<div><b>Pausentage gehören dazu</b>Muskeln wachsen in der Pause nach dem Training.</div>
+<div><b>Kein Fingerboard</b>Training an Griffbrettern ist für Jugendliche unter 16 wegen der Wachstumsfugen in den Fingern nicht geeignet (<a href="https://www.outdoor-magazin.com/klettern/hausaufgaben-boards-und-apps-fuers-klettertraining/">Outdoor Magazin</a>). Bouldern an der Wand ist in Ordnung.</div>
+</div>
+<h3>Kartenpflege</h3>
+<p>Mit Folienstift (non-permanent) schreiben und mit einem feuchten Tuch abwischen, dann kannst du die Karten immer wieder spielen. Alle Karten zusammen in einer Box aufbewahren, die Sonderkarten bleiben beim Coach.</p>
+</section>
+<footer class="end"><b>Train · Level up · Repeat</b>Moves</footer>
+
+<script>
+{
+  // hotspots
+  const sel = (g, k) => {
+    document.querySelectorAll(`[data-g="${g}"] .hs, .leg[data-g="${g}"] li`).forEach(e => e.classList.toggle('on', e.dataset.k === k));
+  };
+  document.querySelectorAll('.hs').forEach(b => b.addEventListener('click', () => {
+    const g = b.closest('[data-g]').dataset.g, k = b.dataset.k;
+    sel(g, k);
+    const li = document.querySelector(`.leg[data-g="${g}"] li[data-k="${k}"]`);
+    if (li && innerWidth < 620) li.scrollIntoView({ block: 'nearest', behavior: 'smooth' });
+  }));
+  document.querySelectorAll('.leg li').forEach(li => li.addEventListener('click', () => sel(li.parentElement.dataset.g, li.dataset.k)));
+
+  // shelf buttons
+  const shelf = document.getElementById('shelf');
+  document.querySelectorAll('[data-sh]').forEach(b => b.addEventListener('click', () => {
+    shelf.scrollBy({ left: Number(b.dataset.sh) * (shelf.firstElementChild.offsetWidth + 16), behavior: 'smooth' });
+  }));
+
+  // flip cards
+  document.querySelectorAll('.flip>button').forEach(b => b.addEventListener('click', () => {
+    b.setAttribute('aria-expanded', b.getAttribute('aria-expanded') === 'true' ? 'false' : 'true');
+  }));
+
+  // checklist
+  document.querySelectorAll('.chk button').forEach(b => b.addEventListener('click', () => {
+    b.setAttribute('aria-pressed', b.getAttribute('aria-pressed') === 'true' ? 'false' : 'true');
+  }));
+
+  // XP calculator
+  const T = { q: { w: 4, g: 40, b: 10 }, b: { w: 12, g: 120, b: 30 }, t: { w: 12, g: 150, b: 30 } };
+  let type = 'q', weeks = 4;
+  const $ = id => document.getElementById(id);
+  const on = b => b.getAttribute('aria-pressed') === 'true';
+  const draw = () => {
+    const t = T[type];
+    weeks = Math.max(0, Math.min(t.w, weeks));
+    const z = on($('tz')), bo = on($('tb'));
+    const sum = weeks * 5 + (z ? t.g : 0) + (bo ? t.b : 0);
+    const parts = [weeks + ' × 5'];
+    if (z) parts.push(t.g);
+    if (bo) parts.push(t.b);
+    $('wn').textContent = weeks;
+    $('wmax').textContent = 'von ' + t.w;
+    $('rtx').textContent = parts.join(' + ');
+    $('rxp').textContent = sum + ' XP';
+  };
+  document.querySelectorAll('#ctype .opt').forEach(b => b.addEventListener('click', () => {
+    document.querySelectorAll('#ctype .opt').forEach(x => x.setAttribute('aria-pressed', String(x === b)));
+    const prev = T[type].w;
+    type = b.dataset.v;
+    if (weeks === prev) weeks = T[type].w;
+    draw();
+  }));
+  $('wm').addEventListener('click', () => { weeks--; draw(); });
+  $('wp').addEventListener('click', () => { weeks++; draw(); });
+  ['tz', 'tb'].forEach(id => $(id).addEventListener('click', () => { $(id).setAttribute('aria-pressed', String(!on($(id)))); draw(); }));
+  draw();
+}
+</script>
+</body>
+</html>
