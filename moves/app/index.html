@@ -49,6 +49,9 @@ main{padding:18px 0 calc(env(safe-area-inset-bottom) + 96px)}
 <style>
 .login{max-width:420px;margin:30px auto}
 .login h2{font-size:30px;margin-bottom:6px}
+.pw{position:relative}.pw input{padding-right:86px}
+.eye{position:absolute;right:4px;top:50%;transform:translateY(-50%);min-height:40px;padding:6px 12px;border:0;border-radius:10px;background:transparent;color:var(--nav);font-weight:800;font-size:14px;cursor:pointer}
+:root .eye{color:light-dark(#1A237E,#c9cdf7)}
 </style>
 <main>
 <div class="wrap">
@@ -59,7 +62,7 @@ main{padding:18px 0 calc(env(safe-area-inset-bottom) + 96px)}
 <p class="mut">Nur für Milo und seine Familie.</p>
 <form id="fLogin">
 <label for="lu">Benutzername</label><input id="lu" autocomplete="username" autocapitalize="none" spellcheck="false" required>
-<label for="lp">Passwort</label><input id="lp" type="password" autocomplete="current-password" required>
+<label for="lp">Passwort</label><div class="pw"><input id="lp" type="password" autocomplete="current-password" autocapitalize="none" autocorrect="off" spellcheck="false" required><button type="button" class="eye" data-for="lp" aria-pressed="false">Zeigen</button></div>
 <div class="err" id="lerr"></div>
 <button class="btn" style="width:100%;margin-top:6px">Los gehts</button>
 </form>
@@ -504,7 +507,7 @@ $("vCoach").addEventListener("click", async e => {
 function renderMe() {
   $("vMe").innerHTML = `<div class="box"><h2 style="font-size:26px">${esc(S.me.display_name)}</h2><p class="mut">Angemeldet als ${esc(S.me.username)}</p>
   <h3 style="font-size:20px;margin-top:14px">Passwort ändern</h3>
-  <label for="np">Neues Passwort</label><input id="np" type="password" autocomplete="new-password" minlength="8">
+  <label for="np">Neues Passwort</label><div class="pw"><input id="np" type="password" autocomplete="new-password" autocapitalize="none" autocorrect="off" spellcheck="false" minlength="8"><button type="button" class="eye" data-for="np" aria-pressed="false">Zeigen</button></div>
   <div class="err" id="npErr"></div>
   <div class="row"><button class="btn sm" type="button" id="npSave">Ändern</button></div></div>
   <div class="box"><p style="margin:0 0 10px">Tipp: In Safari auf Teilen und „Zum Home-Bildschirm“, dann ist Moves wie eine App auf dem Handy.</p>
@@ -522,6 +525,13 @@ $("vMe").addEventListener("click", async e => {
   }
 });
 
+document.addEventListener("click", e => {
+  const b = e.target.closest(".eye"); if (!b) return;
+  const i = $(b.dataset.for), show = i.type === "password";
+  i.type = show ? "text" : "password";
+  b.textContent = show ? "Verbergen" : "Zeigen";
+  b.setAttribute("aria-pressed", String(show));
+});
 sb.auth.onAuthStateChange(ev => { if (ev === "SIGNED_OUT") showLogin(); });
 document.addEventListener("visibilitychange", async () => { if (!document.hidden && S.me) { await load(); show(S.view); } });
 boot();
